@@ -1,8 +1,10 @@
 import Dashboard from "../../Dashboard";
+import Merchant from "../../Merchant";
 import EnhancedComponentWithHeader from "./higherOrderComponents/EnhancedComponentWithHeader";
 
 // WITH DEFAULT - COMMON HEADER
 export const HocDashboard = EnhancedComponentWithHeader(Dashboard);
+export const HocMerchant = EnhancedComponentWithHeader(Merchant);
 
 // CUSTOM HEADER
 // export const HocViewAllCollaborations = EnhancedComponent(
