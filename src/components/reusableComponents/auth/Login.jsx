@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { login } from "../../../api/authApi";
+import Loader from "../Loader";
+import { useDispatch } from "react-redux";
+import { login as loggedIn } from "../../../redux/slice/authSlice";
 
 const Login = () => {
   const options = ["Devta", "Indra", "Kuber", "Human", "Yamraj"];
@@ -9,30 +12,54 @@ const Login = () => {
     password: "",
   };
   const [formData, setFormData] = useState(initialFormData);
+  const [err, setErr] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const dispatch = useDispatch();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
   const handleLogin = async (e) => {
     e.preventDefault();
-    const response = await login(formData);
-    console.log(response, formData);
+    if (formData.role === "") {
+      setErr("Please select role to continue");
+      return;
+    }
+    try {
+      setIsLoading(true);
+      const response = await login(formData);
+      // setFormData(initialFormData);
+      if (err) {
+        setErr("");
+      }
+      setIsLoading(!true);
+      dispatch(loggedIn({ token: response.token, user: response.user }));
+      console.log(response);
+    } catch (error) {
+      // setFormData(initialFormData);
+      setErr(error.message);
+      setIsLoading(!true);
+      console.error("Login failed:", error.message);
+    }
   };
   return (
     <div className="flex items-center justify-center h-screen capitalize">
       <form
         onSubmit={handleLogin}
-        className="flex items-center justify-center flex-col gap-8"
+        className="flex items-center justify-center flex-col gap-4"
       >
         <div className="flex">
-          <label htmlFor="role">Role: </label>
+          <label htmlFor="role">Select Role: </label>
           <select
             name="role"
             className="outline-none"
             onChange={handleChange}
             value={formData.role}
+            required
           >
-            <option>--Select</option>
+            <option value={""}>--Select</option>
             {options.map((opt, id) => {
               return (
                 <option key={id} value={opt}>
@@ -66,7 +93,20 @@ const Login = () => {
             onChange={handleChange}
           />
         </div>
-        <button className="border rounded-md p-1">Login</button>
+        <button className="border rounded-md p-1">
+          {isLoading ? <Loader /> : "Login"}
+        </button>
+        <div className="h-5">
+          {err && (
+            <small
+              className={`transition-all duration-300 ${
+                err ? "opacity-100" : "opacity-0"
+              } text-red-500 font-medium`}
+            >
+              {err}
+            </small>
+          )}
+        </div>
       </form>
     </div>
   );

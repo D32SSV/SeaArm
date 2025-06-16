@@ -9,7 +9,14 @@ export const login = async (formdata) => {
     if (response.status === 200) {
       return response.data;
     } else {
-      return response.data;
+      throw new Error("Could not login");
     }
-  } catch (error) {}
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unknown error occurred during login";
+    console.error("Login error:", message);
+    throw new Error(message);
+  }
 };
