@@ -30,7 +30,7 @@ const Login = () => {
     try {
       setIsLoading(true);
       const response = await login(formData);
-      // setFormData(initialFormData);
+      setFormData(initialFormData);
       if (err) {
         setErr("");
       }
@@ -38,7 +38,7 @@ const Login = () => {
       dispatch(loggedIn({ token: response.token, user: response.user }));
       console.log(response);
     } catch (error) {
-      // setFormData(initialFormData);
+      setFormData(initialFormData);
       setErr(error.message);
       setIsLoading(!true);
       console.error("Login failed:", error.message);

@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import lock from "/padlock.png"
+import lock from "/padlock.png";
 import { logout } from "../../redux/slice/authSlice";
 const mainWebsiteURL = import.meta.env.VITE_REACT_MAIN_WEBSITE;
 
@@ -49,7 +49,11 @@ const MenuItem = ({ item, selected, onSelect }) => {
         }`}
       >
         <span
-          className={`flex items-center justify-start gap-4 flex-nowrap pb-2 pt-1 pl-7 pr-4 ${item.isLocked ? "" : "hover:cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300"} rounded-md w-full relative left-0`}
+          className={`flex items-center justify-start gap-4 flex-nowrap pb-2 pt-1 pl-7 pr-4 ${
+            item.isLocked
+              ? ""
+              : "hover:cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300"
+          } rounded-md w-full relative left-0`}
         >
           {item.source && (
             <img
@@ -98,10 +102,15 @@ const MenuItem = ({ item, selected, onSelect }) => {
 const SideBar = ({ isOpen, handleSideBar }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth.user);
+  const role = user?.role;
+  const permissionsArray = user?.permissions || [];
+  const location = useLocation();
+  const path = location.pathname.slice(1);
+  const isPermitted = role === "admin" || permissionsArray.includes(path);
 
   const sidebarRef = useRef(null);
-  const location = useLocation();
-//   const accountType= role || "member";
+  //   const accountType= role || "member";
   const menuKey =
     location.pathname.split("/").filter(Boolean).pop()?.toLowerCase() ||
     "dashboard";
@@ -115,17 +124,20 @@ const SideBar = ({ isOpen, handleSideBar }) => {
   const handleSelectMenuItem = (item) => {
     // Save current scroll position to localStorage before navigation
     if (sidebarRef.current) {
-      localStorage.setItem('sidebarScrollPosition', sidebarRef.current.scrollTop);
+      localStorage.setItem(
+        "sidebarScrollPosition",
+        sidebarRef.current.scrollTop
+      );
     }
-    
+
     setSelectedMenuItem(item.heading.toLowerCase());
     navigate(`/${item.heading.toLowerCase().replace(/\s+/g, "-")}`);
   };
 
   // Restore scroll position on mount and when location changes
   useEffect(() => {
-    const savedScrollPosition = localStorage.getItem('sidebarScrollPosition');
-    
+    const savedScrollPosition = localStorage.getItem("sidebarScrollPosition");
+
     if (savedScrollPosition && sidebarRef.current) {
       // Use setTimeout to ensure the DOM has updated before setting scroll position
       setTimeout(() => {
@@ -138,16 +150,19 @@ const SideBar = ({ isOpen, handleSideBar }) => {
   useEffect(() => {
     const handleScroll = () => {
       if (sidebarRef.current) {
-        localStorage.setItem('sidebarScrollPosition', sidebarRef.current.scrollTop);
+        localStorage.setItem(
+          "sidebarScrollPosition",
+          sidebarRef.current.scrollTop
+        );
       }
     };
 
     const sidebarElement = sidebarRef.current;
     if (sidebarElement) {
-      sidebarElement.addEventListener('scroll', handleScroll);
-      
+      sidebarElement.addEventListener("scroll", handleScroll);
+
       return () => {
-        sidebarElement.removeEventListener('scroll', handleScroll);
+        sidebarElement.removeEventListener("scroll", handleScroll);
       };
     }
   }, []);
@@ -163,45 +178,50 @@ const SideBar = ({ isOpen, handleSideBar }) => {
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  
+
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
       handleSideBar();
     }
   };
 
- 
-
   const logoutHandler = () => {
     // Save scroll position before logging out (optional)
     if (sidebarRef.current) {
-      localStorage.setItem('sidebarScrollPosition', sidebarRef.current.scrollTop);
+      localStorage.setItem(
+        "sidebarScrollPosition",
+        sidebarRef.current.scrollTop
+      );
     }
-    
+
     dispatch(logout());
     persistor.purge();
     navigate("/");
   };
 
-//   useEffect(() => {
-//     if (!isAuthenticated) {
-//       navigate("/");
-//     }
-//   }, [isAuthenticated, navigate]);
+  //   useEffect(() => {
+  //     if (!isAuthenticated) {
+  //       navigate("/");
+  //     }
+  //   }, [isAuthenticated, navigate]);
 
   const menuItems = [
-    { source: "/task.png", heading: "Dashboard" },
-    { source: `/merchant.png`, heading: "Merchants" },
-    { source: "/cpu.png", heading: "Processors" },
-    { source: "/report.png", heading: "Txn tracking" },
-    { source: "/price-tag.png", heading: "Pricing", isLocked: true },
-    { source: "/handshake.png", heading: "Settlements", isLocked: true },
-    { source: "/compliant.png", heading: "Compliance" },
-    { source: "/task.png", heading: "Task" },
-    { source: "/notes.png", heading: "Note" },
-    { source: "/meeting.png", heading: "Team" },
-    { source: "/task.png", heading: "Event Leads" },
-    { source: "/task.png", heading: "Invoice" },
+    { source: "/task.png", isLocked: !isPermitted, heading: "Dashboard" },
+    { source: `/merchant.png`, isLocked: !isPermitted, heading: "Merchants" },
+    { source: "/cpu.png", isLocked: !isPermitted, heading: "Processors" },
+    { source: "/report.png", isLocked: !isPermitted, heading: "Txn tracking" },
+    { source: "/price-tag.png", heading: "Pricing", isLocked: !isPermitted },
+    {
+      source: "/handshake.png",
+      heading: "Settlements",
+      isLocked: !isPermitted,
+    },
+    { source: "/compliant.png", isLocked: !isPermitted, heading: "Compliance" },
+    { source: "/task.png", isLocked: !isPermitted, heading: "Task" },
+    { source: "/notes.png", isLocked: !isPermitted, heading: "Note" },
+    { source: "/meeting.png", isLocked: !isPermitted, heading: "Team" },
+    { source: "/task.png", isLocked: !isPermitted, heading: "Event Leads" },
+    { source: "/task.png", isLocked: !isPermitted, heading: "Invoice" },
     // {
     //   source: "/icons/team.svg",
     //   heading: "Team",
@@ -211,9 +231,8 @@ const SideBar = ({ isOpen, handleSideBar }) => {
     //     { heading: "Approval Flow", isLocked: true },
     //     { heading: "Hire Talent", isLocked: true },
     //   ],
-    // }, 
+    // },
   ];
-
 
   return (
     <>
@@ -246,7 +265,9 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                     className="pl-10 py-3 h-[4rem]"
                     onClick={handleSideBar}
                   />
-                  <p className="pt-3 pb-2 text-3xl text-sl_violet"><span className="text-[#f15252]">Crypto</span>Pool</p>
+                  <p className="pt-3 pb-2 text-3xl text-sl_violet">
+                    <span className="text-[#f15252]">Crypto</span>Pool
+                  </p>
                 </div>
                 <p className="bg-sd_violet text-center font-jose py-1 capitalize text-white font-bold text-base">
                   {"GUEST"} Account
@@ -367,7 +388,9 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                   className="py-3 h-[4rem]"
                   onClick={handleSideBar}
                 />
-                <p className="pt-3 pb-2 text-3xl text-sl_violet"><span className="text-[#f15252]">Crypto</span>Pool</p>
+                <p className="pt-3 pb-2 text-3xl text-sl_violet">
+                  <span className="text-[#f15252]">Crypto</span>Pool
+                </p>
               </div>
               <p className="bg-lime-400 text-center capitalize font-jose pt-1 pb-1 text-crypto_violet font-bold text-base">
                 {"GUEST"} Account
