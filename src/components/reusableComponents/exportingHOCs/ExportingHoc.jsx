@@ -1,10 +1,30 @@
-import Dashboard from "../../Dashboard";
-import Merchant from "../../Merchant";
+import Compliance from "../../Pages/Compliance";
+import Dashboard from "../../Pages/Dashboard";
+import Invoice from "../../Pages/Invoice";
+import Leads from "../../Pages/Leads";
+import Merchant from "../../Pages/Merchant";
+import Note from "../../Pages/Note";
+import Pricing from "../../Pages/Pricing";
+import Processors from "../../Pages/Processors";
+import Settlements from "../../Pages/Settlements";
+import Task from "../../Pages/Task";
+import Team from "../../Pages/Team";
+import TxnTracking from "../../Pages/TxnTracking";
 import EnhancedComponentWithHeader from "./higherOrderComponents/EnhancedComponentWithHeader";
 
 // WITH DEFAULT - COMMON HEADER
 export const HocDashboard = EnhancedComponentWithHeader(Dashboard);
 export const HocMerchant = EnhancedComponentWithHeader(Merchant);
+export const HocProcessors = EnhancedComponentWithHeader(Processors);
+export const HocCompliance = EnhancedComponentWithHeader(Compliance);
+export const HocInvoice = EnhancedComponentWithHeader(Invoice);
+export const HocLeads = EnhancedComponentWithHeader(Leads);
+export const HocNote = EnhancedComponentWithHeader(Note);
+export const HocPricing = EnhancedComponentWithHeader(Pricing);
+export const HocSettlements = EnhancedComponentWithHeader(Settlements);
+export const HocTask = EnhancedComponentWithHeader(Task);
+export const HocTeam = EnhancedComponentWithHeader(Team);
+export const HocTxnTracking = EnhancedComponentWithHeader(TxnTracking);
 
 // CUSTOM HEADER
 // export const HocViewAllCollaborations = EnhancedComponent(

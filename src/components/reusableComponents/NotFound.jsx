@@ -7,8 +7,8 @@ const NotFound = () => {
   console.log(path);
 
   return (
-    <div className="text-center text-4xl flex items-center justify-center text-amber-300">
-      NotFound
+    <div className="text-center h-screen text-4xl flex items-center justify-center text-amber-300">
+      404 NotFound !
     </div>
   );
 };

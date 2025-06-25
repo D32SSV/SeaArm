@@ -7,20 +7,15 @@ import { persistor } from "../../../redux/store";
 import ThemeToggler from "../ToggleTheme";
 const appURL = import.meta.env.VITE_REACT_APP;
 
-const Header = () => {
+const Header = ({ handleSideBar }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [hamburgerOpen, setHamburgerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => setMenuOpen(!menuOpen);
-  const toggleHamburgerMenu = () => setHamburgerOpen(!hamburgerOpen);
-
   const accountMenuRef = useRef(null);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   // const handleSearch = (event) => {
   //   const query = event.target.value.toLowerCase();
   //   setSearchQuery(query);
@@ -129,15 +124,17 @@ const Header = () => {
     console.log("LOGGED OUT");
   };
 
+  const username = useSelector((state) => state.auth?.user?.name) || "Guest";
+
   return (
-    <header className="font-jose flex-auto pb-4 px-4 w-full bg-pink-300 dark:bg-lavendar dark:text-sdl">
+    <header className="font-jose flex-auto pb-1 px-1 w-full bg-pink-300 dark:bg-lavendar dark:text-sdl">
       <div className="">
         <Breadcrumb />
 
-        <div className="header-searchbar w-full pt-2">
-          <p className="whitespace-nowrap text-[32px]/8 max-md:text-[24px]/6 font-normal">
+        <div className="relative w-full pt-1">
+          <p className="whitespace-nowrap text-[32px]/8 max-md:text-[24px]/6 font-normal pb-1">
             Welcome{" "}
-            <span className="text-sd_violet capitalize">{"UserName"}</span>
+            <span className="text-sd_violet capitalize">{username}</span>
           </p>
           <div className="flex items-end justify-end gap-2 flex-nowrap">
             <div className="relative max-[1214px]:right-0 flex items-center justify-between flex-nowrap w-[21rem] px-[1rem] py-[0.5rem] rounded-full shadow-custom_shadow border">
@@ -147,7 +144,7 @@ const Header = () => {
                 className="w-full focus:outline-none"
                 onFocus={() => setIsOpen(true)}
                 value={searchQuery}
-                onChange={()=>{}}
+                onChange={() => {}}
               />
               <button className="p-1">
                 <img
@@ -200,6 +197,7 @@ const Header = () => {
                 )}
               </div>
             )}
+
             <div ref={accountMenuRef} className="">
               <button
                 onClick={() => setIsAccountMenuOpen((prev) => !prev)}
@@ -207,6 +205,7 @@ const Header = () => {
               >
                 <img src="/icons/account.png" className="w-full" />
               </button>
+
               <div
                 className={`
           absolute right-0 mt-3 w-40 dark:bg-crypto_violet dark:text-pink-300 bg-pink-200 text-crypto_violet rounded-xl shadow-md p-1 z-10
@@ -221,7 +220,7 @@ const Header = () => {
               >
                 <div
                   onClick={() => navigate("/account")}
-                  className="flex items-center gap-3 cursor-pointer hover:bg-light_violet p-2 rounded-md hover:opacity-80"
+                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md"
                 >
                   <img
                     src="/icons/account.png"
@@ -230,24 +229,12 @@ const Header = () => {
                   />
                   <span>Account</span>
                 </div>
-                <div className="flex items-center gap-3 cursor-pointer hover:bg-light_violet p-2 rounded-md hover:opacity-80">
+                <div className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md">
                   <ThemeToggler />
                 </div>
-                {/* <div
-                  onClick={() => navigate("/settings")}
-                  className="flex items-center gap-3 cursor-pointer hover:bg-light_violet p-2 rounded-md hover:opacity-80"
-                >
-                  <img
-                    src="/icons/setting.png"
-                    alt="Settings"
-                    className="w-5 h-5"
-                  />
-                  <span>Settings</span>
-                </div> */}
                 <div
-                  // onClick={() => navigate("/logout")}
                   onClick={handleLogout}
-                  className="flex items-center gap-3 cursor-pointer hover:bg-light_violet p-2 rounded-md hover:opacity-80"
+                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md"
                 >
                   <img
                     src="/icons/logout.svg"
@@ -258,6 +245,11 @@ const Header = () => {
                 </div>
               </div>
             </div>
+            <img
+              src="/icons/hamburger.png"
+              className="w-6 mb-2 min-[987px]:hidden cursor-pointer"
+              onClick={() => handleSideBar()}
+            />
           </div>
         </div>
       </div>

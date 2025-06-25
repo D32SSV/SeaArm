@@ -5,7 +5,7 @@ const Breadcrumb = () => {
   const path = location.pathname.split("/").filter((path) => path);
 
   return (
-    <p className="whitespace-nowrap text-xs pt-4 capitalize font-jose">
+    <p className="whitespace-nowrap text-xs pt-1 capitalize font-jose">
       {path.length
         ? ["Dashboard", ...path]
             .filter(

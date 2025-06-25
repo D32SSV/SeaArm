@@ -1,6 +1,5 @@
 import { useState } from "react";
 import SideBar from "../../SideBar";
-import MobileHeader from "../../headers/mobileHeader";
 import Header from "../../headers/header";
 
 const EnhancedComponentWithHeader = (Wrapped) => {
@@ -13,8 +12,7 @@ const EnhancedComponentWithHeader = (Wrapped) => {
       <div className="flex">
         <SideBar isOpen={close} handleSideBar={handleSideBar} />
         <div className="w-[calc(100vw-238.5px)] max-[986px]:w-[100vw]">
-          <MobileHeader handleSideBar={handleSideBar} />
-          <Header />
+          <Header handleSideBar={handleSideBar} />
           <Wrapped {...props} />
         </div>
       </div>

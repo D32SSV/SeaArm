@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { login } from "../../../api/authApi";
 import Loader from "../Loader";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { login as loggedIn } from "../../../redux/slice/authSlice";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const options = ["Devta", "Indra", "Kuber", "Human", "Yamraj"];
@@ -14,9 +15,10 @@ const Login = () => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const token = useSelector((state) => state.auth.token);
 
   const dispatch = useDispatch();
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -35,7 +37,8 @@ const Login = () => {
         setErr("");
       }
       setIsLoading(!true);
-      dispatch(loggedIn({ token: response.token, user: response.user }));
+      const { token, user, data } = response;
+      dispatch(loggedIn({ token, user, data }));
       console.log(response);
     } catch (error) {
       setFormData(initialFormData);
@@ -44,6 +47,17 @@ const Login = () => {
       console.error("Login failed:", error.message);
     }
   };
+
+  useEffect(() => {
+    if (token) {
+      navigate("/dashboard");
+    }
+  }, [token]);
+
+  const user = useSelector((state) => state.auth.user);
+  const role = user?.role;
+  const isAuthenticated = Boolean(token);
+  console.log(isAuthenticated, role);
   return (
     <div className="flex items-center justify-center h-screen capitalize">
       <form

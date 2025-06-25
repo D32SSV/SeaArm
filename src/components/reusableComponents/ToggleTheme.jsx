@@ -15,7 +15,7 @@ export default function ThemeToggler() {
   }, [isDark]);
 
   return (
-    <button onClick={() => dispatch(toggleTheme())} className="flex gap-2">
+    <button onClick={() => dispatch(toggleTheme())} className="flex gap-2 cursor-pointer">
       <img
         src={isDark ? "/icons/sun.png" : "/icons/moon.png"}
         className="w-6"

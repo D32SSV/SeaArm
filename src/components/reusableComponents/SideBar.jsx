@@ -102,12 +102,11 @@ const MenuItem = ({ item, selected, onSelect }) => {
 const SideBar = ({ isOpen, handleSideBar }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.auth.user);
-  const role = user?.role;
+  const user = useSelector((state) => state.auth.user) || "";
+  const role = user?.role || null;
   const permissionsArray = user?.permissions || [];
   const location = useLocation();
   const path = location.pathname.slice(1);
-  const isPermitted = role === "admin" || permissionsArray.includes(path);
 
   const sidebarRef = useRef(null);
   //   const accountType= role || "member";
@@ -205,34 +204,24 @@ const SideBar = ({ isOpen, handleSideBar }) => {
   //     }
   //   }, [isAuthenticated, navigate]);
 
+  const checkPermission = (heading) =>
+    role === "admin" || permissionsArray.includes(heading.toLowerCase().replace(/\s+/g, "-"));
+  
   const menuItems = [
-    { source: "/task.png", isLocked: !isPermitted, heading: "Dashboard" },
-    { source: `/merchant.png`, isLocked: !isPermitted, heading: "Merchants" },
-    { source: "/cpu.png", isLocked: !isPermitted, heading: "Processors" },
-    { source: "/report.png", isLocked: !isPermitted, heading: "Txn tracking" },
-    { source: "/price-tag.png", heading: "Pricing", isLocked: !isPermitted },
-    {
-      source: "/handshake.png",
-      heading: "Settlements",
-      isLocked: !isPermitted,
-    },
-    { source: "/compliant.png", isLocked: !isPermitted, heading: "Compliance" },
-    { source: "/task.png", isLocked: !isPermitted, heading: "Task" },
-    { source: "/notes.png", isLocked: !isPermitted, heading: "Note" },
-    { source: "/meeting.png", isLocked: !isPermitted, heading: "Team" },
-    { source: "/task.png", isLocked: !isPermitted, heading: "Event Leads" },
-    { source: "/task.png", isLocked: !isPermitted, heading: "Invoice" },
-    // {
-    //   source: "/icons/team.svg",
-    //   heading: "Team",
-    //   children: [
-    //     { heading: "Team Members" },
-    //     { heading: "Approval List", isLocked: true },
-    //     { heading: "Approval Flow", isLocked: true },
-    //     { heading: "Hire Talent", isLocked: true },
-    //   ],
-    // },
+    { source: "/task.png", heading: "Dashboard", isLocked: !checkPermission("Dashboard") },
+    { source: "/merchant.png", heading: "Merchants", isLocked: !checkPermission("Merchants") },
+    { source: "/cpu.png", heading: "Processors", isLocked: !checkPermission("Processors") },
+    { source: "/report.png", heading: "Txn tracking", isLocked: !checkPermission("Txn tracking") },
+    { source: "/price-tag.png", heading: "Pricing", isLocked: !checkPermission("Pricing") },
+    { source: "/handshake.png", heading: "Settlements", isLocked: !checkPermission("Settlements") },
+    { source: "/compliant.png", heading: "Compliance", isLocked: !checkPermission("Compliance") },
+    { source: "/task.png", heading: "Task", isLocked: !checkPermission("Task") },
+    { source: "/notes.png", heading: "Note", isLocked: !checkPermission("Note") },
+    { source: "/meeting.png", heading: "Team", isLocked: !checkPermission("Team") },
+    { source: "/task.png", heading: "Event Leads", isLocked: !checkPermission("Event Leads") },
+    { source: "/task.png", heading: "Invoice", isLocked: !checkPermission("Invoice") },
   ];
+  
 
   return (
     <>
@@ -245,7 +234,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
         >
           <nav
             ref={sidebarRef}
-            className={`noScrollbar absolute z-10 whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-[#fefdff] border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px] transform ${
+            className={`noScrollbar absolute z-10 whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-pink-100 dark:bg-crypto_violet dark:text-sdl border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px] transform ${
               isOpen ? "translate-x-0" : "-translate-x-full"
             } transition-transform duration-300`}
           >
@@ -253,7 +242,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
               <div>
                 <div
                   onClick={() =>
-                    userId
+                    user
                       ? navigate("/")
                       : (window.location.href = mainWebsiteURL)
                   }
@@ -262,41 +251,20 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                   <img
                     src="/logo.png"
                     alt="logo"
-                    className="pl-10 py-3 h-[4rem]"
+                    className="h-[8rem]"
                     onClick={handleSideBar}
                   />
-                  <p className="pt-3 pb-2 text-3xl text-sl_violet">
+                  {/* <p className="pt-3 pb-2 text-3xl text-sl_violet">
                     <span className="text-[#f15252]">Crypto</span>Pool
-                  </p>
+                  </p> */}
                 </div>
-                <p className="bg-sd_violet text-center font-jose py-1 capitalize text-white font-bold text-base">
-                  {"GUEST"} Account
+                <p className="text-center font-jose py-1 capitalize text-black font-normal text-base">
+                  {role}
                 </p>
               </div>
-              {/* <div className="">
-                <span
-                  className="ml-2 flex items-center justify-start flex-nowrap py-2 cursor-pointer"
-                  onClick={() => navigate("/account")}
-                >
-                  <img
-                    src={profileimage || profilePic}
-                    alt="profile-photo"
-                    className="w-[50px] h-[50px] rounded-full mx-4"
-                  />
-                  <p className="text-2xl capitalize">{username}</p>
-                </span>
-                <div className="bg-[#e8e8e8] flex flex-col items-start pl-4">
-                  <span className="flex items-center justify-start gap-4 flex-nowrap py-1 ml-4 bg-[#e8e8e8]">
-                    <img
-                      src="/icons/notify.svg"
-                      alt="notification"
-                      className="w-[1.5rem] h-[1.65rem]"
-                    />
-                    <p className=" text-xl capitalize">
-                      {notifications?.length || 0} Notifications
-                    </p>
-                  </span>
-                </div>
+              <div className="">
+                
+                
                 <div className="mx-1 flex flex-col items-start  gap-[3px]">
                   {menuItems.slice(0, 5).map((item, id) => {
                     return (
@@ -311,7 +279,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                     );
                   })}
                 </div>
-              </div> */}
+              </div>
               <div className="h-[1px] mx-4 bg-sl_violet text-transparent">
                 Shri Ram
               </div>
@@ -376,24 +344,24 @@ const SideBar = ({ isOpen, handleSideBar }) => {
             <div>
               <div
                 onClick={() =>
-                  userId
+                  user
                     ? navigate("/")
                     : (window.location.href = mainWebsiteURL)
                 }
                 className="flex justify-center items-center whitespace-nowrap cursor-pointer flex-nowrap"
               >
-                <img
+                {/* <img
                   src="/logo.png"
                   alt="logo"
                   className="py-3 h-[4rem]"
                   onClick={handleSideBar}
-                />
+                /> */}
                 <p className="pt-3 pb-2 text-3xl text-sl_violet">
                   <span className="text-[#f15252]">Crypto</span>Pool
                 </p>
               </div>
-              <p className="bg-lime-400 text-center capitalize font-jose pt-1 pb-1 text-crypto_violet font-bold text-base">
-                {"GUEST"} Account
+              <p className="dark:bg-sl_violet bg-pink-300 text-center capitalize font-jose pt-1 pb-1 font-normal text-base">
+                {role} Account
               </p>
             </div>
             <div>
