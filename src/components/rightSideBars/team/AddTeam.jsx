@@ -3,6 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { updateData } from "../../../redux/slice/authSlice";
 import { createTeam } from "../../../api/teamApi";
 import CB2 from "../../reusableComponents/CB2";
+import Loader from "../../reusableComponents/Loader";
+import { useAuthData } from "../../../hooks/useAuthData";
 
 const roleEnum = ["Tech", "BD", "Finance", "Compliance"];
 export const permisionArr = [
@@ -21,7 +23,7 @@ export const permisionArr = [
 
 const AddTeam = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
-  const id = useSelector((state) => state?.auth?.user._id);
+  const { id, token } = useAuthData();
   const arr = [
     { item: "Name", type: "text", name: "name" },
     { item: "Role", type: "text", name: "role" },
@@ -29,7 +31,6 @@ const AddTeam = ({ isOpen, onClose }) => {
     { item: "Email", type: "email", name: "email" },
     { item: "Permissions", type: "checkbox", name: "permissions" },
   ];
-
   const [formData, setFormData] = useState({
     user: id,
     name: "",
@@ -70,10 +71,8 @@ const AddTeam = ({ isOpen, onClose }) => {
     }
     try {
       setIsLoading(true);
-      const response = await createTeam({
-        ...formData,
-      });
-      // console.log("TEAM CREATE RESPONSE>>>", response);
+      const response = await createTeam(formData, token);
+      console.log("TEAM CREATE RESPONSE>>>", response);
       if (response) {
         // await sendInvite(response);
 
@@ -125,12 +124,12 @@ const AddTeam = ({ isOpen, onClose }) => {
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out ${
+        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <form onSubmit={handleSubmit}>
-          <div className="flex flex-col items-start justify-center gap-2 mb-8">
+        <form onSubmit={handleSubmit} className="max-sm:h-full max-sm:mt-8">
+          <div className="flex flex-col items-start justify-center gap-2 mb-8 max-sm:mb-4">
             <label className="font-normal text-[28px]/7 text-text_violet">
               Name
             </label>
@@ -147,7 +146,7 @@ const AddTeam = ({ isOpen, onClose }) => {
           </div>
 
           <div className="mb-6">
-            <div className="flex items-center justify-start gap-16 whitespace-nowrap">
+            <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Role
               </label>
@@ -155,17 +154,17 @@ const AddTeam = ({ isOpen, onClose }) => {
                 name="role"
                 value={formData["role"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem]"
+                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
               >
                 <option
-                  className="font-light dark:text-pink-600 text-violet-800"
+                  className="font-light text-crypto_violet dark:text-pink-400"
                   value=""
                 >
                   Select Role
                 </option>
                 {roleEnum.map((role, idx) => (
                   <option
-                    className="font-light dark:text-pink-600 text-violet-800"
+                    className="font-light text-crypto_violet dark:text-pink-400"
                     key={idx}
                     value={role.toLocaleLowerCase()}
                   >
@@ -180,13 +179,13 @@ const AddTeam = ({ isOpen, onClose }) => {
               .map((item, id) => (
                 <div
                   key={id}
-                  className="flex items-start justify-start gap-16 whitespace-nowrap"
+                  className="flex items-start justify-start gap-16 whitespace-nowrap resp"
                 >
                   <label className="w-[80px] font-normal text-lg text-text_violet py-[0.4rem]">
                     {item.item}
                   </label>
                   {item.name === "permissions" ? (
-                    <div className="grid grid-cols-2 gap-1 mt-3">
+                    <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-1 mt-3">
                       {permisionArr.map((label, i) => (
                         <label key={i} className="cursor-pointer space-x-1">
                           <input
@@ -220,10 +219,10 @@ const AddTeam = ({ isOpen, onClose }) => {
           {err && (
             <label className="text-red-500 text-left -mt-4 mb-4">{err}</label>
           )}
-          <div className="flex items-center gap-4 flex-nowrap">
+          <div className="flex items-center gap-4 resp flex-nowrap">
             <CB2
               disabled={isLoading}
-              title={isLoading ? <LoaderThree /> : "Add"}
+              title={isLoading ? <Loader /> : "Add"}
               isBordered={true}
               type="submit"
             />

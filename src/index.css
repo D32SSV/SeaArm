@@ -24,4 +24,7 @@
   .collabDiv {
     @apply flex items-center justify-start gap-6 mt-2 mb-6 flex-wrap;
   }
+  .resp {
+    @apply max-[565px]:flex-col max-[565px]:items-start max-[565px]:gap-0
+  }
 }

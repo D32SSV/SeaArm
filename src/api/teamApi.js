@@ -1,11 +1,18 @@
 import axios from "axios";
 const BASE_URL = import.meta.env.VITE_BACKEND_API;
 
-export const createTeam = async (formdata) => {
+export const createTeam = async (formData, token) => {
   try {
-    const response = await axios.post(`${BASE_URL}/crmTeam/crmTeam`, formdata, {
-      headers: { "Content-Type": "application/json" },
-    });
+    const response = await axios.post(
+      `${BASE_URL}/crmTeam/createTeam/${formData.user}`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
     if (response.status === 200) {
       return response.data;
     } else {

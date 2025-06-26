@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import useCurrentPath from "../../hooks/useCurrentPath";
 import TeamCard from "../reusableComponents/cards/TeamCard";
 import AddTeam from "../rightSideBars/team/AddTeam";
+import { useSelector } from "react-redux";
 
 const Team = () => {
   const path = useCurrentPath();
+  const teams = useSelector((state) => state.auth.data.team);
   const [isAddTeamOpen, setIsAddTeamOpen] = useState(false);
   const [isEditTeamOpen, setIsEditTeamOpen] = useState(false);
   const [isViewTeamOpen, setIsViewTeamOpen] = useState(false);
@@ -17,11 +19,8 @@ const Team = () => {
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">
         <p className="collabHeading">Your {path}</p>
-        <button
-          className="collabButton"
-          onClick={() => handleAddTeamSideBar()}
-        >
-        Add Member
+        <button className="collabButton" onClick={() => handleAddTeamSideBar()}>
+          Add Member
         </button>
         {/* <button
           className={`font-semibold ${
@@ -39,10 +38,8 @@ const Team = () => {
         </button> */}
       </div>
       <div className="flex items-center justify-start gap-8 flex-wrap my-6">
-        {Array.from({length:50}).map((_,id)=>{
-          return (
-            <TeamCard/>
-          )
+        {teams.map((t, id) => {
+          return <TeamCard key={id} data={t}/>;
         })}
       </div>
       {/* <div className="view-more-container px-12 flex items-center justify-center flex-wrap xs:px-0">
@@ -85,10 +82,7 @@ const Team = () => {
           </div>
         </div> */}
 
-        <AddTeam
-          isOpen={isAddTeamOpen}
-          onClose={handleAddTeamSideBar}
-        />
+        <AddTeam isOpen={isAddTeamOpen} onClose={handleAddTeamSideBar} />
         {/* <EditTeam
           isOpen={isEditTeamOpen}
           onClose={handleEditTeamSideBar}
