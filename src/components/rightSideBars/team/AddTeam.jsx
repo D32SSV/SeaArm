@@ -6,7 +6,7 @@ import CB2 from "../../reusableComponents/CB2";
 import Loader from "../../reusableComponents/Loader";
 import { useAuthData } from "../../../hooks/useAuthData";
 
-const roleEnum = ["Tech", "BD", "Finance", "Compliance"];
+export const roleEnum = ["Tech", "BD", "Finance", "Compliance"];
 export const permisionArr = [
   "merchants",
   "processors",
@@ -46,6 +46,7 @@ const AddTeam = ({ isOpen, onClose }) => {
   });
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "phoneNo") {

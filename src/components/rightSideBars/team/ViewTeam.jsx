@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Delete from "../../reusableComponents/Delete";
 import { useNavigate } from "react-router-dom";
 
-const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
+const ViewTeam = ({ isOpen, onClose, team, handleEdit, viewAll = false }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const navigate = useNavigate();
   const selectedTeam = team;
@@ -50,14 +50,19 @@ const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
           <button
             className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-5 pb-4 hover:bg-sd_violet"
             onClick={() => {
-              onClose();
-              if (!viewAll) handleEdit(team);
-              else {
+              if (!viewAll) {
+                handleEdit(team);
+                onClose();
+              } else {
                 handleRedirectToSource(team);
               }
             }}
           >
-            <img src="/icons/edit.png" alt="edit" className="w-6 mb-2" />
+            <img
+              src="/icons/edit.png"
+              alt="edit"
+              className="w-7 mb-2 p-1 rounded-lg dark:bg-pink-300"
+            />
           </button>
 
           {selectedTeam && (
@@ -71,7 +76,7 @@ const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-0 w-full resp">
+              <div className="flex items-center justify-between gap-2 w-full resp">
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Role
                 </p>
@@ -84,7 +89,7 @@ const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-0 w-full resp">
+              <div className="flex items-center justify-between gap-2 w-full resp">
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Phone
                 </p>
@@ -93,7 +98,7 @@ const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-0 w-full resp">
+              <div className="flex items-center justify-between gap-2 w-full resp">
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Username
                 </p>
@@ -115,7 +120,7 @@ const ViewTeam = ({ isOpen, onClose, team, viewAll = false }) => {
                 </ol>
               </div>
               <button
-                className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-6 pb-4 hover:bg-sd_violet"
+                className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-6 pb-4 hover:bg-sd_violet hidden"
                 onClick={() => {
                   if (!viewAll) handleDeleteClick();
                   else {

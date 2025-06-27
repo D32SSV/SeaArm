@@ -3,6 +3,7 @@ import useCurrentPath from "../../hooks/useCurrentPath";
 import TeamCard from "../reusableComponents/cards/TeamCard";
 import AddTeam from "../rightSideBars/team/AddTeam";
 import ViewTeam from "../rightSideBars/team/ViewTeam";
+import EditTeam from "../rightSideBars/team/EditTeam";
 import { useSelector } from "react-redux";
 
 const Team = () => {
@@ -11,15 +12,24 @@ const Team = () => {
   const [isAddTeamOpen, setIsAddTeamOpen] = useState(false);
   const [isEditTeamOpen, setIsEditTeamOpen] = useState(false);
   const [isViewTeamOpen, setIsViewTeamOpen] = useState(false);
-  const [selectedTeam, setSelectedTeam] = useState(null);
+  const [selectedTeamForView, setSelectedTeamForView] = useState(null);
+  const [selectedTeamForEdit, setSelectedTeamForEdit] = useState(null);
 
   const handleAddTeamSideBar = () => {
     setIsAddTeamOpen((prev) => !prev);
   };
 
   const handleViewTeamSideBar = (team = null) => {
-    setSelectedTeam(team);
+    setSelectedTeamForView(team);
     setIsViewTeamOpen((prev) => !prev);
+  };
+  const handleEditTeamSideBar = (team = null) => {
+    setSelectedTeamForEdit(team);
+    setIsEditTeamOpen((prev) => !prev);
+  };
+  const handleCloseSideBar = () => {
+    setSelectedTeamForView(null);
+    setIsViewTeamOpen(false);
   };
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
@@ -56,22 +66,16 @@ const Team = () => {
       </div>
 
       <AddTeam isOpen={isAddTeamOpen} onClose={handleAddTeamSideBar} />
-      {/* <EditTeam
-          isOpen={isEditTeamOpen}
-          onClose={handleEditTeamSideBar}
-          team={selectedTeam}
-          onUpdateTeam={(updatedTeam) => {
-            setTeams((prevTeams) =>
-              prevTeams.map((team) =>
-                team._id === updatedTeam._id ? updatedTeam : team
-              )
-            );
-          }}
-        /> */}
+      <EditTeam
+        isOpen={isEditTeamOpen}
+        onClose={handleEditTeamSideBar}
+        team={selectedTeamForEdit}
+      />
       <ViewTeam
         isOpen={isViewTeamOpen}
-        onClose={handleViewTeamSideBar}
-        team={selectedTeam}
+        onClose={handleCloseSideBar}
+        team={selectedTeamForView}
+        handleEdit={handleEditTeamSideBar}
       />
     </div>
   );
