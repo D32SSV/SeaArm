@@ -10,6 +10,7 @@ import Settlements from "../../Pages/Settlements";
 import Task from "../../Pages/Task";
 import Team from "../../Pages/Team";
 import TxnTracking from "../../Pages/TxnTracking";
+import NoAccess from "../NoAccess";
 import EnhancedComponentWithHeader from "./higherOrderComponents/EnhancedComponentWithHeader";
 
 // WITH DEFAULT - COMMON HEADER
@@ -25,6 +26,7 @@ export const HocSettlements = EnhancedComponentWithHeader(Settlements);
 export const HocTask = EnhancedComponentWithHeader(Task);
 export const HocTeam = EnhancedComponentWithHeader(Team);
 export const HocTxnTracking = EnhancedComponentWithHeader(TxnTracking);
+export const HocNoAccess = EnhancedComponentWithHeader(NoAccess);
 
 // CUSTOM HEADER
 // export const HocViewAllCollaborations = EnhancedComponent(

@@ -5,6 +5,7 @@ import {
   HocInvoice,
   HocLeads,
   HocMerchant,
+  HocNoAccess,
   HocNote,
   HocPricing,
   HocProcessors,
@@ -17,13 +18,12 @@ import { Route, Routes } from "react-router-dom";
 import NotFound from "./components/reusableComponents/NotFound";
 import Login from "./components/Pages/auth/Login";
 import ProtectedRoute from "./components/Pages/auth/ProtectedRoute";
-import NoAccess from "./components/reusableComponents/NoAccess";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
-      <Route path="/noAccess" element={<NoAccess />} />
+      <Route path="/noAccess" element={<HocNoAccess />} />
       <Route
         path="/merchants"
         element={<ProtectedRoute children={<HocMerchant />} />}

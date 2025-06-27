@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { login } from "../../../api/authApi";
-import Loader from "../Loader";
+import Loader from "../../reusableComponents/Loader"; 
 import { useDispatch, useSelector } from "react-redux";
 import { login as loggedIn } from "../../../redux/slice/authSlice";
 import { useNavigate } from "react-router-dom";
