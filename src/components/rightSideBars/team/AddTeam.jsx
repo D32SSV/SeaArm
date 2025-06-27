@@ -24,18 +24,22 @@ export const permisionArr = [
 const AddTeam = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
   const { id, token } = useAuthData();
+  const data = useSelector((state) => state.auth.data);
+
   const arr = [
     { item: "Name", type: "text", name: "name" },
     { item: "Role", type: "text", name: "role" },
     { item: "Phone No.", type: "tel", name: "phoneNo" },
-    { item: "Email", type: "email", name: "email" },
+    { item: "Username", type: "text", name: "username" },
+    { item: "Password", type: "text", name: "password" },
     { item: "Permissions", type: "checkbox", name: "permissions" },
   ];
   const [formData, setFormData] = useState({
     user: id,
     name: "",
     role: "",
-    email: "",
+    username: "",
+    password: "",
     phoneNo: "",
     permissions: [],
   });
@@ -65,7 +69,7 @@ const AddTeam = ({ isOpen, onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.email) {
+    if (!formData.username) {
       setErr("Email is required");
       return;
     }
@@ -73,16 +77,21 @@ const AddTeam = ({ isOpen, onClose }) => {
       setIsLoading(true);
       const response = await createTeam(formData, token);
       console.log("TEAM CREATE RESPONSE>>>", response);
-      if (response) {
+      if (response.success) {
         // await sendInvite(response);
 
-        dispatch(updateData(response.data));
+        dispatch(
+          updateData({
+            team: [...data.team, response.data],
+          })
+        );
 
         setFormData({
           user: id,
           name: "",
           role: "",
-          email: "",
+          username: "",
+          password: "",
           phoneNo: "",
           permissions: [],
         });
@@ -109,7 +118,8 @@ const AddTeam = ({ isOpen, onClose }) => {
         user: id,
         name: "",
         role: "",
-        email: "",
+        username: "",
+        password: "",
         phoneNo: "",
         permissions: [],
       });
@@ -204,13 +214,14 @@ const AddTeam = ({ isOpen, onClose }) => {
                     </div>
                   ) : (
                     <input
+                      required
                       autoComplete="off"
                       type={item.type}
                       name={item.name}
                       value={formData[item.name]}
                       onChange={handleChange}
                       className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] placeholder-crypto_violet dark:placeholder-pink-400 "
-                      placeholder={`Enter ${item.item}`}
+                      placeholder={`Add ${item.item}`}
                     />
                   )}
                 </div>
@@ -235,7 +246,8 @@ const AddTeam = ({ isOpen, onClose }) => {
                   user: id,
                   name: "",
                   role: "",
-                  email: "",
+                  username: "",
+                  password: "",
                   phoneNo: "",
                   permissions: [],
                 });

@@ -23,7 +23,7 @@ const authSlice = createSlice({
       return initialState;
     },
     updateData: (state, action) => {
-      state.data = deepMerge(state.data, action.payload);
+      state.data = { ...state.data, ...action.payload };
     },
   },
 });

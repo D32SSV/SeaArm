@@ -30,7 +30,7 @@ function App() {
       />
       <Route
         path="/dashboard"
-        element={<ProtectedRoute children={<HocDashboard />} />}
+        element={<ProtectedRoute children={<HocDashboard />}/>}
       />
       <Route
         path="/processors"

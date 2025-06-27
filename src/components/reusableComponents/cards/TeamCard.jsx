@@ -4,9 +4,6 @@ import Delete from "../Delete";
 const TeamCard = ({
   handleClick,
   data,
-  handleView,
-  handleEdit,
-  handleDelete,
 }) => {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -36,8 +33,8 @@ const TeamCard = ({
         </div>
         <div className="flex flex-nowrap gap-1">
           <p className="font-normal text-text_violet text-[0.8rem]/3">Dept</p>
-          <p className="text-[0.8rem]/3 font-light">
-            {data?.dept ? data.dept.slice(0, 22) : "N/A"}
+          <p className="text-[0.8rem]/3 font-light capitalize">
+            {data?.role ? data.role.slice(0, 22) : "N/A"}
           </p>
         </div>
       </div>
