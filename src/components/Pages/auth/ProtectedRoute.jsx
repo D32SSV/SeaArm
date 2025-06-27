@@ -12,11 +12,10 @@ const ProtectedRoute = ({ children, redirectTo }) => {
 
   const isAuthenticated = Boolean(token);
 
-  const isPermitted = role === "admin" || permissionsArray.includes(path);
+  const isPermitted =
+    role === "admin" || permissionsArray.includes(path);
   if (!isAuthenticated) {
     return <Navigate to={"/"} replace />;
-  } else if (isAuthenticated && redirectTo) {
-    return <Navigate to={"/dashboard"} replace />;
   } else if (!isPermitted) {
     return <Navigate to={"/noAccess"} />;
   }

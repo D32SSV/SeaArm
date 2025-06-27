@@ -14,11 +14,12 @@ export const permisionArr = [
   "pricing",
   "settlements",
   "task",
-  "team",
+  // "team",
   "event-leads",
   "invoice",
   "note",
   "compliance",
+  "dashboard"
 ];
 
 const AddTeam = ({ isOpen, onClose }) => {

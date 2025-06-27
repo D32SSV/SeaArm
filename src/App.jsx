@@ -15,8 +15,8 @@ import {
 } from "./components/reusableComponents/exportingHOCs/ExportingHoc";
 import { Route, Routes } from "react-router-dom";
 import NotFound from "./components/reusableComponents/NotFound";
-import Login from "./components/reusableComponents/auth/Login";
-import ProtectedRoute from "./components/reusableComponents/auth/ProtectedRoute";
+import Login from "./components/Pages/auth/Login";
+import ProtectedRoute from "./components/Pages/auth/ProtectedRoute";
 import NoAccess from "./components/reusableComponents/NoAccess";
 
 function App() {
