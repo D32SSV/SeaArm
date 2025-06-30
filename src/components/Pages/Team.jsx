@@ -31,6 +31,7 @@ const Team = () => {
     setSelectedTeamForView(null);
     setIsViewTeamOpen(false);
   };
+  // console.table(teams);
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">

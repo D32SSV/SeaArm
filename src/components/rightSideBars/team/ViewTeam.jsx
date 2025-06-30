@@ -48,7 +48,7 @@ const ViewTeam = ({ isOpen, onClose, team, handleEdit, viewAll = false }) => {
           }`}
         >
           <button
-            className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-5 pb-4 hover:bg-sd_violet"
+            className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
             onClick={() => {
               if (!viewAll) {
                 handleEdit(team);
@@ -61,7 +61,7 @@ const ViewTeam = ({ isOpen, onClose, team, handleEdit, viewAll = false }) => {
             <img
               src="/icons/edit.png"
               alt="edit"
-              className="w-7 mb-2 p-1 rounded-lg dark:bg-pink-300"
+              className="w-7 mb-2 p-1 rounded-lg"
             />
           </button>
 

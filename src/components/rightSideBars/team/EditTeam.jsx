@@ -3,27 +3,32 @@ import { useState, useEffect } from "react";
 import CB2 from "../../reusableComponents/CB2";
 import { editTeam } from "../../../api/teamApi";
 import { permisionArr, roleEnum } from "./AddTeam";
+import { useAuthData } from "../../../hooks/useAuthData";
+import { updateData } from "../../../redux/slice/authSlice";
+import Loader from "../../reusableComponents/Loader";
+import { updateArray } from "../../../utils/updateArray";
 
 const EditTeam = ({ isOpen, onClose, team }) => {
   const dispatch = useDispatch();
-
-  const [initialFormData, setInitialFormData] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [err, setErr] = useState("");
-  const [formData, setFormData] = useState({
+  const { id, token, data } = useAuthData();
+  const initialFormData = {
     name: "",
     role: "",
     phoneNo: "",
     username: "",
     permissions: [],
     password: "",
-  });
+    user: "",
+  };
+  const [isLoading, setIsLoading] = useState(false);
+  const [err, setErr] = useState("");
+  const [formData, setFormData] = useState(initialFormData);
   const arr = [
     { item: "Name", type: "String", name: "name" },
-    { item: "Role", type: "String", name: "role", enum:roleEnum },
+    { item: "Role", type: "String", name: "role", enum: roleEnum },
     { item: "Phone No.", type: "phone", name: "phoneNo" },
     { item: "Username", type: "username", name: "username" },
-    { item: "Password", type: "text", name: "password" },
+    { item: "Reset Password", type: "text", name: "password" },
     { item: "Permissions", type: "checkbox", name: "permissions" },
   ];
   console.log("FROM EDIT TEAM", team);
@@ -32,14 +37,13 @@ const EditTeam = ({ isOpen, onClose, team }) => {
     if (team) {
       const updatedFormData = {
         name: team.name || "",
-        role: team.role || "",
-        custom_role: team.custom_role || "",
+        role: team.role.toLocaleLowerCase() || "",
         phoneNo: team.phoneNo || "",
         username: team.username || "",
         permissions: team.permissions || [],
+        user: team.user || id || "",
       };
       setFormData(updatedFormData);
-      setInitialFormData(updatedFormData);
     }
   }, [team, isOpen]);
 
@@ -79,24 +83,22 @@ const EditTeam = ({ isOpen, onClose, team }) => {
     }
     setErr("");
     try {
-      const updatedData = { ...formData };
+      const updatedData = { ...formData, _id: team._id };
       setIsLoading(true);
       console.log("THIS IS THE UPDATED DATA", updatedData);
-      const response = await editTeam(updatedData, token)
-      dispatch(updateTeamAction(team._id, response));
+      const response = await editTeam(updatedData, token);
 
-      dispatch({
-        type: "SET_ALL_USER_DATA_BY_ID",
-        payload: {
-          ...allUserData,
-          team: allUserData.team.map((t) =>
-            t._id === team._id ? { ...t, ...updatedData } : t
-          ),
-        },
-      });
-
-      onClose();
-      setIsLoading(false);
+      if (response.success) {
+        dispatch(
+          updateData({
+            team: updateArray(data.team, response.data, team._id),
+          })
+        );
+        setFormData(initialFormData);
+        onClose();
+        setErr("");
+        setIsLoading(false);
+      }
     } catch (error) {
       console.error("Error updating team:", error);
       setErr(
@@ -135,9 +137,9 @@ const EditTeam = ({ isOpen, onClose, team }) => {
               autoComplete="off"
               type="text"
               name="name"
-              value={formData["name"]}
+              value={formData["name"] ?? ""}
               onChange={handleChange}
-              className="font-light text-[28px]/7 p-[0.4rem]  max-w-[19rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
+              className="font-light text-[28px]/7 pt-[0.8rem] pb-[0.4rem]  max-w-[19rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
               placeholder="Enter Title"
             />
           </div>
@@ -156,9 +158,9 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                 {item.enum ? (
                   <select
                     name={item.name}
-                    value={formData[item.name]}
+                    value={formData[item.name] ?? ""}
                     onChange={handleChange}
-                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1"
+                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 capitalize dark:bg-violet-900 bg-pink-300 text-crypto_violet dark:text-pink-400 "
                   >
                     <option value="" disabled>
                       Select {item.item}
@@ -167,7 +169,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                       <option
                         className="font-light placeholder:text-black text-[28px]/7 mb-[0.7rem] px-1 pt-[0.8rem] pb-[0.4rem] rounded-md"
                         key={idx}
-                        value={option}
+                        value={option.toLocaleLowerCase()}
                       >
                         {option}
                       </option>
@@ -178,7 +180,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     autoComplete="off"
                     type="number"
                     name={item.name}
-                    value={formData[item.name]}
+                    value={formData[item.name] ?? ""}
                     onChange={handleChange}
                     className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
                     placeholder={`Enter ${item.item}`}
@@ -188,7 +190,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     autoComplete="off"
                     type="tel"
                     name={item.name}
-                    value={formData[item.name]}
+                    value={formData[item.name] ?? ""}
                     onChange={handleChange}
                     className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
                     placeholder={`Enter ${item.item}`}
@@ -216,7 +218,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     autoComplete="off"
                     type="text"
                     name={item.name}
-                    value={formData[item.name]}
+                    value={formData[item.name] ?? ""}
                     onChange={handleChange}
                     className={`font-light text-[20px]/5 p-[0.4rem] ${
                       item.name === "username" ? "cursor-not-allowed" : ""
@@ -231,7 +233,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
           {err && <p className="text-red-500">{err}</p>}
           <div className="flex items-center gap-4 flex-nowrap mt-6">
             <CB2
-              title={isLoading ? <LoaderThree /> : "Save"}
+              title={isLoading ? <Loader /> : "Save"}
               isBordered={true}
               type="submit"
               disabled={isLoading}

@@ -6,7 +6,7 @@ import CB2 from "../../reusableComponents/CB2";
 import Loader from "../../reusableComponents/Loader";
 import { useAuthData } from "../../../hooks/useAuthData";
 
-export const roleEnum = ["Tech", "BD", "Finance", "Compliance"];
+export const roleEnum = ["tech", "bd", "finance", "compliance"];
 export const permisionArr = [
   "merchants",
   "processors",
@@ -19,13 +19,12 @@ export const permisionArr = [
   "invoice",
   "note",
   "compliance",
-  "dashboard"
+  "dashboard",
 ];
 
 const AddTeam = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
-  const { id, token } = useAuthData();
-  const data = useSelector((state) => state.auth.data);
+  const { id, token, data } = useAuthData();
 
   const arr = [
     { item: "Name", type: "text", name: "name" },
@@ -46,7 +45,7 @@ const AddTeam = ({ isOpen, onClose }) => {
   });
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "phoneNo") {
