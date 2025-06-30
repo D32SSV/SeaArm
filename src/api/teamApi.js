@@ -4,7 +4,7 @@ const BASE_URL = import.meta.env.VITE_BACKEND_API;
 export const createTeam = async (formData, token) => {
   try {
     const response = await axios.post(
-      `${BASE_URL}/crmTeam/createTeam/${formData.user}`,
+      `${BASE_URL}/team/createTeam/${formData.user}`,
       formData,
       {
         headers: {
@@ -30,8 +30,8 @@ export const createTeam = async (formData, token) => {
 
 export const editTeam = async (formData, token) => {
   try {
-    const response = await axios.post(
-      `${BASE_URL}/crmTeam/editTeam/${formData.user}`,
+    const response = await axios.put(
+      `${BASE_URL}/team/editTeam/${formData.user}`,
       formData,
       {
         headers: {
