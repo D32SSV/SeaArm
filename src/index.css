@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Jockey+One&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,11 +8,12 @@
   --color-sl_violet: #a256ef;
   --color-crypto_violet: #8323e2;
   --height-header: 44.8vw;
+  --font-jose: "Josefin Sans", sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-pink-100 dark:bg-sdl dark:text-pink-300 text-crypto_violet;
+    @apply bg-pink-100 dark:bg-sdl dark:text-pink-300 text-crypto_violet font-jose;
   }
 }
 @layer utilities {

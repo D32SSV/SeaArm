@@ -6,6 +6,7 @@ import {
   txnDetailsToShow,
 } from "../../utils/txnDetailsToShow";
 import CopyJsonButton from "../reusableComponents/Tooltip";
+import flattenJson from "../../utils/flattenJSON";
 
 const TxnTracking = () => {
   const [txnId, setTxnId] = useState("");
@@ -44,6 +45,7 @@ const TxnTracking = () => {
       setIsLoading(false);
     }
   };
+  // console.table(flattenJson(txnData));
   return (
     <section className="container">
       <h1 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
@@ -92,32 +94,40 @@ const TxnTracking = () => {
             <h2 className="text-lg font-bold align-middle">
               Transaction Details
             </h2>
-            <CopyJsonButton data={txnData} />
+            <CopyJsonButton data={flattenJson(txnData)} />
           </div>
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-h-[35vh] overflow-y-auto pr-2 max-[325px]:grid-cols-1 max-[325px]:gap-x-28">
-            {Object.entries(txnDetailsToShow(txnData)).map(([label, value]) => (
-              <div key={label}>
-                <dt className="font-medium text-xl text-gray-700 dark:text-gray-200">
-                  {label}
-                </dt>
-                <dd className="text-gray-900 font-normal dark:text-white text-sm">
-                  {value ?? "N/A"}
-                </dd>
-              </div>
-            ))}
-            {/* {txnData?.extraDetails &&
+            {Object.entries(txnDetailsToShow(txnData.data)).map(
+              ([label, value]) => (
+                <div key={label}>
+                  <dt className="font-normal text-xl text-gray-700 dark:text-gray-200">
+                    {label}
+                  </dt>
+                  <dd className="text-gray-900 font-normal capitalize dark:text-white text-sm">
+                    {value ?? "N/A"}
+                  </dd>
+                </div>
+              )
+            )}
+          </dl>
+          <div className="h-[0.5px] rounded my-2 dark:bg-pink-300 bg-crypto_violet w-full" />
+          <h2 className="text-lg font-bold align-middle">
+            Extra Transaction Details
+          </h2>
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-h-[35vh] overflow-y-auto pr-2 max-[325px]:grid-cols-1 max-[325px]:gap-x-28">
+            {txnData?.extraDetails &&
               Object.entries(extraTxnDetailsToShow(txnData.extraDetails)).map(
                 ([label, value]) => (
                   <div key={label}>
-                    <dt className="font-medium text-xl text-gray-700 dark:text-gray-200">
+                    <dt className="font-normal text-xl text-gray-700 dark:text-gray-200">
                       {label}
                     </dt>
-                    <dd className="text-gray-900 font-normal dark:text-white text-sm">
+                    <dd className="text-gray-900 font-normal capitalize dark:text-white text-sm">
                       {value ?? "N/A"}
                     </dd>
                   </div>
                 )
-              )} */}
+              )}
           </dl>
         </article>
       )}
