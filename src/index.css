@@ -11,6 +11,19 @@
   --font-jose: "Josefin Sans", sans-serif;
 }
 
+input:-webkit-autofill {
+  background-color: #fbcfe8 !important; /* Tailwind's bg-pink-200 */
+  -webkit-box-shadow: 0 0 0px 1000px #fbcfe8 inset !important;
+  -webkit-text-fill-color: #9d174d !important; /* Optional: pink-700 text */
+  transition: background-color 9999s ease-out;
+}
+
+.dark input:-webkit-autofill {
+  background-color: #1f2937 !important; /* dark:bg-gray-800 */
+  -webkit-box-shadow: 0 0 0px 1000px #1f2937 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
 @layer base {
   body {
     @apply bg-pink-100 dark:bg-sdl dark:text-pink-300 text-crypto_violet font-jose;
@@ -31,5 +44,12 @@
   }
   .container {
     @apply overflow-auto px-2 h-[calc(100vh-7rem)];
+  }
+  .inverseTheme {
+    @apply text-pink-400 dark:text-crypto_violet;
+  }
+
+  .inverseBtn {
+    @apply bg-pink-200 text-pink-400 dark:bg-lavendar dark:text-sdl;
   }
 }
