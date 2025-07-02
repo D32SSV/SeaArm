@@ -1,35 +1,67 @@
 import React, { useState } from "react";
 import SearchById from "./txnComponents/SearchById";
+import SearchByFilter from "./txnComponents/SearchByFilter";
 
 const TxnTracking = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isSearchByIdOpen, setIsSearchByIdOpen] = useState(false);
+  const [isSearchByFilterOpen, setIsSearchByFilterOpen] = useState(true);
 
-  const toggleDropdown = () => setIsOpen((prev) => !prev);
+  const toggleSearchById = () => {
+    setIsSearchByIdOpen((prev) => !prev);
+    setIsSearchByFilterOpen(false);
+  };
+  const toggleSearchByFilter = () => {
+    setIsSearchByFilterOpen((prev) => !prev);
+    setIsSearchByIdOpen(false);
+  };
 
   return (
-    <div className="relative w-full max-w-[100vw] container">
-      <button
-        onClick={toggleDropdown}
-        className="w-full flex justify-between items-center px-4 py-0 rounded shadow shadow-pink-500 dark:shadow-crypto_violet transition my-5 inverseTheme"
-      >
-        Search By Id
-        <span
-          className={`text-4xl transform transition ${
-            isOpen ? "rotate-45" : ""
-          }`}
-        >
-          +
-        </span>
-      </button>
-
+    <div className="outer">
+      <div className="flex items-center justify-center mm:absolute gap-8 mt-2 mm:z-[1] bg-pink-400 dark:bg-sl_violet rounded px-4 pt-1 shadow shadow-pink-800 dark:shadow-violet-300">
+        <label className="cursor-pointer space-x-1">
+          <input
+            type="checkbox"
+            value={isSearchByIdOpen}
+            checked={isSearchByIdOpen}
+            onChange={toggleSearchById}
+            className=""
+          />
+          <span className="text-md font-normal text-text_violet">
+            Search By Id
+          </span>
+        </label>
+        <label className="cursor-pointer space-x-1">
+          <input
+            type="checkbox"
+            value={isSearchByFilterOpen}
+            checked={isSearchByFilterOpen}
+            onChange={toggleSearchByFilter}
+            className=""
+          />
+          <span className="text-md font-normal text-text_violet">
+            Search By Filter
+          </span>
+        </label>
+      </div>
       <div
         className={`transition-all duration-300 ease-in-out transform 
     ${
-      isOpen
+      isSearchByFilterOpen
         ? "opacity-100 scale-100 pointer-events-auto"
-        : "opacity-0 scale-95 pointer-events-none"
+        : "opacity-0 scale-95 pointer-events-none hidden"
     } shadow
-    shadow-pink-500 dark:shadow-crypto_violet rounded p-4 `}
+    shadow-pink-500 dark:shadow-crypto_violet rounded relative top-11`}
+      >
+        <SearchByFilter />
+      </div>
+      <div
+        className={` mx-1 transition-all duration-300 ease-in-out transform 
+    ${
+      isSearchByIdOpen
+        ? "opacity-100 scale-100 pointer-events-auto"
+        : "opacity-0 scale-95 pointer-events-none hidden"
+    } shadow
+    shadow-pink-500 dark:shadow-crypto_violet rounded relative top-11`}
       >
         <SearchById />
       </div>

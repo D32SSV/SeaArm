@@ -47,7 +47,7 @@ const SearchById = () => {
   };
   // console.table(flattenJson(txnData));
   return (
-    <section className="container">
+    <section className="px-2 py-2">
       <h1 className="text-2xl font-semibold inverseTheme">
         Search Transaction
       </h1>
@@ -82,7 +82,7 @@ const SearchById = () => {
             disabled={isLoading}
             className="px-5 py-2 w-max inverseBtn rounded hover:bg-pink-300 dark:hover:bg-violet-400  focus:outline-none focus:ring-0 focus:border-none disabled:opacity-50"
           >
-            {isLoading ? <Loader/> : "Search"}
+            {isLoading ? <Loader /> : "Search"}
           </button>
         </div>
       </form>
@@ -94,14 +94,15 @@ const SearchById = () => {
       )}
 
       {txnData && (
-        <article className="border p-4 rounded-md shadow-sm inverseTheme">
-          <div className="flex gap-4 items-start justify-center w-max mb-4">
+        <article className="border px-[5px] py-4 rounded-md shadow-sm inverseTheme max-h-max break-words">
+          <div className="flex flex-col mm:flex-row gap-4 items-start justify-center w-max mb-4">
             <h2 className="text-lg font-bold align-middle">
               Transaction Details
             </h2>
             <CopyJsonButton data={flattenJson(txnData)} />
           </div>
-          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-h-[35vh] overflow-y-auto pr-2 max-[325px]:grid-cols-1 max-[325px]:gap-x-28">
+
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-[325px]:grid-cols-1 max-[325px]:gap-x-28 ">
             {Object.entries(txnDetailsToShow(txnData.data)).map(
               ([label, value]) => (
                 <div key={label}>
@@ -115,11 +116,14 @@ const SearchById = () => {
               )
             )}
           </dl>
+
           <div className="h-[0.5px] rounded my-2 dark:bg-pink-300 bg-crypto_violet w-full" />
+
           <h2 className="text-lg font-bold align-middle">
             Extra Transaction Details
           </h2>
-          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-h-[35vh] overflow-y-auto pr-2 max-[325px]:grid-cols-1 max-[325px]:gap-x-28">
+
+          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-[325px]:grid-cols-1 max-[325px]:gap-x-28">
             {txnData?.extraDetails &&
               Object.entries(extraTxnDetailsToShow(txnData.extraDetails)).map(
                 ([label, value]) => (

@@ -9,6 +9,7 @@
   --color-crypto_violet: #8323e2;
   --height-header: 44.8vw;
   --font-jose: "Josefin Sans", sans-serif;
+  --breakpoint-mm: 23rem;
 }
 
 input:-webkit-autofill {
@@ -42,7 +43,7 @@ input:-webkit-autofill {
   .resp {
     @apply max-[565px]:flex-col max-[565px]:items-start max-[565px]:gap-0;
   }
-  .container {
+  .outer {
     @apply overflow-auto px-2 h-[calc(100vh-7rem)];
   }
   .inverseTheme {
