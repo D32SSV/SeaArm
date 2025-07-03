@@ -1,25 +1,37 @@
 import React, { useState } from "react";
-// import { getFilteredTxns } from "../../../api/txnApi";
+import { getFilteredTxns } from "../../../api/txnApi";
 import { useAuthData } from "../../../hooks/useAuthData";
 import Loader from "../../reusableComponents/Loader";
 
 const SearchByFilter = () => {
-  const { id, token } = useAuthData();
-
+  const { id, token, data } = useAuthData();
   const [filters, setFilters] = useState({
     merchant: "",
     processor: "",
-    amount: "",
+    limit: "",
     startDate: "",
     endDate: "",
+    status: "",
   });
 
   const [results, setResults] = useState([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
+  const merchantList = data?.pnm.merchants.map(
+    (m) => m.fullName + "-" + m.provider
+  );
+  const processorList = data?.pnm.processors;
+  const [showMerchantDropdown, setShowMerchantDropdown] = useState(false);
+  const [showProcessorDropdown, setShowProcessorDropdown] = useState(false);
   const handleChange = (e) => {
-    setFilters({ ...filters, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === "merchant") {
+      const merchantPrefix = value?.split("-")[0] || value;
+      setFilters({ ...filters, merchant: merchantPrefix });
+    } else {
+      setFilters({ ...filters, [name]: value });
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -29,12 +41,31 @@ const SearchByFilter = () => {
     setResults([]);
 
     try {
-      const response = await getFilteredTxns(id, filters, token);
+      const selectedMerchant = data.pnm.merchants.find(
+        (f) => f.fullName === filters.merchant
+      );
+
+      let updatedData = {
+        ...filters,
+        merchant: selectedMerchant._id || "",
+      };
+      const response = await getFilteredTxns(id, updatedData, token);
       if (!response.success) throw new Error("No transactions found.");
-      setResults(response.data.transactions);
+      setResults(response.data);
+      if (response.data.length === 0) {
+        setError("No data found for above selected filters");
+      }
     } catch (err) {
       setError(err.message || "Something went wrong.");
     } finally {
+      setFilters({
+        merchant: "",
+        processor: "",
+        limit: "",
+        startDate: "",
+        endDate: "",
+        status: "",
+      });
       setIsLoading(false);
     }
   };
@@ -47,27 +78,57 @@ const SearchByFilter = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="grid md:grid-cols-6 gap-4 my-4 max-w-full"
+        className="grid md:grid-cols-7 gap-4 my-4 max-w-full"
       >
-        <div>
+        <div className="relative">
           <label
             htmlFor="merchant"
             className="block text-sm font-medium inverseTheme"
           >
-            Merchant
+            Merchant+Processor
           </label>
           <input
+            required
             type="text"
             name="merchant"
             value={filters.merchant}
-            onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 placeholder:text-pink-500"
+            onChange={(e) => {
+              handleChange(e);
+              setShowMerchantDropdown(true);
+            }}
+            onFocus={() => setShowMerchantDropdown(true)}
+            onBlur={() => setTimeout(() => setShowMerchantDropdown(false), 150)}
+            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
             placeholder="Enter merchant"
-          />          
-          
+            autoComplete="off"
+          />
+          {showMerchantDropdown && merchantList.length > 0 && (
+            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-pink-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
+              {merchantList
+                .filter((m) =>
+                  m.toLowerCase().includes(filters.merchant.toLowerCase())
+                )
+                .map((merchant, idx) => (
+                  <li
+                    key={idx}
+                    onMouseDown={() => {
+                      const merchantPrefix = merchant.split("-")[0];
+                      setFilters((prev) => ({
+                        ...prev,
+                        merchant: merchantPrefix,
+                      }));
+                      setShowMerchantDropdown(false);
+                    }}
+                    className="px-4 py-2 cursor-pointer hover:bg-pink-100 dark:hover:bg-gray-600"
+                  >
+                    {merchant}
+                  </li>
+                ))}
+            </ul>
+          )}
         </div>
 
-        <div>
+        <div className="relative">
           <label
             htmlFor="processor"
             className="block text-sm font-medium inverseTheme"
@@ -78,27 +139,74 @@ const SearchByFilter = () => {
             type="text"
             name="processor"
             value={filters.processor}
-            onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 placeholder:text-pink-500"
-            placeholder="Enter processor"
+            onChange={(e) => {
+              handleChange(e);
+              setShowProcessorDropdown(true);
+            }}
+            onFocus={() => setShowProcessorDropdown(true)}
+            onBlur={() =>
+              setTimeout(() => setShowProcessorDropdown(false), 150)
+            }
+            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            placeholder="Enter merchant"
+            autoComplete="off"
           />
+          {showProcessorDropdown && processorList.length > 0 && (
+            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-pink-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
+              {processorList
+                .filter((m) =>
+                  m.toLowerCase().includes(filters.processor.toLowerCase())
+                )
+                .map((processor, idx) => (
+                  <li
+                    key={idx}
+                    onMouseDown={() => {
+                      setFilters((prev) => ({ ...prev, processor }));
+                      setShowProcessorDropdown(false);
+                    }}
+                    className="px-4 py-2 cursor-pointer hover:bg-pink-100 dark:hover:bg-gray-600"
+                  >
+                    {processor}
+                  </li>
+                ))}
+            </ul>
+          )}
         </div>
 
         <div>
           <label
-            htmlFor="amount"
+            htmlFor="limit"
             className="block text-sm font-medium inverseTheme"
           >
-            Amount
+            Limit To
           </label>
           <input
             type="number"
-            name="amount"
-            value={filters.amount}
+            name="limit"
+            value={filters.limit}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 placeholder:text-pink-500"
-            placeholder="Enter amount"
+            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            placeholder="Enter limit"
           />
+        </div>
+        <div>
+          <label
+            htmlFor="status"
+            className="block text-sm font-medium inverseTheme"
+          >
+            Status
+          </label>
+          <select
+            name="status"
+            value={filters.status || ""}
+            onChange={handleChange}
+            className="capitalize w-full px-4 py-[0.6rem] rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+          >
+            <option value="">Select status</option>
+            {["init_pending", "success", "failed"].map((o, index) => {
+              return <option value={o}>{o}</option>;
+            })}
+          </select>
         </div>
 
         <div>
@@ -113,7 +221,7 @@ const SearchByFilter = () => {
             name="startDate"
             value={filters.startDate}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600"
+            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600"
           />
         </div>
 
@@ -129,7 +237,7 @@ const SearchByFilter = () => {
             name="endDate"
             value={filters.endDate}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600"
+            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600"
           />
         </div>
 
@@ -144,32 +252,42 @@ const SearchByFilter = () => {
         </div>
       </form>
 
-      {error && <div className="text-red-600 font-medium mb-4">{error}</div>}
+      {error && (
+        <div className="text-red-600 font-medium mb-4 text-center">{error}</div>
+      )}
 
       {results.length > 0 && (
         <div className="overflow-x-auto mt-4 rounded-md border shadow-md inverseTheme">
-          <table className="min-w-full text-sm text-left text-gray-900 dark:text-white">
+          <table className="min-w-full text-sm text-left text-gray-900 dark:text-pink-500">
             <thead className="text-xs uppercase bg-pink-100 dark:bg-gray-700 text-pink-600 dark:text-pink-300">
               <tr>
-                <th className="px-4 py-2">ID</th>
+                <th className="px-4 py-2">S.No.</th>
+                <th className="px-4 py-2">CPT Txn ID</th>
                 <th className="px-4 py-2">Merchant</th>
+                <th className="px-4 py-2">Merchant Order Id</th>
                 <th className="px-4 py-2">Processor</th>
+                <th className="px-4 py-2">Processor Txn Id</th>
                 <th className="px-4 py-2">Amount</th>
+                <th className="px-4 py-2">Status</th>
                 <th className="px-4 py-2">Date</th>
               </tr>
             </thead>
             <tbody>
-              {results.map((txn) => (
+              {results.map((txn, index) => (
                 <tr
-                  key={txn.id}
+                  key={txn._id}
                   className="border-t border-gray-200 dark:border-gray-600 hover:bg-pink-50 dark:hover:bg-gray-800"
                 >
-                  <td className="px-4 py-2">{txn.id}</td>
-                  <td className="px-4 py-2">{txn.merchant || "N/A"}</td>
-                  <td className="px-4 py-2">{txn.processor || "N/A"}</td>
-                  <td className="px-4 py-2">{txn.amount}</td>
+                  <td className="px-4 py-2">{index + 1}</td>
+                  <td className="px-4 py-2">{txn._id}</td>
+                  <td className="px-4 py-2">{txn.merchantName || "N/A"}</td>
+                  <td className="px-4 py-2">{txn.orderId}</td>
+                  <td className="px-4 py-2">{txn.provider || "N/A"}</td>
+                  <td className="px-4 py-2">{txn.acquirerOrderId || "N/A"}</td>
+                  <td className="px-4 py-2">{txn.fromAmount || "N/A"}</td>
+                  <td className="px-4 py-2">{txn.status || "N/A"}</td>
                   <td className="px-4 py-2">
-                    {new Date(txn.date).toLocaleString()}
+                    {new Date(txn.createdAt).toLocaleString()}
                   </td>
                 </tr>
               ))}
