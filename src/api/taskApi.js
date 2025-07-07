@@ -54,3 +54,27 @@ export const editTask = async (userId, formData, token) => {
     throw new Error(message);
   }
 };
+
+export const deleteTask = async (userId, formData, token) => {
+  try {
+    const response = await axios.delete(`${BASE_URL}/task/delete/${userId}`, {
+      data: formData,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (response.status === 200) {
+      return response.data;
+    } else {
+      throw new Error("Could not delete Task");
+    }
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unknown error occurred during Task deletion";
+    console.error("Task delete error:", message);
+    throw new Error(message);
+  }
+};

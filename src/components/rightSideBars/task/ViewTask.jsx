@@ -1,29 +1,48 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Delete from "../../reusableComponents/Delete";
 import { useNavigate } from "react-router-dom";
 import { dateConverter } from "../../../utils/dateConverter";
 import { useAuthData } from "../../../hooks/useAuthData";
-
+import { deleteTask } from "../../../api/taskApi";
+import { useDispatch } from "react-redux";
+import { updateData } from "../../../redux/slice/authSlice";
 const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const navigate = useNavigate();
-  const { data } = useAuthData();
+  const { id, data, token } = useAuthData();
   const selectedTask = task;
-  const teams = data.task.team||[];
+  const teams = data.task.team || [];
+
   const teamMapping = teams.reduce((accumulator, item) => {
     accumulator[item._id] = item.name;
     return accumulator;
   }, {});
-  console.log("THIS IS THE SELECTED Task", task);
 
+  const [err, setErr] = useState("");
+  const dispatch = useDispatch();
   const handleDeleteClick = () => {
     setDeleteModalOpen(true);
   };
+  const deleteObject = { _id: task?._id, crmUser: id };
 
-  const confirmDelete = () => {
-    handleDelete(task?._id);
-    setDeleteModalOpen(false);
-    onClose();
+  const confirmDelete = async () => {
+    const response = await deleteTask(task.crmUser || id, deleteObject, token);
+    if (response.success) {
+      let updatedTask = data.task.task.filter((t) => t._id !== task._id);
+      let teams = data.task.team;
+      let payload = { task: updatedTask, team: teams };
+      dispatch(
+        updateData({
+          task: payload,
+        })
+      );
+      setDeleteModalOpen(false);
+      onClose();
+    } else {
+      setErr("Deletion Failed");
+      setDeleteModalOpen(false);
+      onClose();
+    }
   };
 
   const cancelDelete = () => {
@@ -41,6 +60,8 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
       state: { isOpen: true, id: _id },
     });
   };
+  console.log(">>>><<<<<", task);
+
   return (
     <>
       <div
@@ -54,23 +75,25 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
             isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <button
-            className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
-            onClick={() => {
-              if (!viewAll) {
-                handleEdit(task);
-                onClose();
-              } else {
-                handleRedirectToSource(task);
-              }
-            }}
-          >
-            <img
-              src="/icons/edit.png"
-              alt="edit"
-              className="w-7 mb-2 p-1 rounded-lg"
-            />
-          </button>
+          {task?.status !== "completed" && (
+            <button
+              className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
+              onClick={() => {
+                if (!viewAll) {
+                  handleEdit(task);
+                  onClose();
+                } else {
+                  handleRedirectToSource(task);
+                }
+              }}
+            >
+              <img
+                src="/icons/edit.png"
+                alt="edit"
+                className="w-7 mb-2 p-1 rounded-lg"
+              />
+            </button>
+          )}
 
           {selectedTask && (
             <>
@@ -99,7 +122,7 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
                   ETA
                 </p>
                 <p className="font-light text-[20px]/5 mb-[0.4rem] w-full">
-                  {dateConverter(selectedTask?.eta) || "N/A"}
+                  {selectedTask?.eta ? dateConverter(selectedTask?.eta) : "N/A"}
                 </p>
               </div>
 
@@ -120,19 +143,22 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
                 </p>
               </div>
               <button
-                className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-6 pb-4 hover:bg-sd_violet hidden"
+                className={`h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-2 pt-6 pb-4 hover:bg-red-500 dark:bg-pink-300 ${
+                  task.status === "completed" ? "" : "hidden"
+                }`}
                 onClick={() => {
                   if (!viewAll) handleDeleteClick();
                   else {
                     handleRedirectToSource(task);
                   }
                 }}
-                disabled
+                disabled={task.status !== "completed"}
               >
                 <img src="/icons/trash.png" alt="delete" className="mb-2 w-6" />
               </button>
             </>
           )}
+          {err && <small className="text-red-500 text-left">{err}</small>}
         </div>
       </div>
       {deleteModalOpen && (

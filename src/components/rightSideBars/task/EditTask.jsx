@@ -36,7 +36,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
       const updatedFormData = {
         task: task.task || "",
         assignedTo: task.assignedTo.toLocaleLowerCase() || "",
-        eta: task?.eta.split("T")[0] || "",
+        eta: task?.eta?.split("T")[0] || "",
         notes: task.notes || "",
         status: task.status || [],
         crmUser: task.crmUser || id || "",
@@ -90,10 +90,10 @@ const EditTask = ({ isOpen, onClose, task }) => {
         token
       );
 
-      let updatedTask = updateArray(data.task.task, response.data, task._id);
-      let teams = data.task.team;
-      let payload = { task: updatedTask, team: teams };
       if (response.success) {
+        let updatedTask = updateArray(data.task.task, response.data, task._id);
+        let teams = data.task.team;
+        let payload = { task: updatedTask, team: teams };
         dispatch(
           updateData({
             task: payload,

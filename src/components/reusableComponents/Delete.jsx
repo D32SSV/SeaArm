@@ -6,20 +6,20 @@ const Delete = ({ onConfirm, onCancel }) => {
     };
     return (
       <div
-        className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center transition-all duration-300 ease-in-out font-jose z-10"
+        className="fixed inset-0 dark:bg-crypto_violet/80 bg-pink-500/30 flex justify-center items-center transition-all duration-300 ease-in-out font-jose z-10"
         onClick={handleOutSideClick}
       >
-        <div className="fixed h-[18vh] w-[35vw] bg-white rounded-3xl border-1 border-light_violet shadow-custom_shadow flex flex-col items-center justify-center gap-8">
+        <div className="fixed h-max w-max p-8 dark:bg-sdl bg-pink-400 dark:border-crypto_violet border-pink-400 rounded-3xl border-1 shadow-custom_shadow flex flex-col items-center justify-center gap-8">
           <p className="text-[28px]/7">Are you sure you want to delete?</p>
           <div className="flex items-center justify-between gap-8">
             <button
-              className="w-[8rem] py-1 px-6 text-lg text-center rounded-xl border-r-1 border-b-1 border-light_violet hover:bg-[#a27dc9]"
+              className="w-max pt-2 pb-1 px-12 text-lg text-center rounded-xl border-r-1 border-b-1 text-pink-600 hover:text-pink-100 dark:hover:bg-pink-500 hover:bg-sdl bg-pink-300"
               onClick={onConfirm}
             >
               Yes
             </button>
             <button
-              className="w-[8rem] py-1 px-6 text-lg text-center rounded-xl border-r-1 border-b-1 border-light_violet bg-l_blue hover:bg-white"
+              className="w-max pt-2 pb-1 px-12 text-lg text-center rounded-xl border-r-1 border-b-1 dark:border-crypto_violet border-pink-600 dark:bg-pink-500 bg-sdl"
               onClick={onCancel}
             >
               No

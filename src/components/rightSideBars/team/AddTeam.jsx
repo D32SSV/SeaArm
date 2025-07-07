@@ -77,7 +77,7 @@ const AddTeam = ({ isOpen, onClose }) => {
     try {
       setIsLoading(true);
       const response = await createTeam(formData, token);
-      console.log("TEAM CREATE RESPONSE>>>", response);
+      // console.log("TEAM CREATE RESPONSE>>>", response);
       if (response.success) {
         // await sendInvite(response);
 
