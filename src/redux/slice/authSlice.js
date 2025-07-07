@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import deepMerge from "../../utils/DeepMerge";
 
 const initialState = {
   isLoggedIn: false,
