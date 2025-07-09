@@ -151,7 +151,7 @@ const AddTeam = ({ isOpen, onClose }) => {
               required
               value={formData["name"]}
               onChange={handleChange}
-              className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
+              className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
               placeholder="Enter Name"
             />
           </div>
@@ -165,7 +165,7 @@ const AddTeam = ({ isOpen, onClose }) => {
                 name="role"
                 value={formData["role"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
+                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
               >
                 <option
                   className="font-light text-crypto_violet dark:text-pink-400"
@@ -221,7 +221,7 @@ const AddTeam = ({ isOpen, onClose }) => {
                       name={item.name}
                       value={formData[item.name]}
                       onChange={handleChange}
-                      className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] placeholder-crypto_violet dark:placeholder-pink-400 "
+                      className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] placeholder-crypto_violet dark:placeholder-pink-400 "
                       placeholder={`Add ${item.item}`}
                     />
                   )}

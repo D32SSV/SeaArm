@@ -106,7 +106,7 @@ const AddTask = ({ isOpen, onClose }) => {
               required
               value={formData["task"]}
               onChange={handleChange}
-              className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
+              className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
               placeholder="Enter Task"
             />
           </div>
@@ -120,7 +120,7 @@ const AddTask = ({ isOpen, onClose }) => {
                 name="assignedTo"
                 value={formData["assignedTo"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400 capitalize"
+                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400 capitalize"
               >
                 <option
                   className="font-light text-crypto_violet dark:text-pink-400"
@@ -149,7 +149,7 @@ const AddTask = ({ isOpen, onClose }) => {
                 name="eta"
                 value={formData["eta"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
+                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
                 placeholder="Enter ETA"
               />
             </div>
@@ -164,8 +164,8 @@ const AddTask = ({ isOpen, onClose }) => {
                 required
                 value={formData["notes"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
-                placeholder="Enter Notes"
+                className="font-light dark:bg-violet-900 bg-pink-300 focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 max-w-[65vw] min-h-[20vh]"
+                placeholder="Enter notes, links, related information"
               />
             </div>
             <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
@@ -176,7 +176,7 @@ const AddTask = ({ isOpen, onClose }) => {
                 name="status"
                 value={formData["status"]}
                 onChange={handleChange}
-                className="font-light capitalize dark:bg-violet-900 bg-pink-300 max-w-[14rem] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
+                className="font-light capitalize dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
               >
                 <option
                   className="font-light text-crypto_violet dark:text-pink-400"

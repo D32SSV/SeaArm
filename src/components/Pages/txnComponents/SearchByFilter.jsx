@@ -204,7 +204,11 @@ const SearchByFilter = () => {
           >
             <option value="">Select status</option>
             {["init_pending", "success", "failed"].map((o, index) => {
-              return <option value={o}>{o}</option>;
+              return (
+                <option key={index} value={o}>
+                  {o}
+                </option>
+              );
             })}
           </select>
         </div>
