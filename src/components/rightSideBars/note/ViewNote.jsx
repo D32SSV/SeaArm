@@ -24,9 +24,8 @@ const ViewNote = ({ isOpen, onClose, note, handleEdit, viewAll = false }) => {
     setIsLoading(true);
     const response = await deleteNote(note.crmUser || id, deleteObject, token);
     if (response.success) {
-      let updatedTask = data.note.note.filter((t) => t._id !== note._id);
-      let teams = data.note.team;
-      let payload = { note: updatedTask, team: teams };
+      let updatedNote = data.note.filter((t) => t._id !== note._id);
+      let payload = updatedNote;
       dispatch(
         updateData({
           note: payload,
@@ -111,10 +110,24 @@ const ViewNote = ({ isOpen, onClose, note, handleEdit, viewAll = false }) => {
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Note
                 </p>
-                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] max-h-[20vh] rounded-md overflow-y-auto">
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
                   {selectedNote?.note ? selectedNote?.note : "N/A"}
                 </p>
               </div>
+              {selectedNote?.updatedBy && (
+                <div className="flex items-center justify-between gap-2 w-full resp">
+                  <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
+                    Updated By
+                  </p>
+                  <p className="font-light text-[20px]/5 mb-[0.4rem] w-full">
+                    {selectedNote?.updatedBy ? selectedNote?.updatedBy : "N/A"},
+                    On
+                    {selectedNote?.updatedAt
+                      ? " " + dateConverter(selectedNote?.updatedAt)
+                      : "N/A"}
+                  </p>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-2 w-full resp">
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Created By

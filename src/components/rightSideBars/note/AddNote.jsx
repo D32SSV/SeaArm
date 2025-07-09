@@ -37,7 +37,7 @@ const AddNote = ({ isOpen, onClose }) => {
       return;
     }
     try {
-      console.log("DATA>>>", formData);
+      // console.log("DATA>>>", formData);
       setIsLoading(true);
       const response = await createNote(id, formData, token);
       console.log("Note CREATE RESPONSE>>>", response);

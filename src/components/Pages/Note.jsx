@@ -8,9 +8,11 @@ import { useAuthData } from "../../hooks/useAuthData";
 import { deleteNote } from "../../api/noteApi";
 import { updateData } from "../../redux/slice/authSlice";
 import Delete from "../reusableComponents/Delete";
+import { useDispatch } from "react-redux";
 
 const Note = () => {
   const path = useCurrentPath();
+  const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
   const notes = data.note;
 
@@ -45,6 +47,7 @@ const Note = () => {
     const formData = { _id: note._id, crmUser: id };
     setIsLoading(true);
     const response = await deleteNote(id, formData, token);
+    console.log(response, "FROM DAELETE");
     if (response.success) {
       let payload = data.note.filter((n) => n._id !== note._id);
       dispatch(

@@ -1,69 +1,50 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
 import CB2 from "../../reusableComponents/CB2";
-import { editTeam } from "../../../api/teamApi";
 import { useAuthData } from "../../../hooks/useAuthData";
 import { updateData } from "../../../redux/slice/authSlice";
 import Loader from "../../reusableComponents/Loader";
 import { updateArray } from "../../../utils/updateArray";
-import { editTask } from "../../../api/taskApi";
+import { editNote } from "../../../api/noteApi";
+import { dateConverter } from "../../../utils/dateConverter";
 
-const EditNote = ({ isOpen, onClose, task }) => {
+const EditNote = ({ isOpen, onClose, note }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
-  const teams = data.task.team || [];
+  const user = useSelector((state) => state.auth.user.name);
   const initialFormData = {
-    task: "",
-    assignedTo: "",
-    eta: "",
-    notes: "",
-    status: "",
-    crmUser: id,
+    title: "",
+    createdBy: "",
+    note: "",
+    createdAt: "",
+    updatedBy: "",
   };
   const [isLoading, setIsLoading] = useState(false);
   const [err, setErr] = useState("");
   const [formData, setFormData] = useState(initialFormData);
   const arr = [
-    { item: "Task", type: "text", name: "task" },
-    { item: "Assigned To", type: "text", name: "assignedTo" },
-    { item: "ETA", type: "date", name: "eta" },
-    { item: "Notes", type: "text", name: "notes" },
-    { item: "Status", type: "text", name: "status" },
+    { item: "Title", type: "text", name: "title" },
+    { item: "Created By", type: "text", name: "createdBy" },
+    { item: "Updated By", type: "text", name: "updatedBy" },
+    { item: "Note", type: "text", name: "note" },
   ];
 
   useEffect(() => {
-    if (task) {
+    if (note) {
       const updatedFormData = {
-        task: task.task || "",
-        assignedTo: task.assignedTo.toLocaleLowerCase() || "",
-        eta: task?.eta?.split("T")[0] || "",
-        notes: task.notes || "",
-        status: task.status || [],
-        crmUser: task.crmUser || id || "",
+        note: note.note || "",
+        title: note.title || "",
+        createdBy: note.createdBy || "",
+        createdAt: note.createdAt || "",
+        updatedBy: user || "",
       };
       setFormData(updatedFormData);
     }
-  }, [task, isOpen]);
+  }, [note, isOpen]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    if (name === "phoneNo") {
-      const digitsOnly = value.replace(/\D/g, "");
-      setFormData((prev) => ({ ...prev, phoneNo: digitsOnly }));
-    } else if (name === "permissions") {
-      const selectedPermission = e.target.value;
-      setFormData((prev) => ({
-        ...prev,
-        permissions: prev.permissions.includes(selectedPermission)
-          ? prev.permissions.filter((p) => p !== selectedPermission)
-          : [...prev.permissions, selectedPermission],
-      }));
-    } else
-      setFormData((prevData) => ({
-        ...prevData,
-        [name]: value,
-        ...(name === "role" && value !== "Other" ? { custom_role: "" } : {}),
-      }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
@@ -71,32 +52,22 @@ const EditNote = ({ isOpen, onClose, task }) => {
     if (!isFormChanged()) {
       return;
     }
-    // if (formData.phoneNo.length !== 0 && formData.phoneNo.length !== 10) {
-    //   setErr("Phone No must be of 10 digits");
-    //   return;
-    // }
-    if (!formData.task) {
-      setErr("Name is required");
+    if (!formData.note || !formData.title) {
+      setErr("Note & Title are required");
       return;
     }
     setErr("");
     try {
-      const updatedData = { ...formData, _id: task._id };
+      const updatedData = { ...formData, _id: note._id };
       setIsLoading(true);
       // console.log("THIS IS THE UPDATED DATA", updatedData);
-      const response = await editTask(
-        formData.crmUser || id,
-        updatedData,
-        token
-      );
+      const response = await editNote(id, updatedData, token);
 
       if (response.success) {
-        let updatedTask = updateArray(data.task.task, response.data, task._id);
-        let teams = data.task.team;
-        let payload = { task: updatedTask, team: teams };
+        let payload = updateArray(data.note, response.data, note._id);
         dispatch(
           updateData({
-            task: payload,
+            note: payload,
           })
         );
         setFormData(initialFormData);
@@ -105,9 +76,9 @@ const EditNote = ({ isOpen, onClose, task }) => {
         setIsLoading(false);
       }
     } catch (error) {
-      console.error("Error updating task:", error);
+      console.error("Error updating note:", error);
       setErr(
-        "Failed to update task. Please try again.",
+        "Failed to update note. Please try again.",
         error.response?.data || error.message
       );
       setIsLoading(false);
@@ -138,109 +109,46 @@ const EditNote = ({ isOpen, onClose, task }) => {
         <form onSubmit={handleSubmit} className="max-sm:h-full max-sm:mt-8">
           <div className="flex flex-col items-start justify-center gap-2 mb-4">
             <label className="font-normal text-[28px]/7 text-text_violet">
-              Task
+              Title
             </label>
             <input
               autoComplete="off"
               type="text"
-              name="task"
+              name="title"
               required
-              value={formData["task"]}
+              value={formData["title"]}
               onChange={handleChange}
               className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
-              placeholder="Enter Task"
+              placeholder="Enter Title"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                Assigned To
-              </label>
-              <select
-                name="assignedTo"
-                value={formData["assignedTo"]}
-                onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400 capitalize"
-              >
-                <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
-                  value=""
-                >
-                  Select Member
-                </option>
-                {teams.map((t, idx) => (
-                  <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
-                    key={idx}
-                    value={t?._id}
-                  >
-                    {t?.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
-              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                ETA
-              </label>
-              <input
-                autoComplete="off"
-                type="date"
-                name="eta"
-                value={formData["eta"]}
-                onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
-                placeholder="Enter ETA"
-              />
-            </div>
-            <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
-              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                Notes
+                Note
               </label>
               <textarea
                 autoComplete="off"
                 type="text"
-                name="notes"
+                name="note"
                 required
-                value={formData["notes"]}
+                value={formData["note"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
-                placeholder="Enter notes, links, related information"
+                className="font-light dark:bg-violet-900 bg-pink-300 focus:outline-none text-[28px]/7 mb-2 rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 min-h-[20vh] max-w-[65vw]"
+                placeholder="Enter note, links, related information"
               />
             </div>
-            <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
-              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                Status
-              </label>
-              <select
-                name="status"
-                value={formData["status"]}
-                onChange={handleChange}
-                className="font-light capitalize dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
-              >
-                <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
-                  value=""
-                >
-                  Select Status
-                </option>
-                {[
-                  "not started",
-                  "in progress",
-                  "on hold",
-                  "blocked",
-                  "completed",
-                ].map((status, idx) => (
-                  <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
-                    key={idx}
-                    value={status}
-                  >
-                    {status}
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-start justify-between gap-2 flex-col w-full resp">
+              <p className="font-normal text-[18px]/4 pb-[0.4rem] whitespace-nowrap w-[10vw]">
+                Created By
+              </p>
+              <p className="font-light text-[20px]/5 mb-[0.4rem] w-full">
+                {formData?.createdBy ? formData?.createdBy : "N/A"}, On
+                {formData?.createdAt
+                  ? " " + dateConverter(formData?.createdAt)
+                  : "N/A"}
+              </p>
             </div>
           </div>
           {err && (

@@ -51,3 +51,30 @@ export const deleteNote = async (userId, formData, token) => {
     return error;
   }
 };
+
+export const editNote = async (userId, formData, token) => {
+  try {
+    const response = await axios.put(
+      `${BASE_URL}/note/edit/${userId}`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (response.status === 200 || response.success) {
+      return response.data;
+    } else {
+      return response;
+    }
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unknown error occurred during Note updation";
+    console.error("Note update error:", message);
+    return error;
+  }
+};
