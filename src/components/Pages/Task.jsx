@@ -10,7 +10,7 @@ const Task = () => {
   const path = useCurrentPath();
   const { data } = useAuthData();
   const tasks = data.task.task;
-  console.log("TASK PAGE>><<<", data);
+  // console.log("TASK PAGE>><<<", data);
 
   const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
   const [isEditTaskOpen, setIsEditTaskOpen] = useState(false);

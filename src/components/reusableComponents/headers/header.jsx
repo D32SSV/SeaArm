@@ -118,10 +118,10 @@ const Header = ({ handleSideBar }) => {
   const handleLogout = () => {
     dispatch(logout());
     persistor.purge().then(() => {
-      console.log("NAVIGATOR");
+      // console.log("NAVIGATOR");
       navigate("/");
     });
-    console.log("LOGGED OUT");
+    // console.log("LOGGED OUT");
   };
 
   const username = useSelector((state) => state.auth?.user?.name) || "Guest";

@@ -39,7 +39,7 @@ const Login = () => {
       setIsLoading(!true);
       const { token, user, data } = response;
       dispatch(loggedIn({ token, user, data }));
-      console.log(response);
+      // console.log(response);
     } catch (error) {
       setFormData(initialFormData);
       setErr(error.message);
@@ -57,7 +57,7 @@ const Login = () => {
   const user = useSelector((state) => state.auth.user);
   const role = user?.role;
   const isAuthenticated = Boolean(token);
-  console.log(isAuthenticated, role);
+  // console.log(isAuthenticated, role);
   return (
     <div className="flex items-center justify-center h-screen capitalize">
       <form

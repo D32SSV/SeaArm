@@ -67,7 +67,7 @@ export const deleteTask = async (userId, formData, token) => {
     if (response.status === 200) {
       return response.data;
     } else {
-      throw new Error("Could not delete Task");
+      return response;
     }
   } catch (error) {
     const message =
@@ -75,6 +75,6 @@ export const deleteTask = async (userId, formData, token) => {
       error.message ||
       "An unknown error occurred during Task deletion";
     console.error("Task delete error:", message);
-    throw new Error(message);
+    return error;
   }
 };

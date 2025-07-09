@@ -19,6 +19,7 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
   }, {});
 
   const [err, setErr] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
   const handleDeleteClick = () => {
     setDeleteModalOpen(true);
@@ -26,6 +27,7 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
   const deleteObject = { _id: task?._id, crmUser: id };
 
   const confirmDelete = async () => {
+    setIsLoading(true);
     const response = await deleteTask(task.crmUser || id, deleteObject, token);
     if (response.success) {
       let updatedTask = data.task.task.filter((t) => t._id !== task._id);
@@ -36,12 +38,20 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
           task: payload,
         })
       );
+      if (err) {
+        setErr("");
+      }
       setDeleteModalOpen(false);
+      setIsLoading(!true);
       onClose();
-    } else {
-      setErr("Deletion Failed");
-      setDeleteModalOpen(false);
-      onClose();
+    } else if (!response.success) {
+      setErr(response.message, " Try Later");
+      setTimeout(() => {
+        setIsLoading(!true);
+        setDeleteModalOpen(false);
+        onClose();
+        setErr("");
+      }, 1500);
     }
   };
 
@@ -60,7 +70,7 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
       state: { isOpen: true, id: _id },
     });
   };
-  console.log(">>>><<<<<", task);
+  // console.log(">>>><<<<<", task);
 
   return (
     <>
@@ -158,11 +168,10 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
               </button>
             </>
           )}
-          {err && <small className="text-red-500 text-left">{err}</small>}
         </div>
       </div>
       {deleteModalOpen && (
-        <Delete onConfirm={confirmDelete} onCancel={cancelDelete} />
+        <Delete onConfirm={confirmDelete} onCancel={cancelDelete} err={err} />
       )}
     </>
   );

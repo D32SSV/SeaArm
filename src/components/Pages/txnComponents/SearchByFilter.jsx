@@ -70,7 +70,7 @@ const SearchByFilter = () => {
     }
   };
 
-  console.log(">>>>", filters);
+  // console.log(">>>>", filters);
 
   return (
     <section className="px-2 py-2">

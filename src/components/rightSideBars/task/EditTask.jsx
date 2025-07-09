@@ -83,7 +83,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
     try {
       const updatedData = { ...formData, _id: task._id };
       setIsLoading(true);
-      console.log("THIS IS THE UPDATED DATA", updatedData);
+      // console.log("THIS IS THE UPDATED DATA", updatedData);
       const response = await editTask(
         formData.crmUser || id,
         updatedData,

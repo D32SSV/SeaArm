@@ -7,7 +7,7 @@ const ViewTeam = ({ isOpen, onClose, team, handleEdit, viewAll = false }) => {
   const navigate = useNavigate();
   const selectedTeam = team;
 
-  console.log("THIS IS THE SELECTED TEAM", team);
+  // console.log("THIS IS THE SELECTED TEAM", team);
 
   const handleDeleteClick = () => {
     setDeleteModalOpen(true);

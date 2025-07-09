@@ -31,7 +31,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
     { item: "Reset Password", type: "text", name: "password" },
     { item: "Permissions", type: "checkbox", name: "permissions" },
   ];
-  console.log("FROM EDIT TEAM", team);
+  // console.log("FROM EDIT TEAM", team);
 
   useEffect(() => {
     if (team) {
@@ -85,7 +85,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
     try {
       const updatedData = { ...formData, _id: team._id };
       setIsLoading(true);
-      console.log("THIS IS THE UPDATED DATA", updatedData);
+      // console.log("THIS IS THE UPDATED DATA", updatedData);
       const response = await editTeam(updatedData, token);
 
       if (response.success) {
