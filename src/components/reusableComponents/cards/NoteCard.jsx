@@ -1,14 +1,4 @@
-import { useState } from "react";
-import Delete from "../Delete";
-import { useAuthData } from "../../../hooks/useAuthData";
-
-const NoteCard = ({ handleClick, note }) => {
-  const { data } = useAuthData();
-
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const handleDelete = () => {
-    console.log("DELTE FROM TASK CARD", note);
-  };
+const NoteCard = ({ handleClick, note, handleDelete }) => {
   return (
     <div
       onClick={handleClick}
@@ -26,9 +16,7 @@ const NoteCard = ({ handleClick, note }) => {
       </div>
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex items-end flex-nowrap gap-1">
-          <p className="whitespace-nowrap font-normal text-[0.8rem]/3">
-            By
-          </p>
+          <p className="whitespace-nowrap font-normal text-[0.8rem]/3">By</p>
           <p className="text-[0.8rem]/3 font-light">
             {note?.createdBy || "N/A"}
           </p>
@@ -38,27 +26,13 @@ const NoteCard = ({ handleClick, note }) => {
             className="w-max h-max rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 py-1 dark:bg-lavendar/60 dark:hover:bg-lavendar hover:bg-pink-300"
             onClick={(e) => {
               e.stopPropagation();
-              setIsDeleteOpen(true);
+              handleDelete();
             }}
           >
             <img src="/icons/trash.png" alt="delete" className="w-4 h-4" />
           </button>
         </div>
       </div>
-
-      {isDeleteOpen && (
-        <Delete
-          onConfirm={(e) => {
-            e.stopPropagation();
-            handleDelete();
-            setIsDeleteOpen(false);
-          }}
-          onCancel={(e) => {
-            e.stopPropagation();
-            setIsDeleteOpen(false);
-          }}
-        />
-      )}
     </div>
   );
 };

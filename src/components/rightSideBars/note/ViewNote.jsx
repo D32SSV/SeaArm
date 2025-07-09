@@ -39,13 +39,13 @@ const ViewNote = ({ isOpen, onClose, note, handleEdit, viewAll = false }) => {
       setIsLoading(!true);
       onClose();
     } else if (!response.success) {
-      setErr(response.message, " Try Later");
+      setErr(response.message + " Try Later");
       setTimeout(() => {
         setIsLoading(!true);
         setDeleteModalOpen(false);
         onClose();
         setErr("");
-      }, 1500);
+      }, 2000);
     }
   };
 
@@ -75,7 +75,7 @@ const ViewNote = ({ isOpen, onClose, note, handleEdit, viewAll = false }) => {
         onClick={handleOutSideClick}
       >
         <div
-          className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto capitalize ${
+          className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 py-8 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto capitalize ${
             isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -107,11 +107,11 @@ const ViewNote = ({ isOpen, onClose, note, handleEdit, viewAll = false }) => {
                   {selectedNote?.title || "N/A"}
                 </p>
               </div>
-              <div className="flex items-center justify-between gap-2 w-full resp">
+              <div className="flex items-start justify-between gap-2 w-full resp">
                 <p className="font-normal text-[18px]/4 pb-[0.4rem] text-text_violet whitespace-nowrap w-[10vw]">
                   Note
                 </p>
-                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full">
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] max-h-[20vh] rounded-md overflow-y-auto">
                   {selectedNote?.note ? selectedNote?.note : "N/A"}
                 </p>
               </div>

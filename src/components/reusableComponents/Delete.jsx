@@ -8,7 +8,7 @@ const Delete = ({ onConfirm, onCancel, err }) => {
   };
   return (
     <div
-      className="fixed inset-0 dark:bg-crypto_violet/80 bg-pink-500/30 flex justify-center items-center transition-all duration-300 ease-in-out font-jose z-10"
+      className="fixed inset-0 dark:bg-crypto_violet/80 bg-pink-500/30 flex justify-center items-center transition-all duration-300 ease-in-out font-jose z-20"
       onClick={handleOutSideClick}
     >
       <div className="fixed h-max w-max p-8 dark:bg-sdl bg-pink-400 dark:border-crypto_violet border-pink-400 rounded-3xl border-1 shadow-custom_shadow flex flex-col items-center justify-center gap-8">

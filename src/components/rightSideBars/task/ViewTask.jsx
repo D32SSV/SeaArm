@@ -45,13 +45,13 @@ const ViewTask = ({ isOpen, onClose, task, handleEdit, viewAll = false }) => {
       setIsLoading(!true);
       onClose();
     } else if (!response.success) {
-      setErr(response.message, " Try Later");
+      setErr(response.message + " Try Later");
       setTimeout(() => {
         setIsLoading(!true);
         setDeleteModalOpen(false);
         onClose();
         setErr("");
-      }, 1500);
+      }, 2000);
     }
   };
 

@@ -5,13 +5,19 @@ import AddNote from "../rightSideBars/note/AddNote";
 import ViewNote from "../rightSideBars/note/ViewNote";
 import EditNote from "../rightSideBars/note/EditNote";
 import { useAuthData } from "../../hooks/useAuthData";
+import { deleteNote } from "../../api/noteApi";
+import { updateData } from "../../redux/slice/authSlice";
+import Delete from "../reusableComponents/Delete";
 
 const Note = () => {
   const path = useCurrentPath();
-  const { data } = useAuthData();
+  const { data, id, token } = useAuthData();
   const notes = data.note;
-  console.log(data);
-  
+
+  const [err, setErr] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [noteToDelete, setNoteToDelete] = useState(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isAddNoteOpen, setIsAddNoteOpen] = useState(false);
   const [isEditNoteOpen, setIsEditNoteOpen] = useState(false);
   const [isViewNoteOpen, setIsViewNoteOpen] = useState(false);
@@ -34,7 +40,38 @@ const Note = () => {
     setSelectedNoteForView(null);
     setIsViewNoteOpen(false);
   };
-  // console.table(notes);
+
+  const handleDelete = async (note) => {
+    const formData = { _id: note._id, crmUser: id };
+    setIsLoading(true);
+    const response = await deleteNote(id, formData, token);
+    if (response.success) {
+      let payload = data.note.filter((n) => n._id !== note._id);
+      dispatch(
+        updateData({
+          note: payload,
+        })
+      );
+      if (err) {
+        setErr("");
+      }
+      setIsDeleteOpen(false);
+      setIsLoading(!true);
+    } else if (!response.success) {
+      setErr(response.message + " Try Later");
+      setTimeout(() => {
+        setIsLoading(!true);
+        setIsDeleteOpen(false);
+        setErr("");
+      }, 2000);
+    }
+  };
+  const cancelDelete = () => {
+    setNoteToDelete(null);
+    setIsLoading(false);
+    setErr("");
+    setIsDeleteOpen(false);
+  };
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">
@@ -50,6 +87,10 @@ const Note = () => {
               key={id}
               note={t}
               handleClick={() => handleViewNoteSideBar(t)}
+              handleDelete={() => {
+                setNoteToDelete(t);
+                setIsDeleteOpen(true);
+              }}
             />
           );
         })}
@@ -67,6 +108,15 @@ const Note = () => {
         note={selectedNoteForView}
         handleEdit={handleEditNoteSideBar}
       />
+      {isDeleteOpen && (
+        <Delete
+          onConfirm={() => {
+            if (!isLoading) handleDelete(noteToDelete);
+          }}
+          onCancel={cancelDelete}
+          err={err}
+        />
+      )}
     </div>
   );
 };
