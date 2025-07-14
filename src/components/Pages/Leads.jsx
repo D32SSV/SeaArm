@@ -1,9 +1,80 @@
-import React from 'react'
+import React, { useState } from "react";
+import useCurrentPath from "../../hooks/useCurrentPath";
+import LeadCard from "../reusableComponents/cards/LeadCard";
+import AddLead from "../rightSideBars/lead/AddLead";
+import ViewLead from "../rightSideBars/lead/ViewLead";
+import EditLead from "../rightSideBars/lead/EditLead";
+import { useAuthData } from "../../hooks/useAuthData";
+import { useDispatch } from "react-redux";
 
 const Leads = () => {
-  return (
-    <div>Leads</div>
-  )
-}
+  const path = useCurrentPath();
+  const dispatch = useDispatch();
+  const { data, id, token } = useAuthData();
+  const leads = data.lead || [];
 
-export default Leads
+  const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
+  const [isEditLeadOpen, setIsEditLeadOpen] = useState(false);
+  const [isViewLeadOpen, setIsViewLeadOpen] = useState(false);
+  const [selectedLeadForView, setSelectedLeadForView] = useState(null);
+  const [selectedLeadForEdit, setSelectedLeadForEdit] = useState(null);
+
+  const handleAddLeadSideBar = () => {
+    setIsAddLeadOpen((prev) => !prev);
+  };
+
+  const handleViewLeadSideBar = (lead = null) => {
+    setSelectedLeadForView(lead);
+    setIsViewLeadOpen((prev) => !prev);
+  };
+  const handleEditLeadSideBar = (lead = null) => {
+    setSelectedLeadForEdit(lead);
+    setIsEditLeadOpen((prev) => !prev);
+  };
+  const handleCloseSideBar = () => {
+    setSelectedLeadForView(null);
+    setIsViewLeadOpen(false);
+  };
+
+ 
+  return (
+    <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
+      <div className="collabDiv">
+        <p className="collabHeading">Your {path}</p>
+        <button className="collabButton" onClick={() => handleAddLeadSideBar()}>
+          Add Leads
+        </button>
+      </div>
+      <div className="flex items-center justify-start gap-8 flex-wrap my-6">
+        {leads?.map((t, id) => {
+          return (
+            <LeadCard
+              key={id}
+              lead={t}
+              handleClick={() => handleViewLeadSideBar(t)}
+              handleDelete={() => {
+                setLeadToDelete(t);
+                setIsDeleteOpen(true);
+              }}
+            />
+          );
+        })}
+      </div>
+
+      <AddLead isOpen={isAddLeadOpen} onClose={handleAddLeadSideBar} />
+      <EditLead
+        isOpen={isEditLeadOpen}
+        onClose={handleEditLeadSideBar}
+        lead={selectedLeadForEdit}
+      />
+      <ViewLead
+        isOpen={isViewLeadOpen}
+        onClose={handleCloseSideBar}
+        lead={selectedLeadForView}
+        handleEdit={handleEditLeadSideBar}
+      />      
+    </div>
+  );
+};
+
+export default Leads;
