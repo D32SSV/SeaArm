@@ -6,17 +6,21 @@ import { dateConverter } from "../../../utils/dateConverter";
 const TaskCard = ({ handleClick, task }) => {
   const { data } = useAuthData();
   const teams = data.task.team;
-  const tasks = data.task.task;
   const teamMapping = teams.reduce((accumulator, item) => {
     accumulator[item._id] = item.name;
     return accumulator;
   }, {});
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-
+  const presentDate = new Date();
+  const taskDate = task?.eta ? new Date(task?.eta) : null;
   return (
     <div
       onClick={handleClick}
-      className="group relative font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] border-l-pink-400 dark:border-l-lavendar shadow-lg hover:shadow-xl dark:shadow-crypto_violet shadow-pink-300 flex flex-col flex-nowrap gap-5 cursor-pointer"
+      className={`group relative font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] border-l-pink-400 dark:border-l-lavendar shadow-lg hover:shadow-xl ${
+        taskDate >= presentDate
+          ? "dark:shadow-crypto_violet shadow-pink-300"
+          : "shadow-red-500"
+      }  flex flex-col flex-nowrap gap-5 cursor-pointer`}
     >
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex flex-col flex-nowrap gap-1">
