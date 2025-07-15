@@ -45,7 +45,7 @@ const AddLead = ({ isOpen, onClose }) => {
     createdBy: user,
     remarks: "",
     sourceType: "",
-    businessCardUpload: "",
+    businessCard: "",
     conversionPotential: "",
   };
 
@@ -90,31 +90,30 @@ const AddLead = ({ isOpen, onClose }) => {
     }));
   };
 
-  const handleFileUpload = (e) => {
-    if (!e || !e.target) {
-      setFormData((prev) => ({ ...prev, businessCardUpload: "" }));
-      return;
-    }
-
-    const file = e.target.files[0];
+  const handleFileUpload = (files) => {
+    const file = files[0];
     if (file) {
       setFormData((prev) => ({
         ...prev,
-        businessCardUpload: URL.createObjectURL(file),
+        businessCard: URL.createObjectURL(file),
       }));
+    } else {
+      setFormData((prev) => ({ ...prev, businessCard: "" }));
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.contact.phoneNumber) {
-      setErr("Name and Phone Number are required");
+    if (!formData.name) {
+      setErr("Name is required");
       return;
     }
 
     try {
       setIsLoading(true);
-      const response = await createLead(id, formData, token);
+      //   const response = await createLead(id, formData, token);
+      console.log("THIS IS FORM DATA>>", formData);
+      return;
       if (response.success) {
         const updatedLeads = [...(data.leads || []), response.data];
         dispatch(updateData({ leads: updatedLeads }));
@@ -126,7 +125,7 @@ const AddLead = ({ isOpen, onClose }) => {
       }
     } catch (error) {
       console.error("Submit Error: ", error);
-      setErr("Failed to add lead.");
+      setErr("Failed to add lead. Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -146,8 +145,6 @@ const AddLead = ({ isOpen, onClose }) => {
     sourceType: ["In-person", "Referral", "Website", "Social Media"],
     priority: ["High", "Medium", "Low"],
   };
-  const presentDate = new Date();
-  console.log(presentDate.toDateString());
 
   return (
     <div
@@ -325,14 +322,9 @@ const AddLead = ({ isOpen, onClose }) => {
                   {field.replace(/([A-Z])/g, " $1")}
                 </label>
                 <input
-                  type={field === "dateOfMeeting" ? "text" : "date"}
-                  disabled={field === "dateOfMeeting"}
+                  type={"date"}
                   name={field}
-                  value={
-                    field === "dateOfMeeting"
-                      ? presentDate
-                      : formData.followUpDate
-                  }
+                  value={formData[field]}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
                 />
@@ -362,6 +354,16 @@ const AddLead = ({ isOpen, onClose }) => {
             )}
           </div>
           <div className="mb-4">
+            <label className="block font-semibold mb-1">Description</label>
+            <textarea
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              placeholder="Add a brief description of this meet. It can not be changed later."
+            />
+          </div>
+          <div className="mb-4">
             <label className="block font-semibold mb-1">Remarks</label>
             <textarea
               name="remarks"
@@ -374,7 +376,7 @@ const AddLead = ({ isOpen, onClose }) => {
           <FileUpload onFileChange={handleFileUpload} />
 
           {/* Submit Section */}
-          {err && <p className="text-red-500 mb-4">{err}</p>}
+          {err && <p className="text-red-500 my-4">{err}</p>}
           <div className="flex items-start md:items-center gap-4 mt-4 flex-col md:flex-row">
             <CB2
               disabled={isLoading}

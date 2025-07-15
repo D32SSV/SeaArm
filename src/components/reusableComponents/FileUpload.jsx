@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const FileUpload = ({
   maxFiles = 1,
-  onFileChange = null,
+  onFileChange,
   accept = "image/*,.pdf",
 }) => {
   const [previews, setPreviews] = useState([]);
+  const fileRef = useRef(null);
 
   const handleFileInput = (e) => {
     const files = Array.from(e.target.files);
@@ -14,13 +15,16 @@ const FileUpload = ({
       return;
     }
 
-    setPreviews(files); // store File objects for logic
-    onFileChange(files); // send files to parent
+    setPreviews(files);
+    onFileChange(files);
   };
 
   const removeFile = () => {
     setPreviews([]);
-    onFileChange(null);
+    onFileChange([]);
+    if (fileRef.current) {
+      fileRef.current.value = "";
+    }
   };
 
   return (
@@ -30,14 +34,13 @@ const FileUpload = ({
         className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-pink-400 rounded-lg cursor-pointer"
       >
         <div className="flex flex-col items-center justify-center">
-          <p className="text-sm text-pink-600">
-            Upload Business Card If Any
-          </p>
+          <p className="text-sm text-pink-600">Upload Business Card If Any</p>
           <p className="text-xs text-pink-500">
             Up to {maxFiles} file{maxFiles > 1 ? "s" : ""} allowed
           </p>
         </div>
         <input
+          ref={fileRef}
           id="file-upload"
           type="file"
           accept={accept}
@@ -59,10 +62,9 @@ const FileUpload = ({
                 className="flex items-center gap-3 rounded w-max relative"
               >
                 <button
-                  className="bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center absolute -top-3 -right-2"
+                  className="bg-red-500 text-white cursor-pointer rounded-full w-4 h-4 flex items-center justify-center absolute -top-3 -right-2"
                   onClick={(e) => {
                     e.stopPropagation();
-                    console.log("JAI Shri Ram");
                     removeFile();
                   }}
                 >
