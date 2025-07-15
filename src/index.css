@@ -53,4 +53,9 @@ input:-webkit-autofill {
   .inverseBtn {
     @apply bg-pink-200 text-pink-400 dark:bg-lavendar dark:text-sdl;
   }
+  .children-placeholder-capitalize * {
+    @apply placeholder:capitalize;
+  }
 }
+
+/* custom.css */

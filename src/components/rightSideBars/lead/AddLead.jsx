@@ -1,0 +1,416 @@
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useAuthData } from "../../../hooks/useAuthData";
+import { updateData } from "../../../redux/slice/authSlice";
+import { createLead } from "../../../api/eventLeadApi";
+import CB2 from "../../reusableComponents/CB2";
+import Loader from "../../reusableComponents/Loader";
+import FileUpload from "../../reusableComponents/FileUpload";
+
+const AddLead = ({ isOpen, onClose }) => {
+  const dispatch = useDispatch();
+  const { id, token, data } = useAuthData();
+  const user = useSelector((state) => state.auth.user.name);
+
+  const initialFormData = {
+    name: "",
+    contact: {
+      phoneNumber: "",
+      whatsapp: {
+        sameAsPhone: true,
+        number: "",
+      },
+      telegram: {
+        sameAsPhone: true,
+        number: "",
+      },
+      email: "",
+      linkedin: "",
+    },
+    company: {
+      name: "",
+      website: "",
+      app: "",
+      postalAddress: "",
+      email: "",
+    },
+    designation: "",
+    industry: "",
+    description: "",
+    servicesOfInterest: "",
+    dateOfMeeting: "",
+    leadType: "",
+    priority: "",
+    followUpDate: "",
+    createdBy: user,
+    remarks: "",
+    sourceType: "",
+    businessCardUpload: "",
+    conversionPotential: "",
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
+  const [err, setErr] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleChange = (e, path = null) => {
+    const { name, value, type, checked } = e.target;
+    const val = type === "checkbox" ? checked : value;
+
+    if (name === "phoneNumber" && /[^0-9]/.test(val)) {
+      return;
+    }
+
+    if (path) {
+      setFormData((prev) => ({
+        ...prev,
+        [path]: {
+          ...prev[path],
+          [name]: val,
+        },
+      }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: val }));
+    }
+  };
+
+  const handleNestedChange = (e, outerKey, innerKey) => {
+    const { name, value, type, checked } = e.target;
+    const val = type === "checkbox" ? checked : value;
+
+    setFormData((prev) => ({
+      ...prev,
+      [outerKey]: {
+        ...prev[outerKey],
+        [innerKey]: {
+          ...prev[outerKey][innerKey],
+          [name]: val,
+        },
+      },
+    }));
+  };
+
+  const handleFileUpload = (e) => {
+    if (!e || !e.target) {
+      setFormData((prev) => ({ ...prev, businessCardUpload: "" }));
+      return;
+    }
+
+    const file = e.target.files[0];
+    if (file) {
+      setFormData((prev) => ({
+        ...prev,
+        businessCardUpload: URL.createObjectURL(file),
+      }));
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.contact.phoneNumber) {
+      setErr("Name and Phone Number are required");
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      const response = await createLead(id, formData, token);
+      if (response.success) {
+        const updatedLeads = [...(data.leads || []), response.data];
+        dispatch(updateData({ leads: updatedLeads }));
+        setFormData(initialFormData);
+        setErr("");
+        onClose();
+      } else {
+        console.error("API Error: ", response);
+      }
+    } catch (error) {
+      console.error("Submit Error: ", error);
+      setErr("Failed to add lead.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOutSideClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+      setFormData(initialFormData);
+      setIsLoading(false);
+    }
+  };
+
+  const selectOptions = {
+    conversionPotential: ["High", "Medium", "Low"],
+    leadType: ["Cold", "Warm", "Hot"],
+    sourceType: ["In-person", "Referral", "Website", "Social Media"],
+    priority: ["High", "Medium", "Low"],
+  };
+  const presentDate = new Date();
+  console.log(presentDate.toDateString());
+
+  return (
+    <div
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
+      onClick={handleOutSideClick}
+    >
+      <div
+        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <form
+          onSubmit={handleSubmit}
+          className="w-full pr-10 children-placeholder-capitalize"
+          autoComplete="off"
+        >
+          <h2 className="text-2xl font-bold mb-6 text-crypto_violet">
+            Add Lead
+          </h2>
+
+          {/* Name */}
+          <div className="mb-4">
+            <label className="block font-semibold mb-1">Name</label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 focus:outline-none"
+              required
+              placeholder="Enter name of lead"
+            />
+          </div>
+
+          {/* Contact Info */}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label className="block font-semibold mb-1">
+                Services Interested In
+              </label>
+              <input
+                type="text"
+                name="servicesOfInterest"
+                value={formData.servicesOfInterest}
+                onChange={handleChange}
+                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                placeholder="Use Comma Separation"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold mb-1">Phone Number</label>
+              <input
+                type="text"
+                name="phoneNumber"
+                value={formData.contact.phoneNumber}
+                onChange={(e) => handleChange(e, "contact")}
+                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                placeholder="Enter phone"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold mb-1">WhatsApp</label>
+              <div className="flex items-center">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    name="sameAsPhone"
+                    checked={formData.contact.whatsapp.sameAsPhone}
+                    onChange={(e) =>
+                      handleNestedChange(e, "contact", "whatsapp")
+                    }
+                  />
+                  <span>Same as Phone</span>
+                </label>
+              </div>
+              {!formData.contact.whatsapp.sameAsPhone && (
+                <input
+                  type="text"
+                  name="number"
+                  value={formData.contact.whatsapp.number}
+                  onChange={(e) => handleNestedChange(e, "contact", "whatsapp")}
+                  className="mt-2 w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  placeholder="WhatsApp number"
+                />
+              )}
+            </div>
+
+            <div>
+              <label className="block font-semibold mb-1">Telegram</label>
+              <div className="flex items-center gap-2">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    name="sameAsPhone"
+                    checked={formData.contact.telegram.sameAsPhone}
+                    onChange={(e) =>
+                      handleNestedChange(e, "contact", "telegram")
+                    }
+                  />
+                  <span>Same as Phone</span>
+                </label>
+              </div>
+              {!formData.contact.telegram.sameAsPhone && (
+                <input
+                  type="text"
+                  name="number"
+                  value={formData.contact.telegram.number}
+                  onChange={(e) => handleNestedChange(e, "contact", "telegram")}
+                  className="mt-2 w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  placeholder="Telegram number"
+                />
+              )}
+            </div>
+            {["email", "linkedin"].map((field) => (
+              <div key={field}>
+                <label className="block font-semibold mb-1 capitalize">
+                  {field}
+                </label>
+                <input
+                  placeholder={`Enter ${
+                    field === "email" ? field : field + " Id"
+                  }`}
+                  type={field === "email" ? "email" : "text"}
+                  name={field}
+                  value={formData.contact[field]}
+                  onChange={(e) => handleChange(e, "contact")}
+                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 "
+                />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <InputField
+              label="Designation"
+              name="designation"
+              value={formData.designation}
+              onChange={handleChange}
+            />
+            <InputField
+              label="Industry"
+              name="industry"
+              value={formData.industry}
+              onChange={handleChange}
+            />
+          </div>
+          {/* Company Info */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            {["name", "website", "postalAddress", "email"].map((field) => (
+              <div key={field}>
+                <label className="block font-semibold mb-1 capitalize">
+                  Company {field.replace(/([A-Z])/g, " $1")}
+                </label>
+                <input
+                  type="text"
+                  name={field}
+                  value={formData.company[field]}
+                  onChange={(e) => handleChange(e, "company")}
+                  placeholder={`Enter ${field}`}
+                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Event Info */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            {["followUpDate", "dateOfMeeting"].map((field) => (
+              <div key={field}>
+                <label className="block font-semibold mb-1 capitalize">
+                  {field.replace(/([A-Z])/g, " $1")}
+                </label>
+                <input
+                  type={field === "dateOfMeeting" ? "text" : "date"}
+                  disabled={field === "dateOfMeeting"}
+                  name={field}
+                  value={
+                    field === "dateOfMeeting"
+                      ? presentDate
+                      : formData.followUpDate
+                  }
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                />
+              </div>
+            ))}
+            {["conversionPotential", "leadType", "sourceType", "priority"].map(
+              (field) => (
+                <div key={field}>
+                  <label className="block font-semibold mb-1 capitalize">
+                    {field.replace(/([A-Z])/g, " $1")}
+                  </label>
+                  <select
+                    name={field}
+                    value={formData[field]}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  >
+                    <option value="">Select</option>
+                    {selectOptions[field].map((op, id) => (
+                      <option key={id} value={op}>
+                        {op}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )
+            )}
+          </div>
+          <div className="mb-4">
+            <label className="block font-semibold mb-1">Remarks</label>
+            <textarea
+              name="remarks"
+              value={formData.remarks}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              placeholder="Add any comments or background"
+            />
+          </div>
+          <FileUpload onFileChange={handleFileUpload} />
+
+          {/* Submit Section */}
+          {err && <p className="text-red-500 mb-4">{err}</p>}
+          <div className="flex items-start md:items-center gap-4 mt-4 flex-col md:flex-row">
+            <CB2
+              disabled={isLoading}
+              title={isLoading ? <Loader /> : "Add Lead"}
+              isBordered={true}
+              type="submit"
+            />
+            <CB2
+              title="Cancel"
+              isBordered={false}
+              onClick={() => {
+                onClose();
+                setFormData(initialFormData);
+                setIsLoading(false);
+              }}
+              type="button"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default AddLead;
+
+const InputField = ({ label, name, value, onChange }) => (
+  <div>
+    <label className="block font-semibold mb-1">{label}</label>
+    <input
+      type="text"
+      name={name}
+      value={value}
+      onChange={onChange}
+      className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+      placeholder={`Enter ${name}`}
+    />
+  </div>
+);
