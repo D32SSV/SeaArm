@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import useCurrentPath from "../../hooks/useCurrentPath";
 import LeadCard from "../reusableComponents/cards/LeadCard";
-import AddLead from "../rightSideBars/lead/AddLead";
-import ViewLead from "../rightSideBars/lead/ViewLead";
-import EditLead from "../rightSideBars/lead/EditLead";
 import { useAuthData } from "../../hooks/useAuthData";
 import { useDispatch } from "react-redux";
+import AddLead from "../rightSideBars/eventLead/lead/AddLead";
+import EditLead from "../rightSideBars/eventLead/lead/EditLead";
+import ViewLead from "../rightSideBars/eventLead/lead/ViewLead";
 
 const Leads = () => {
   const path = useCurrentPath();
@@ -40,7 +40,7 @@ const Leads = () => {
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">
-        <p className="collabHeading">Your {path}</p>
+        <p className="collabHeading">Your {"Leads"}</p>
         <button className="collabButton" onClick={() => handleAddLeadSideBar()}>
           Add Leads
         </button>

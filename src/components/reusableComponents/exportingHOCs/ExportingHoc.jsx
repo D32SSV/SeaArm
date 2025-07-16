@@ -1,5 +1,6 @@
 import Compliance from "../../Pages/Compliance";
 import Dashboard from "../../Pages/Dashboard";
+import Events from "../../Pages/Events";
 import Invoice from "../../Pages/Invoice";
 import Leads from "../../Pages/Leads";
 import Merchant from "../../Pages/Merchant";
@@ -20,6 +21,7 @@ export const HocProcessors = EnhancedComponentWithHeader(Processors);
 export const HocCompliance = EnhancedComponentWithHeader(Compliance);
 export const HocInvoice = EnhancedComponentWithHeader(Invoice);
 export const HocLeads = EnhancedComponentWithHeader(Leads);
+export const HocEvents = EnhancedComponentWithHeader(Events);
 export const HocNote = EnhancedComponentWithHeader(Note);
 export const HocPricing = EnhancedComponentWithHeader(Pricing);
 export const HocSettlements = EnhancedComponentWithHeader(Settlements);

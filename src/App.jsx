@@ -2,6 +2,7 @@ import "./App.css";
 import {
   HocCompliance,
   HocDashboard,
+  HocEvents,
   HocInvoice,
   HocLeads,
   HocMerchant,
@@ -30,7 +31,7 @@ function App() {
       />
       <Route
         path="/dashboard"
-        element={<ProtectedRoute children={<HocDashboard />}/>}
+        element={<ProtectedRoute children={<HocDashboard />} />}
       />
       <Route
         path="/processors"
@@ -57,9 +58,12 @@ function App() {
       <Route path="/team" element={<ProtectedRoute children={<HocTeam />} />} />
       <Route
         path="/event-leads"
+        element={<ProtectedRoute children={<HocEvents />} />}
+      />
+      <Route
+        path="/event-leads/leads"
         element={<ProtectedRoute children={<HocLeads />} />}
       />
-
       <Route
         path="/invoice"
         element={<ProtectedRoute children={<HocInvoice />} />}

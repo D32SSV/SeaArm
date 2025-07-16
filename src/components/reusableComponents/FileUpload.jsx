@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 const FileUpload = ({
+  title="Upload Attachments If Any",
   maxFiles = 1,
   onFileChange,
   accept = "image/*,.pdf",
@@ -34,7 +35,7 @@ const FileUpload = ({
         className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-pink-400 rounded-lg cursor-pointer"
       >
         <div className="flex flex-col items-center justify-center">
-          <p className="text-sm text-pink-600">Upload Business Card If Any</p>
+          <p className="text-sm text-pink-600">{title}</p>
           <p className="text-xs text-pink-500">
             Up to {maxFiles} file{maxFiles > 1 ? "s" : ""} allowed
           </p>
