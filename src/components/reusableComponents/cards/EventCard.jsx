@@ -20,18 +20,19 @@ const EventCard = ({ handleClick, event }) => {
               : event?.name || "N/A"}
           </p>
         </div>
-
-        
       </div>
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex items-end flex-nowrap gap-1">
-          <p className="whitespace-nowrap font-normal text-[0.8rem]/3">Total Leads</p>
+          <p className="whitespace-nowrap font-normal text-[0.8rem]/3">
+            Total Leads
+          </p>
           <p className="text-[0.8rem]/3 font-light">
             {event?.createdBy || "N/A"}
           </p>
         </div>
         <div className="flex flex-nowrap gap-1">
           <button
+            title="Click to check leads"
             className="w-max h-max rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 py-1 dark:bg-lavendar/60 dark:hover:bg-lavendar hover:bg-pink-300"
             onClick={(e) => {
               e.stopPropagation();

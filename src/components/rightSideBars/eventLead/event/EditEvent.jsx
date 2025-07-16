@@ -27,7 +27,7 @@ const EditEvent = ({ isOpen, onClose, event }) => {
     pros: "",
     cons: "",
     wasItWorthIt: "",
-    estimatedCTC: "",
+    estimatedCtc: "",
     remarks: "",
     aPhotoToRemember: "",
     createdBy: user,
@@ -270,29 +270,6 @@ const EditEvent = ({ isOpen, onClose, event }) => {
               </div>
             ))}
           </div>
-
-          <div className="mt-4">
-            <label className="block font-semibold mb-1">Pros</label>
-            <input
-              type="text"
-              name="pros"
-              value={formData.pros}
-              onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
-              placeholder="Add pros"
-            />
-          </div>
-          <div className="mt-4">
-            <label className="block font-semibold mb-1">Cons</label>
-            <input
-              type="text"
-              name="cons"
-              value={formData.cons}
-              onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
-              placeholder="Add cons"
-            />
-          </div>
           <div className="mt-4">
             <label className="block font-semibold mb-1">Estimated Cost</label>
             <input
@@ -304,6 +281,27 @@ const EditEvent = ({ isOpen, onClose, event }) => {
               placeholder="Cost in currency"
             />
           </div>
+          <div className="mt-4">
+            <label className="block font-semibold mb-1">Pros</label>
+            <textarea
+              name="pros"
+              value={formData.pros}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              placeholder="Add pros"
+            />
+          </div>
+          <div className="mt-4">
+            <label className="block font-semibold mb-1">Cons</label>
+            <textarea
+              name="cons"
+              value={formData.cons}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              placeholder="Add shortcomings"
+            />
+          </div>
+
           <div className="my-4">
             <label className="block font-semibold mb-1">Description</label>
             <textarea
