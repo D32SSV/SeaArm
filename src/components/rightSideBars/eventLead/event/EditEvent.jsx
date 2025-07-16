@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuthData } from "../../../../hooks/useAuthData";
 import { updateData } from "../../../../redux/slice/authSlice";
@@ -7,7 +7,7 @@ import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";
 
-const EditEvent = ({ isOpen, onClose }) => {
+const EditEvent = ({ isOpen, onClose, event }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
   const user = useSelector((state) => state.auth.user.name);
@@ -36,7 +36,34 @@ const EditEvent = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  useEffect(() => {
+    if (event) {
+      const updatedFormData = {
+        name: event.name || "",
+        description: event.description || "",
+        location: event.location || "",
+        venueName: event.venueName || "",
+        duration: {
+          from: event.duration?.from || "",
+          to: event.duration?.to || "",
+        },
+        organizers: event.organizers || "",
+        attendees: event.attendees || "",
+        status: event.status || "",
+        pros: event.pros || "",
+        cons: event.cons || "",
+        wasItWorthIt: event.wasItWorthIt || "",
+        estimatedCtc: event.estimatedCtc || "",
+        remarks: event.remarks || "",
+        aPhotoToRemember:
+          event.aPhotoToRemember ||
+          "https://images.pexels.com/photos/247851/pexels-photo-247851.jpeg",
+        createdBy: event.createdBy || "",
+      };
 
+      setFormData(updatedFormData);
+    }
+  }, [event, isOpen]);
   const handleChange = (e, path = null) => {
     const { name, value, type, checked } = e.target;
     const val = type === "checkbox" ? checked : value;
@@ -146,7 +173,7 @@ const EditEvent = ({ isOpen, onClose }) => {
           autoComplete="off"
         >
           <h2 className="text-2xl font-bold mb-6 text-crypto_violet">
-            Add Event
+            Update Event
           </h2>
 
           {/* Name */}
@@ -243,14 +270,48 @@ const EditEvent = ({ isOpen, onClose }) => {
               </div>
             ))}
           </div>
-          <div className="mb-4">
+
+          <div className="mt-4">
+            <label className="block font-semibold mb-1">Pros</label>
+            <input
+              type="text"
+              name="pros"
+              value={formData.pros}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+              placeholder="Add pros"
+            />
+          </div>
+          <div className="mt-4">
+            <label className="block font-semibold mb-1">Cons</label>
+            <input
+              type="text"
+              name="cons"
+              value={formData.cons}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+              placeholder="Add cons"
+            />
+          </div>
+          <div className="mt-4">
+            <label className="block font-semibold mb-1">Estimated Cost</label>
+            <input
+              type="text"
+              name="estimatedCtc"
+              value={formData.estimatedCtc}
+              onChange={handleChange}
+              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+              placeholder="Cost in currency"
+            />
+          </div>
+          <div className="my-4">
             <label className="block font-semibold mb-1">Description</label>
             <textarea
               name="description"
               value={formData.description}
               onChange={handleChange}
               className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
-              placeholder="Add a brief description of this meet. It can not be changed later."
+              placeholder="Add a brief description of this meet."
             />
           </div>
           <div className="mb-4">
@@ -263,18 +324,42 @@ const EditEvent = ({ isOpen, onClose }) => {
               placeholder="Add any comments or background"
             />
           </div>
-          <FileUpload
-            onFileChange={handleFileUpload}
-            accept="image/*"
-            title="A photo to remember"
-          />
-
+          <div className="flex flex-col items-start justify-start md:flex-row gap-4">
+            <FileUpload
+              onFileChange={handleFileUpload}
+              accept="image/*"
+              title={`${
+                formData.aPhotoToRemember
+                  ? "Update Photo"
+                  : "Upload a photo to remember"
+              }`}
+            />
+            {formData.aPhotoToRemember && (
+              <div className="w-max relative">
+                <img
+                  src={formData.aPhotoToRemember}
+                  alt="Uploaded Photo"
+                  className="max-w-24 rounded"
+                />
+                <button
+                  title="Remove Photo"
+                  className="bg-red-500 text-white cursor-pointer rounded-full w-4 h-4 flex items-center justify-center absolute -top-3 -right-2"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeFile();
+                  }}
+                >
+                  x
+                </button>
+              </div>
+            )}
+          </div>
           {/* Submit Section */}
           {err && <p className="text-red-500 my-4">{err}</p>}
           <div className="flex items-start md:items-center gap-4 mt-4 flex-col md:flex-row">
             <CB2
               disabled={isLoading}
-              title={isLoading ? <Loader /> : "Add Event"}
+              title={isLoading ? <Loader /> : "Update Event"}
               isBordered={true}
               type="submit"
             />

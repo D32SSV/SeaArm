@@ -29,7 +29,7 @@ const FileUpload = ({
   };
 
   return (
-    <div className="w-full flex items-start justify-start md:items-center flex-col md:flex-row md:gap-4 gap-6">
+    <div className="w-max flex items-start justify-start md:items-center flex-col md:flex-row md:gap-4 gap-6">
       <label
         htmlFor="file-upload"
         className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-pink-400 rounded-lg cursor-pointer"

@@ -61,7 +61,7 @@ function App() {
         element={<ProtectedRoute children={<HocEvents />} />}
       />
       <Route
-        path="/event-leads/leads"
+        path="/event-leads/:id"
         element={<ProtectedRoute children={<HocLeads />} />}
       />
       <Route

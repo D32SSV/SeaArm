@@ -27,7 +27,7 @@ const AddEvent = ({ isOpen, onClose }) => {
     pros: "",
     cons: "",
     wasItWorthIt: "",
-    estimatedCTC: "",
+    estimatedCtc: "",
     remarks: "",
     aPhotoToRemember: "",
     createdBy: user,
@@ -250,7 +250,7 @@ const AddEvent = ({ isOpen, onClose }) => {
               value={formData.description}
               onChange={handleChange}
               className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
-              placeholder="Add a brief description of this meet. It can not be changed later."
+              placeholder="Add a brief description of this meet."
             />
           </div>
           {/* <div className="mb-4">

@@ -11,7 +11,7 @@ const Events = () => {
   const path = useCurrentPath();
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
-  const events = data.event || [];
+  const events = data.event || ["s"];
 
   const [isAddEventOpen, setIsAddEventOpen] = useState(false);
   const [isEditEventOpen, setIsEditEventOpen] = useState(false);
