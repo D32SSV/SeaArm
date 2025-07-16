@@ -324,7 +324,11 @@ const AddLead = ({ isOpen, onClose }) => {
                 <input
                   type={"date"}
                   name={field}
-                  value={formData[field]}
+                  value={
+                    field === "dateOfMeeting"
+                      ? new Date().toISOString().split("T")[0]
+                      : formData[field]
+                  }
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
                 />
