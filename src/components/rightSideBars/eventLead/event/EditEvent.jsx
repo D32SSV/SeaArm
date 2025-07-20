@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuthData } from "../../../../hooks/useAuthData";
 import { updateData } from "../../../../redux/slice/authSlice";
-import { createLead } from "../../../../api/eventLeadApi";
+import { createEvent } from "../../../../api/eventApi";
 import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";

@@ -1,14 +1,15 @@
 import axios from "axios";
 import { BASE_URL } from "./authApi";
+import { convertJsonToFormData } from "../utils/convertJsonToFormData";
 
-export const createLead = async (userId, formData, token) => {
+export const createEvent = async (userId, formData, token) => {
   try {
+    const multiPartFormData = convertJsonToFormData(formData);
     const response = await axios.post(
-      `${BASE_URL}/note/create/${userId}`,
-      formData,
+      `${BASE_URL}/event/create/${userId}`,
+      multiPartFormData,
       {
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
       }
@@ -22,8 +23,8 @@ export const createLead = async (userId, formData, token) => {
     const message =
       error.response?.data?.message ||
       error.message ||
-      "An unknown error occurred during Note creation";
-    console.error("Note delete error:", message);
+      "An unknown error occurred during Event creation";
+    console.error("Event create error:", message);
     return error;
   }
 };

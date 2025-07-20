@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuthData } from "../../../../hooks/useAuthData";
 import { updateData } from "../../../../redux/slice/authSlice";
-import { createLead } from "../../../../api/eventLeadApi";
+import { createEvent } from "../../../../api/eventApi";
 import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";
@@ -16,7 +16,7 @@ const AddEvent = ({ isOpen, onClose }) => {
     name: "",
     description: "",
     location: "",
-    venueName: "",
+    venue: "",
     duration: {
       from: "",
       to: "",
@@ -31,6 +31,7 @@ const AddEvent = ({ isOpen, onClose }) => {
     remarks: "",
     aPhotoToRemember: "",
     createdBy: user,
+    crmUser: id,
   };
 
   const [formData, setFormData] = useState(initialFormData);
@@ -66,20 +67,19 @@ const AddEvent = ({ isOpen, onClose }) => {
       ...prev,
       [outerKey]: {
         ...prev[outerKey],
-        [innerKey]: {
-          ...prev[outerKey][innerKey],
-          [name]: val,
-        },
+        [innerKey]: val,
       },
     }));
   };
 
   const handleFileUpload = (files) => {
     const file = files[0];
+    console.log(file);
+
     if (file) {
       setFormData((prev) => ({
         ...prev,
-        aPhotoToRemember: URL.createObjectURL(file),
+        aPhotoToRemember: file,
       }));
     } else {
       setFormData((prev) => ({ ...prev, aPhotoToRemember: "" }));
@@ -95,12 +95,12 @@ const AddEvent = ({ isOpen, onClose }) => {
 
     try {
       setIsLoading(true);
-      //   const response = await createLead(id, formData, token);
-      console.log("THIS IS FORM DATA>>", formData);
-      return;
+      console.log("THIS IS FORM DATA>>", formData.aPhotoToRemember);
+      const response = await createEvent(id, formData, token);
       if (response.success) {
-        const updatedLeads = [...(data.leads || []), response.data];
-        dispatch(updateData({ leads: updatedLeads }));
+        let payload = [...(data.event || []), response.data];
+
+        dispatch(updateData({ event: payload }));
         setFormData(initialFormData);
         setErr("");
         onClose();
@@ -109,7 +109,7 @@ const AddEvent = ({ isOpen, onClose }) => {
       }
     } catch (error) {
       console.error("Submit Error: ", error);
-      setErr("Failed to add lead. Something went wrong");
+      setErr("Failed to add event. Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -165,11 +165,11 @@ const AddEvent = ({ isOpen, onClose }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="block font-semibold mb-1">Venue Name</label>
+              <label className="block font-semibold mb-1">Venue</label>
               <input
                 type="text"
-                name="venueName"
-                value={formData.venueName}
+                name="venue"
+                value={formData.venue}
                 onChange={handleChange}
                 className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
                 placeholder="Brief description about the event"

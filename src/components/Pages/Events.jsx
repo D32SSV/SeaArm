@@ -11,7 +11,7 @@ const Events = () => {
   const path = useCurrentPath();
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
-  const events = data.event || ["s"];
+  const events = data.event || [];
 
   const [isAddEventOpen, setIsAddEventOpen] = useState(false);
   const [isEditEventOpen, setIsEditEventOpen] = useState(false);
@@ -62,12 +62,14 @@ const Events = () => {
         onClose={handleEditEventSideBar}
         event={selectedEventForEdit}
       />
-      <ViewEvent
-        isOpen={isViewEventOpen}
-        onClose={handleCloseSideBar}
-        event={selectedEventForView}
-        handleEdit={handleEditEventSideBar}
-      />
+      {/* {selectedEventForView && ( */}
+        <ViewEvent
+          isOpen={isViewEventOpen}
+          onClose={handleCloseSideBar}
+          event={selectedEventForView}
+          handleEdit={handleEditEventSideBar}
+        />
+      {/* )} */}
     </div>
   );
 };
