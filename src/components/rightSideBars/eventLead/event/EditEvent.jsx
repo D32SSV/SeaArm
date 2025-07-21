@@ -145,7 +145,7 @@ const EditEvent = ({ isOpen, onClose, event }) => {
     try {
       setIsLoading(true);
       console.log("THIS IS FORM DATA>>", formData);
-      return;
+      // return;
       const response = await updateEvent(id, formData, token);
       if (response.success) {
         let payload = updateArray(data.event, response.data, event._id);

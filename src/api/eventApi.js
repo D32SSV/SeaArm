@@ -16,8 +16,6 @@ export const createEvent = async (userId, formData, token) => {
     );
     if (response.status === 200 || response.success) {
       return response.data;
-    } else {
-      return response;
     }
   } catch (error) {
     const message =
@@ -25,7 +23,7 @@ export const createEvent = async (userId, formData, token) => {
       error.message ||
       "An unknown error occurred during Event creation";
     console.error("Event create error:", message);
-    return error;
+    return message;
   }
 };
 

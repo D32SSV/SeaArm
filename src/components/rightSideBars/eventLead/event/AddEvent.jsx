@@ -99,30 +99,34 @@ const AddEvent = ({ isOpen, onClose }) => {
       setIsLoading(true);
       console.log("THIS IS FORM DATA>>", formData.aPhotoToRemember);
       const response = await createEvent(id, formData, token);
-      if (response.success) {
+      if (!response.success) {
+        setErr(response);
+      } else if (response.success) {
         let payload = [...(data.event || []), response.data];
 
         dispatch(updateData({ event: payload }));
         setFormData(initialFormData);
         setErr("");
         onClose();
-      } else {
-        console.error("API Error: ", response);
       }
     } catch (error) {
       console.error("Submit Error: ", error);
-      setErr("Failed to add event. Something went wrong");
+      setErr("Failed to add event, ");
     } finally {
       setResetUpload(true);
       setIsLoading(false);
     }
   };
-
+  const handleClose = () => {
+    onClose();
+    setFormData(initialFormData);
+    setIsLoading(false);
+    setErr("");
+    setResetUpload(true);
+  };
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
-      onClose();
-      setFormData(initialFormData);
-      setIsLoading(false);
+      handleClose();
     }
   };
 
@@ -276,9 +280,7 @@ const AddEvent = ({ isOpen, onClose }) => {
               title="Cancel"
               isBordered={false}
               onClick={() => {
-                onClose();
-                setFormData(initialFormData);
-                setIsLoading(false);
+                return handleClose();
               }}
               type="button"
             />
