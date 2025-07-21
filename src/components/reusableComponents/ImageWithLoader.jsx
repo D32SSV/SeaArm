@@ -2,7 +2,7 @@ import ReactDom from "react-dom";
 import { useState } from "react";
 import Loader from "./Loader";
 
-const fallbackUrl = "/fallback-image.png"; // You can replace this with any local or external URL
+const fallbackUrl = "/fallback-image.png"; 
 
 const ImageWithLoader = ({ src, alt, className }) => {
   const [loading, setLoading] = useState(true);

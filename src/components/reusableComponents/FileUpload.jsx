@@ -1,13 +1,23 @@
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const FileUpload = ({
-  title="Upload Attachments If Any",
+  title = "Upload Attachments If Any",
   maxFiles = 1,
   onFileChange,
   accept = "image/*,.pdf",
+  reset = false,
 }) => {
-  const [previews, setPreviews] = useState([]);
+  const [previewFile, setPreviewFile] = useState([]);
   const fileRef = useRef(null);
+
+  useEffect(() => {
+    if (reset) {
+      setPreviewFile([]);
+      if (fileRef.current) {
+        fileRef.current.value = null;
+      }
+    }
+  }, [reset]);
 
   const handleFileInput = (e) => {
     const files = Array.from(e.target.files);
@@ -15,23 +25,28 @@ const FileUpload = ({
       alert(`You can upload up to ${maxFiles} file${maxFiles > 1 ? "s" : ""}`);
       return;
     }
-
-    setPreviews(files);
+    setPreviewFile(files);
     onFileChange(files);
+    if (fileRef.current) {
+      fileRef.current.value = null;
+    }
   };
 
   const removeFile = () => {
-    setPreviews([]);
+    console.log("REMOMVE FROM CHHOTA");
+    setPreviewFile([]);
     onFileChange([]);
     if (fileRef.current) {
       fileRef.current.value = "";
     }
   };
 
+  const inputId = useId();
+
   return (
     <div className="w-max flex items-start justify-start md:items-center flex-col md:flex-row md:gap-4 gap-6">
       <label
-        htmlFor="file-upload"
+        htmlFor={inputId}
         className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-pink-400 rounded-lg cursor-pointer"
       >
         <div className="flex flex-col items-center justify-center">
@@ -42,7 +57,7 @@ const FileUpload = ({
         </div>
         <input
           ref={fileRef}
-          id="file-upload"
+          id={inputId}
           type="file"
           accept={accept}
           onChange={handleFileInput}
@@ -51,12 +66,13 @@ const FileUpload = ({
         />
       </label>
 
-      {previews.length > 0 && (
+      {previewFile.length > 0 && (
         <div className="grid grid-cols-2 gap-3">
-          {previews.map((file, idx) => {
+          {previewFile.map((file, idx) => {
             const isImage = file.type.startsWith("image/");
             const isPDF = file.type === "application/pdf";
 
+            console.log("INSIDE>>>", file, previewFile);
             return (
               <div
                 key={idx}

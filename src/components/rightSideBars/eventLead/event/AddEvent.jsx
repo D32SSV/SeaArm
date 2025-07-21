@@ -37,6 +37,7 @@ const AddEvent = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [resetUpload, setResetUpload] = useState(false);
 
   const handleChange = (e, path = null) => {
     const { name, value, type, checked } = e.target;
@@ -72,9 +73,10 @@ const AddEvent = ({ isOpen, onClose }) => {
     }));
   };
 
-  const handleFileUpload = (files) => {
+  const handleFileUploadFromAddEvent = (files) => {
+    setResetUpload(false);
     const file = files[0];
-    console.log(file);
+    console.log("from add event whyyyy", file);
 
     if (file) {
       setFormData((prev) => ({
@@ -111,6 +113,7 @@ const AddEvent = ({ isOpen, onClose }) => {
       console.error("Submit Error: ", error);
       setErr("Failed to add event. Something went wrong");
     } finally {
+      setResetUpload(true);
       setIsLoading(false);
     }
   };
@@ -253,20 +256,11 @@ const AddEvent = ({ isOpen, onClose }) => {
               placeholder="Add a brief description of this meet."
             />
           </div>
-          {/* <div className="mb-4">
-            <label className="block font-semibold mb-1">Remarks</label>
-            <textarea
-              name="remarks"
-              value={formData.remarks}
-              onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
-              placeholder="Add any comments or background"
-            />
-          </div> */}
           <FileUpload
-            onFileChange={handleFileUpload}
+            onFileChange={handleFileUploadFromAddEvent}
             accept="image/*"
             title="A photo to remember"
+            reset={resetUpload}
           />
 
           {/* Submit Section */}
@@ -296,17 +290,3 @@ const AddEvent = ({ isOpen, onClose }) => {
 };
 
 export default AddEvent;
-
-const InputField = ({ label, name, value, onChange }) => (
-  <div>
-    <label className="block font-semibold mb-1">{label}</label>
-    <input
-      type="text"
-      name={name}
-      value={value}
-      onChange={onChange}
-      className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
-      placeholder={`Enter ${name}`}
-    />
-  </div>
-);

@@ -87,8 +87,8 @@ const ViewEvent = ({ isOpen, onClose, event, handleEdit, viewAll = false }) => {
                   <div className="font-light text-[20px]/5 mb-[0.4rem] flex flex-col md:flex-row md:gap-8 gap-2 w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
                     {Object.entries(value).map(
                       ([subKey, subValue], subIndex) => (
-                        <div key={subIndex}>
-                          <text className="">{subKey}: </text>
+                        <div key={subIndex} className="text-base">
+                          <small className="text-[20px]/5">{subKey}: </small>
                           {isValidDate(new Date(subValue))
                             ? dateConverter(subValue)
                             : subValue || "N/A"}

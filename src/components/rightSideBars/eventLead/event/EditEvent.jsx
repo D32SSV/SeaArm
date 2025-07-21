@@ -2,15 +2,17 @@ import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuthData } from "../../../../hooks/useAuthData";
 import { updateData } from "../../../../redux/slice/authSlice";
-import { createEvent } from "../../../../api/eventApi";
+import { updateEvent } from "../../../../api/eventApi";
 import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";
+import { updateArray } from "../../../../utils/updateArray";
 
 const EditEvent = ({ isOpen, onClose, event }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
   const user = useSelector((state) => state.auth.user.name);
+  // console.log("DATAA??", data);
 
   const initialFormData = {
     name: "",
@@ -36,31 +38,38 @@ const EditEvent = ({ isOpen, onClose, event }) => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [previews, setPreviews] = useState([]);
+  const [resetUpload, setResetUpload] = useState(false);
+
   useEffect(() => {
     if (event) {
       const updatedFormData = {
-        name: event.name || "",
-        description: event.description || "",
-        location: event.location || "",
-        venueName: event.venueName || "",
+        _id: event?._id,
+        name: event?.name || "",
+        description: event?.description || "",
+        location: event?.location || "",
+        venueName: event?.venueName || "",
         duration: {
-          from: event.duration?.from || "",
-          to: event.duration?.to || "",
+          from: event?.duration?.from || "",
+          to: event?.duration?.to || "",
         },
-        organizers: event.organizers || "",
-        attendees: event.attendees || "",
-        status: event.status || "",
-        pros: event.pros || "",
-        cons: event.cons || "",
-        wasItWorthIt: event.wasItWorthIt || "",
-        estimatedCtc: event.estimatedCtc || "",
-        remarks: event.remarks || "",
-        aPhotoToRemember:
-          event.aPhotoToRemember ||
-          "https://images.pexels.com/photos/247851/pexels-photo-247851.jpeg",
-        createdBy: event.createdBy || "",
+        organizers: event?.organizers || "",
+        attendees: event?.attendees || "",
+        status: event?.status || "",
+        pros: event?.pros || "",
+        cons: event?.cons || "",
+        wasItWorthIt: event?.wasItWorthIt || "",
+        estimatedCtc: event?.estimatedCtc || "",
+        remarks: event?.remarks || "",
+        aPhotoToRemember: event.aPhotoToRemember || "",
+        createdBy: event?.createdBy || user || "",
+        deleteImage: [],
       };
-
+      const previewFile =
+        event.aPhotoToRemember && typeof event.aPhotoToRemember === "object"
+          ? [event.aPhotoToRemember]
+          : [];
+      setPreviews(previewFile);
       setFormData(updatedFormData);
     }
   }, [event, isOpen]);
@@ -101,12 +110,25 @@ const EditEvent = ({ isOpen, onClose, event }) => {
     }));
   };
 
-  const handleFileUpload = (files) => {
+  const removeFile = (file) => {
+    console.log("REMOVE");
+
+    setPreviews([]);
+    setFormData((prev) => ({
+      ...prev,
+      aPhotoToRemember: "",
+      deleteImage: [...formData.deleteImage, file?.firebaseName],
+    }));
+  };
+
+  const handleFileUploadFromEdit = (files) => {
+    console.log("IS THIS WORKING>>?", files);
+    setResetUpload(false);
     const file = files[0];
     if (file) {
       setFormData((prev) => ({
         ...prev,
-        aPhotoToRemember: URL.createObjectURL(file),
+        aPhotoToRemember: file,
       }));
     } else {
       setFormData((prev) => ({ ...prev, aPhotoToRemember: "" }));
@@ -122,12 +144,12 @@ const EditEvent = ({ isOpen, onClose, event }) => {
 
     try {
       setIsLoading(true);
-      //   const response = await createLead(id, formData, token);
       console.log("THIS IS FORM DATA>>", formData);
       return;
+      const response = await updateEvent(id, formData, token);
       if (response.success) {
-        const updatedLeads = [...(data.leads || []), response.data];
-        dispatch(updateData({ leads: updatedLeads }));
+        let payload = updateArray(data.event, response.data, event._id);
+        dispatch(updateData({ event: payload }));
         setFormData(initialFormData);
         setErr("");
         onClose();
@@ -138,6 +160,7 @@ const EditEvent = ({ isOpen, onClose, event }) => {
       console.error("Submit Error: ", error);
       setErr("Failed to add lead. Something went wrong");
     } finally {
+      setResetUpload(!false);
       setIsLoading(false);
     }
   };
@@ -323,32 +346,62 @@ const EditEvent = ({ isOpen, onClose, event }) => {
             />
           </div>
           <div className="flex flex-col items-start justify-start md:flex-row gap-4">
-            <FileUpload
-              onFileChange={handleFileUpload}
-              accept="image/*"
-              title={`${
-                formData.aPhotoToRemember
-                  ? "Update Photo"
-                  : "Upload a photo to remember"
-              }`}
-            />
+            {previews.length === 0 && (
+              <FileUpload
+                onFileChange={handleFileUploadFromEdit}
+                accept="image/*"
+                title={`${
+                  formData.aPhotoToRemember
+                    ? "Update Photo"
+                    : "Upload a photo to remember"
+                }`}
+                reset={resetUpload}
+              />
+            )}
             {formData.aPhotoToRemember && (
               <div className="w-max relative">
-                <img
-                  src={formData.aPhotoToRemember}
-                  alt="Uploaded Photo"
-                  className="max-w-24 rounded"
-                />
-                <button
-                  title="Remove Photo"
-                  className="bg-red-500 text-white cursor-pointer rounded-full w-4 h-4 flex items-center justify-center absolute -top-3 -right-2"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    removeFile();
-                  }}
-                >
-                  x
-                </button>
+                {previews.length > 0 && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {previews.map((file, idx) => {
+                      const isImage = file.type.startsWith("image/");
+                      const isPDF = file.type === "application/pdf";
+
+                      return (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-3 rounded w-max relative"
+                        >
+                          <button
+                            className="bg-red-500 text-white cursor-pointer rounded-full w-4 h-4 flex items-center justify-center absolute -top-3 -right-2"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeFile(file);
+                            }}
+                          >
+                            x
+                          </button>
+                          {isImage ? (
+                            <img
+                              src={file.url}
+                              alt={`Preview ${idx + 1}`}
+                              className="w-16 h-16 rounded"
+                            />
+                          ) : isPDF ? (
+                            <div className="flex items-center gap-2 text-pink-600">
+                              <span className="text-sm truncate">
+                                {file.name.slice(0, 21) + "...pdf"}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-sm text-gray-700">
+                              {file.name}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
