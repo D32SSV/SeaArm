@@ -2,15 +2,17 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useAuthData } from "../../../../hooks/useAuthData";
 import { updateData } from "../../../../redux/slice/authSlice";
-// import { createLead } from "../../../../api/eventLeadApi";
 import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";
+import { useParams } from "react-router-dom";
+import { createLead } from "../../../../api/leadApi";
 
 const AddLead = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
   const user = useSelector((state) => state.auth.user.name);
+  const eventId = useParams()?.id;
 
   const initialFormData = {
     name: "",
@@ -30,7 +32,6 @@ const AddLead = ({ isOpen, onClose }) => {
     company: {
       name: "",
       website: "",
-      app: "",
       postalAddress: "",
       email: "",
     },
@@ -43,6 +44,8 @@ const AddLead = ({ isOpen, onClose }) => {
     priority: "",
     followUpDate: "",
     createdBy: user,
+    event: eventId,
+    crmUser: id,
     remarks: "",
     sourceType: "",
     businessCard: "",
@@ -52,6 +55,7 @@ const AddLead = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [resetUpload, setResetUpload] = useState(false);
 
   const handleChange = (e, path = null) => {
     const { name, value, type, checked } = e.target;
@@ -91,11 +95,12 @@ const AddLead = ({ isOpen, onClose }) => {
   };
 
   const handleFileUpload = (files) => {
+    setResetUpload(false);
     const file = files[0];
     if (file) {
       setFormData((prev) => ({
         ...prev,
-        businessCard: URL.createObjectURL(file),
+        businessCard: file,
       }));
     } else {
       setFormData((prev) => ({ ...prev, businessCard: "" }));
@@ -111,12 +116,12 @@ const AddLead = ({ isOpen, onClose }) => {
 
     try {
       setIsLoading(true);
-      //   const response = await createLead(id, formData, token);
       console.log("THIS IS FORM DATA>>", formData);
-      return;
+      // return;
+      const response = await createLead(id, formData, token);
       if (response.success) {
-        const updatedLeads = [...(data.leads || []), response.data];
-        dispatch(updateData({ leads: updatedLeads }));
+        let payload = [...(data.lead || []), response.data];
+        dispatch(updateData({ lead: payload }));
         setFormData(initialFormData);
         setErr("");
         onClose();
@@ -128,14 +133,19 @@ const AddLead = ({ isOpen, onClose }) => {
       setErr("Failed to add lead. Something went wrong");
     } finally {
       setIsLoading(false);
+      setResetUpload(true);
     }
   };
-
+  const handleClose = () => {
+    onClose();
+    setFormData(initialFormData);
+    setIsLoading(false);
+    setErr("");
+    setResetUpload(true);
+  };
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
-      onClose();
-      setFormData(initialFormData);
-      setIsLoading(false);
+      handleClose();
     }
   };
 
@@ -324,11 +334,7 @@ const AddLead = ({ isOpen, onClose }) => {
                 <input
                   type={"date"}
                   name={field}
-                  value={
-                    field === "dateOfMeeting"
-                      ? new Date().toISOString().split("T")[0]
-                      : formData[field]
-                  }
+                  value={formData[field]}
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
                 />
@@ -377,7 +383,13 @@ const AddLead = ({ isOpen, onClose }) => {
               placeholder="Add any comments or background"
             />
           </div>
-          <FileUpload onFileChange={handleFileUpload} />
+          {!formData.businessCard && (
+            <FileUpload
+              onFileChange={handleFileUpload}
+              title="Upload Business Card"
+              reset={resetUpload}
+            />
+          )}
 
           {/* Submit Section */}
           {err && <p className="text-red-500 my-4">{err}</p>}
@@ -392,9 +404,7 @@ const AddLead = ({ isOpen, onClose }) => {
               title="Cancel"
               isBordered={false}
               onClick={() => {
-                onClose();
-                setFormData(initialFormData);
-                setIsLoading(false);
+                return handleClose();
               }}
               type="button"
             />

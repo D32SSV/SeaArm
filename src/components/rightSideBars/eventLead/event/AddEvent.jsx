@@ -117,7 +117,7 @@ const AddEvent = ({ isOpen, onClose }) => {
 
     try {
       setIsLoading(true);
-      console.log("THIS IS FORM DATA>>", formData); return;
+      // console.log("THIS IS FORM DATA>>", formData); return;
       const response = await createEvent(id, formData, token);
       if (!response.success) {
         setErr(response);

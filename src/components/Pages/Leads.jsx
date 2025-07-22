@@ -12,7 +12,8 @@ const Leads = () => {
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
   const leads = data.lead || [];
-
+  console.log(data);
+  
   const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
   const [isEditLeadOpen, setIsEditLeadOpen] = useState(false);
   const [isViewLeadOpen, setIsViewLeadOpen] = useState(false);
@@ -51,11 +52,7 @@ const Leads = () => {
             <LeadCard
               key={id}
               lead={t}
-              handleClick={() => handleViewLeadSideBar(t)}
-              handleDelete={() => {
-                setLeadToDelete(t);
-                setIsDeleteOpen(true);
-              }}
+              handleClick={() => handleViewLeadSideBar(t)}              
             />
           );
         })}
