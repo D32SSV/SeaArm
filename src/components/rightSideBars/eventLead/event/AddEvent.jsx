@@ -64,6 +64,17 @@ const AddEvent = ({ isOpen, onClose }) => {
     const { name, value, type, checked } = e.target;
     const val = type === "checkbox" ? checked : value;
 
+    let tempDuration = { ...formData.duration, [innerKey]: val };
+
+    if (tempDuration.from && tempDuration.to) {
+      const startDate = new Date(tempDuration.from);
+      const endDate = new Date(tempDuration.to);
+
+      if (startDate > endDate)
+        setErr("Start date of event cannot be after end date.");
+      else setErr("");
+    }
+
     setFormData((prev) => ({
       ...prev,
       [outerKey]: {
@@ -76,8 +87,6 @@ const AddEvent = ({ isOpen, onClose }) => {
   const handleFileUploadFromAddEvent = (files) => {
     setResetUpload(false);
     const file = files[0];
-    console.log("from add event whyyyy", file);
-
     if (file) {
       setFormData((prev) => ({
         ...prev,
@@ -94,10 +103,21 @@ const AddEvent = ({ isOpen, onClose }) => {
       setErr("Name is required");
       return;
     }
+    let tempDuration = { ...formData.duration };
+
+    if (tempDuration.from && tempDuration.to) {
+      const startDate = new Date(tempDuration.from);
+      const endDate = new Date(tempDuration.to);
+
+      if (startDate > endDate) {
+        setErr("Start date of event cannot be after end date.");
+        return;
+      } else setErr("");
+    }
 
     try {
       setIsLoading(true);
-      console.log("THIS IS FORM DATA>>", formData.aPhotoToRemember);
+      console.log("THIS IS FORM DATA>>", formData); return;
       const response = await createEvent(id, formData, token);
       if (!response.success) {
         setErr(response);
@@ -222,7 +242,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                 <input
                   type={"date"}
                   name={field}
-                  value={formData[field]}
+                  value={formData.duration[field]}
                   onChange={(e) => handleNestedChange(e, "duration", field)}
                   className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
                 />
