@@ -8,5 +8,7 @@ export const dateConverter = (date) => {
 };
 
 export function isValidDate(date) {
-  return date instanceof Date && !isNaN(date.getTime());
+  if (!date) return false;
+  let instanceOfDate = new Date(date);
+  return !isNaN(instanceOfDate.getTime());
 }

@@ -89,9 +89,9 @@ const ViewEvent = ({ isOpen, onClose, event, handleEdit, viewAll = false }) => {
                       ([subKey, subValue], subIndex) => (
                         <div key={subIndex} className="text-base">
                           <small className="text-[20px]/5">{subKey}: </small>
-                          {isValidDate(new Date(subValue))
+                          {isValidDate(subValue)
                             ? dateConverter(subValue)
-                            : subValue || "N/A"}
+                            :subValue || "N/A"}
                         </div>
                       )
                     )}
