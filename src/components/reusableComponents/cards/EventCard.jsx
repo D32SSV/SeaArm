@@ -1,11 +1,16 @@
 import { useNavigate, useNavigation } from "react-router-dom";
+import { useAuthData } from "../../../hooks/useAuthData";
 
 const EventCard = ({ handleClick, event }) => {
   const navigate = useNavigate();
+  const { data, id, token } = useAuthData();
+  const eventId = event._id;
   const handleLeads = () => {
-    const eventId = event._id;
     navigate(`${eventId}`);
   };
+  const totalLeads = data.lead.filter((f) => f.event === eventId).length;
+  // console.log(totalLeads);
+
   return (
     <div
       onClick={handleClick}
@@ -24,22 +29,20 @@ const EventCard = ({ handleClick, event }) => {
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex items-end flex-nowrap gap-1">
           <p className="whitespace-nowrap font-normal text-[0.8rem]/3">
-            Total Leads
+            Total Leads :
           </p>
-          <p className="text-[0.8rem]/3 font-light">
-            {event?.createdBy || "N/A"}
-          </p>
+          <p className="text-[0.8rem]/3 font-light">{totalLeads}</p>
         </div>
         <div className="flex flex-nowrap gap-1">
           <button
             title="Click to check leads"
-            className="w-max h-max rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 py-1 dark:bg-lavendar/60 dark:hover:bg-lavendar hover:bg-pink-300"
+            className="w-max h-max text-xs rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 pt-2 pb-1 dark:bg-lavendar/60 dark:hover:bg-lavendar/30 hover:bg-pink-300"
             onClick={(e) => {
               e.stopPropagation();
               handleLeads();
             }}
           >
-            <img src="/icons/leads.png" alt="leads" className="w-4 h-4" />
+            View All
           </button>
         </div>
       </div>

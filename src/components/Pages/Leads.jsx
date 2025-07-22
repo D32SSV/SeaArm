@@ -6,14 +6,16 @@ import { useDispatch } from "react-redux";
 import AddLead from "../rightSideBars/eventLead/lead/AddLead";
 import EditLead from "../rightSideBars/eventLead/lead/EditLead";
 import ViewLead from "../rightSideBars/eventLead/lead/ViewLead";
+import { useParams } from "react-router-dom";
 
 const Leads = () => {
   const path = useCurrentPath();
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
-  const leads = data.lead || [];
+  const eventId = useParams()?.id;
+  const leads = data.lead.filter((f) => f.event === eventId) || [];
   console.log(data);
-  
+
   const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
   const [isEditLeadOpen, setIsEditLeadOpen] = useState(false);
   const [isViewLeadOpen, setIsViewLeadOpen] = useState(false);
@@ -37,7 +39,6 @@ const Leads = () => {
     setIsViewLeadOpen(false);
   };
 
- 
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">
@@ -52,7 +53,7 @@ const Leads = () => {
             <LeadCard
               key={id}
               lead={t}
-              handleClick={() => handleViewLeadSideBar(t)}              
+              handleClick={() => handleViewLeadSideBar(t)}
             />
           );
         })}
@@ -69,7 +70,7 @@ const Leads = () => {
         onClose={handleCloseSideBar}
         lead={selectedLeadForView}
         handleEdit={handleEditLeadSideBar}
-      />      
+      />
     </div>
   );
 };
