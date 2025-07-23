@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { convertHeicToJpeg } from "../../utils/convertHeicToJpeg";
 
 const FileUpload = ({
   title = "Upload Attachments If Any",
@@ -19,21 +20,23 @@ const FileUpload = ({
     }
   }, [reset]);
 
-  const handleFileInput = (e) => {
+  const handleFileInput = async (e) => {
     const files = Array.from(e.target.files);
     if (files.length > maxFiles) {
       alert(`You can upload up to ${maxFiles} file${maxFiles > 1 ? "s" : ""}`);
       return;
     }
-    setPreviewFile(files);
-    onFileChange(files);
+    const processedFiles = await Promise.all(
+      files.map(async (f) => await convertHeicToJpeg(f))
+    );
+    setPreviewFile(processedFiles);
+    onFileChange(processedFiles);
     if (fileRef.current) {
       fileRef.current.value = null;
     }
   };
 
   const removeFile = () => {
-    console.log("REMOMVE FROM CHHOTA");
     setPreviewFile([]);
     onFileChange([]);
     if (fileRef.current) {
@@ -71,8 +74,6 @@ const FileUpload = ({
           {previewFile.map((file, idx) => {
             const isImage = file.type.startsWith("image/");
             const isPDF = file.type === "application/pdf";
-
-            console.log("INSIDE>>>", file, previewFile);
             return (
               <div
                 key={idx}

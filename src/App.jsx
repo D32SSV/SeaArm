@@ -19,12 +19,14 @@ import { Route, Routes } from "react-router-dom";
 import NotFound from "./components/reusableComponents/NotFound";
 import Login from "./components/Pages/auth/Login";
 import ProtectedRoute from "./components/Pages/auth/ProtectedRoute";
+import Testing from "./components/reusableComponents/Testing";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/noAccess" element={<HocNoAccess />} />
+      <Route path="/testing" element={<Testing />} />
       <Route
         path="/merchants"
         element={<ProtectedRoute children={<HocMerchant />} />}
