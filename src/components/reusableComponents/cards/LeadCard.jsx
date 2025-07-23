@@ -8,9 +8,13 @@ const LeadCard = ({ handleClick, lead }) => {
     <div
       onClick={handleClick}
       className={`group relative font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] shadow-lg hover:shadow-xl ${
-        lead?.status !== "converted"
-          ? "dark:shadow-crypto_violet shadow-pink-300 border-l-pink-400 dark:border-l-lavendar"
-          : "shadow-green-500 border-l-green-500"
+        lead?.status === "converted"
+          ? "shadow-green-500 border-l-green-500"
+          : lead?.status === "onboarding"
+          ? "shadow-yellow-500 border-l-yellow-500"
+          : lead?.status === "dropped"
+          ? "shadow-red-500 border-l-red-500"
+          : "dark:shadow-crypto_violet shadow-pink-300 border-l-pink-400 dark:border-l-lavendar"
       } flex flex-col flex-nowrap gap-5 cursor-pointer capitalize`}
     >
       <div className="flex flex-nowrap justify-between gap-4">

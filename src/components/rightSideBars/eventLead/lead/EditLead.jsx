@@ -216,7 +216,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
     conversionPotential: ["High", "Medium", "Low"],
     leadType: ["Cold", "Warm", "Hot"],
     sourceType: ["In-person", "Referral", "Website", "Social Media"],
-    status: ["initiated", "converted", "dropped"],
+    status: ["initiated", "converted", "dropped", "onboarding"],
   };
 
   return (
