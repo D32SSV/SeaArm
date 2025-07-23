@@ -41,7 +41,7 @@ const AddLead = ({ isOpen, onClose }) => {
     servicesOfInterest: "",
     dateOfMeeting: "",
     leadType: "",
-    priority: "",
+    status: "",
     followUpDate: "",
     createdBy: user,
     event: eventId,
@@ -153,7 +153,7 @@ const AddLead = ({ isOpen, onClose }) => {
     conversionPotential: ["High", "Medium", "Low"],
     leadType: ["Cold", "Warm", "Hot"],
     sourceType: ["In-person", "Referral", "Website", "Social Media"],
-    priority: ["High", "Medium", "Low"],
+    status: ["pending", "converted", "dropped"],
   };
 
   return (
@@ -340,7 +340,7 @@ const AddLead = ({ isOpen, onClose }) => {
                 />
               </div>
             ))}
-            {["conversionPotential", "leadType", "sourceType", "priority"].map(
+            {["conversionPotential", "leadType", "sourceType", "status"].map(
               (field) => (
                 <div key={field}>
                   <label className="block font-semibold mb-1 capitalize">
@@ -350,7 +350,7 @@ const AddLead = ({ isOpen, onClose }) => {
                     name={field}
                     value={formData[field]}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 capitalize"
                   >
                     <option value="">Select</option>
                     {selectOptions[field].map((op, id) => (

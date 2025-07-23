@@ -23,7 +23,6 @@ const ViewLead = ({ isOpen, onClose, lead, handleEdit, viewAll = false }) => {
     createdBy: "",
     crmUser: "",
   };
-  console.log(lead);
 
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {

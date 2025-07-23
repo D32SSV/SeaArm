@@ -43,7 +43,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
     servicesOfInterest: "",
     dateOfMeeting: "",
     leadType: "",
-    priority: "",
+    status: "",
     followUpDate: "",
     createdBy: user,
     event: eventId,
@@ -90,7 +90,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
         servicesOfInterest: lead?.servicesOfInterest || "",
         dateOfMeeting: formatDateFromDB(lead?.dateOfMeeting) || "",
         leadType: lead?.leadType || "",
-        priority: lead?.priority || "",
+        status: lead?.status || "",
         followUpDate: formatDateFromDB(lead?.followUpDate) || "",
         createdBy: lead?.createdBy || user || "",
         event: lead?.event || eventId || "",
@@ -183,7 +183,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
       const response = await updateLead(id, formData, token);
       if (response.success) {
         let payload = updateArray(data.lead, response.data, lead._id);
-        
+
         dispatch(updateData({ lead: payload }));
         setFormData(initialFormData);
         setErr("");
@@ -216,7 +216,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
     conversionPotential: ["High", "Medium", "Low"],
     leadType: ["Cold", "Warm", "Hot"],
     sourceType: ["In-person", "Referral", "Website", "Social Media"],
-    priority: ["High", "Medium", "Low"],
+    status: ["pending", "converted", "dropped"],
   };
 
   return (
@@ -403,7 +403,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                 />
               </div>
             ))}
-            {["conversionPotential", "leadType", "sourceType", "priority"].map(
+            {["conversionPotential", "leadType", "sourceType", "status"].map(
               (field) => (
                 <div key={field}>
                   <label className="block font-semibold mb-1 capitalize">
@@ -413,11 +413,11 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                     name={field}
                     value={formData[field]}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 capitalize"
                   >
                     <option value="">Select</option>
                     {selectOptions[field].map((op, id) => (
-                      <option key={id} value={op}>
+                      <option className="" key={id} value={op}>
                         {op}
                       </option>
                     ))}
