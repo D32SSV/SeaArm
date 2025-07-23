@@ -7,7 +7,11 @@ const LeadCard = ({ handleClick, lead }) => {
   return (
     <div
       onClick={handleClick}
-      className="group relative font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] border-l-pink-400 dark:border-l-lavendar shadow-lg hover:shadow-xl dark:shadow-crypto_violet shadow-pink-300 flex flex-col flex-nowrap gap-5 cursor-pointer"
+      className={`group relative font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] shadow-lg hover:shadow-xl ${
+        lead?.status !== "converted"
+          ? "dark:shadow-crypto_violet shadow-pink-300 border-l-pink-400 dark:border-l-lavendar"
+          : "shadow-green-500 border-l-green-500"
+      } flex flex-col flex-nowrap gap-5 cursor-pointer capitalize`}
     >
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex flex-col flex-nowrap gap-1">
@@ -24,14 +28,18 @@ const LeadCard = ({ handleClick, lead }) => {
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex flex-nowrap gap-1">
           <p className="whitespace-nowrap font-normal text-text_violet text-[0.8rem]/3">
-            Priority
+            Status
           </p>
-          <p className="text-[0.8rem]/3 font-light">{lead?.priority || "N/A"}</p>
+          <p className="text-[0.8rem]/3 font-light">{lead?.status || "N/A"}</p>
         </div>
         <div className="flex flex-nowrap gap-1">
-          <p className="font-normal text-text_violet text-[0.8rem]/3">Potential</p>
+          <p className="font-normal text-text_violet text-[0.8rem]/3">
+            Potential
+          </p>
           <p className="text-[0.8rem]/3 font-light capitalize">
-            {lead?.conversionPotential ? lead.conversionPotential.slice(0, 22) : "N/A"}
+            {lead?.conversionPotential
+              ? lead.conversionPotential.slice(0, 22)
+              : "N/A"}
           </p>
         </div>
       </div>
