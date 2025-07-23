@@ -8,7 +8,7 @@ const EventCard = ({ handleClick, event }) => {
   const handleLeads = () => {
     navigate(`${eventId}`);
   };
-  const totalLeads = data.lead.filter((f) => f.event === eventId).length;
+  const totalLeads = data?.lead?.filter((f) => f.event === eventId).length;
   // console.log(totalLeads);
 
   return (
@@ -36,13 +36,13 @@ const EventCard = ({ handleClick, event }) => {
         <div className="flex flex-nowrap gap-1">
           <button
             title="Click to check leads"
-            className="w-max h-max text-xs rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 pt-2 pb-1 dark:bg-lavendar/60 dark:hover:bg-lavendar/30 hover:bg-pink-300"
+            className="w-max h-max text-xs rounded-lg whitespace-nowrap flex items-center cursor-pointer justify-center gap-1 px-2 pt-2 pb-1 bg-pink-300/50 dark:bg-lavendar/60 dark:hover:bg-lavendar/30 hover:bg-pink-300"
             onClick={(e) => {
               e.stopPropagation();
               handleLeads();
             }}
           >
-            View All
+            {totalLeads === 0 ? "Add Lead" : "View All"}
           </button>
         </div>
       </div>

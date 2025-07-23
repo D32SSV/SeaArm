@@ -28,8 +28,6 @@ const ViewLead = ({ isOpen, onClose, lead, handleEdit, viewAll = false }) => {
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
       onClose();
-      setFormData(initialFormData);
-      setIsLoading(false);
     }
   };
 
@@ -108,7 +106,7 @@ const ViewLead = ({ isOpen, onClose, lead, handleEdit, viewAll = false }) => {
                   />
                 ) : (
                   <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
-                    {value || "N/A"}
+                    {isValidDate(value) ? dateConverter(value) : value || "N/A"}
                   </p>
                 )}
               </div>

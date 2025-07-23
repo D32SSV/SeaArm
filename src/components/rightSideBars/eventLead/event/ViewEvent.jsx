@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { dateConverter, isValidDate } from "../../../../utils/dateConverter";
 import ImageWithLoader from "../../../reusableComponents/ImageWithLoader";
 
@@ -23,6 +24,9 @@ const ViewEvent = ({ isOpen, onClose, event, handleEdit, viewAll = false }) => {
     createdBy: "",
     crmUser: "",
   };
+
+  const [formData, setFormData] = useState(initialFormData);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {

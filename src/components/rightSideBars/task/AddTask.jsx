@@ -48,7 +48,7 @@ const AddTask = ({ isOpen, onClose }) => {
       // console.log("Task CREATE RESPONSE>>>", response);
       if (response.success) {
         // await sendInvite(response);
-        let updatedTasks = [...(data.task.task || []), response.data];
+        let updatedTasks = [response.data, ...(data.task.task || [])];
         let teams = data.task.team;
         let payload = { task: updatedTasks, team: teams };
 

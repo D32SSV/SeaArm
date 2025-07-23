@@ -12,7 +12,7 @@ const Events = () => {
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
   const events = data.event || [];
-  // console.log(events);
+  // console.log(events,data);
 
   const [isAddEventOpen, setIsAddEventOpen] = useState(false);
   const [isEditEventOpen, setIsEditEventOpen] = useState(false);

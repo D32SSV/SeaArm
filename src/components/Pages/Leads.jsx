@@ -13,8 +13,8 @@ const Leads = () => {
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
   const eventId = useParams()?.id;
-  const leads = data.lead.filter((f) => f.event === eventId) || [];
-  console.log(data);
+  const leads = data?.lead?.filter((f) => f.event === eventId) || [];
+  // console.log(data);
 
   const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
   const [isEditLeadOpen, setIsEditLeadOpen] = useState(false);

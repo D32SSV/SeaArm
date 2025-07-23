@@ -122,7 +122,7 @@ const AddEvent = ({ isOpen, onClose }) => {
       if (!response.success) {
         setErr(response);
       } else if (response.success) {
-        let payload = [...(data.event || []), response.data];
+        let payload = [response.data, ...(data.event || [])];
 
         dispatch(updateData({ event: payload }));
         setFormData(initialFormData);

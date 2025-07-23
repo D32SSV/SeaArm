@@ -7,6 +7,7 @@ import CB2 from "../../../reusableComponents/CB2";
 import Loader from "../../../reusableComponents/Loader";
 import FileUpload from "../../../reusableComponents/FileUpload";
 import { updateArray } from "../../../../utils/updateArray";
+import { formatDateFromDB } from "../../../../utils/dateConverter";
 
 const EditEvent = ({ isOpen, onClose, event }) => {
   const dispatch = useDispatch();
@@ -50,8 +51,8 @@ const EditEvent = ({ isOpen, onClose, event }) => {
         location: event?.location || "",
         venueName: event?.venueName || "",
         duration: {
-          from: event?.duration?.from || "",
-          to: event?.duration?.to || "",
+          from: formatDateFromDB(event?.duration?.from) || "",
+          to: formatDateFromDB(event?.duration?.to) || "",
         },
         organizers: event?.organizers || "",
         attendees: event?.attendees || "",
@@ -111,18 +112,15 @@ const EditEvent = ({ isOpen, onClose, event }) => {
   };
 
   const removeFile = (file) => {
-    console.log("REMOVE");
-
     setPreviews([]);
     setFormData((prev) => ({
       ...prev,
       aPhotoToRemember: "",
-      deleteImage: [...formData.deleteImage, file?.firebaseName],
+      deleteImage: [...(formData.deleteImage || []), file?.firebaseName],
     }));
   };
 
   const handleFileUploadFromEdit = (files) => {
-    console.log("IS THIS WORKING>>?", files);
     setResetUpload(false);
     const file = files[0];
     if (file) {

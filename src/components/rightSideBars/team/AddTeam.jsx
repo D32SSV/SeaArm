@@ -80,10 +80,10 @@ const AddTeam = ({ isOpen, onClose }) => {
       // console.log("TEAM CREATE RESPONSE>>>", response);
       if (response.success) {
         // await sendInvite(response);
-
+        let payload = [response.data, ...(data.team || [])];
         dispatch(
           updateData({
-            team: [...data.team, response.data],
+            team: payload,
           })
         );
 

@@ -120,7 +120,7 @@ const AddLead = ({ isOpen, onClose }) => {
       // return;
       const response = await createLead(id, formData, token);
       if (response.success) {
-        let payload = [...(data.lead || []), response.data];
+        let payload = [response.data, ...(data.lead || [])];
         dispatch(updateData({ lead: payload }));
         setFormData(initialFormData);
         setErr("");

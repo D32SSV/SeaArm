@@ -42,8 +42,7 @@ const AddNote = ({ isOpen, onClose }) => {
       const response = await createNote(id, formData, token);
       console.log("Note CREATE RESPONSE>>>", response);
       if (response.success) {
-        let updatedNotes = [...(data.note || []), response.data];
-        let payload =  updatedNotes ;
+        let payload = [response.data, ...(data.note || [])];
 
         dispatch(
           updateData({
@@ -103,7 +102,7 @@ const AddNote = ({ isOpen, onClose }) => {
               className="font-light dark:bg-violet-900 bg-pink-300 w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 max-w-[65vw]"
               placeholder="Enter Title"
             />
-          </div>         
+          </div>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
@@ -121,13 +120,13 @@ const AddNote = ({ isOpen, onClose }) => {
               />
             </div>
             <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
-              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                Created By
-              </label>
-              <span>{user}</span>
+              <div className="flex items-center justify-start gap-16 resp whitespace-nowrap">
+                <label className="w-[80px] font-normal text-lg py-[0.4rem]">
+                  Created By
+                </label>
+                <span>{user}</span>
+              </div>
             </div>
-          </div>
           </div>
 
           {err && (
