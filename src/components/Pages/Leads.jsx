@@ -1,26 +1,25 @@
-import React, { useState } from "react";
-import useCurrentPath from "../../hooks/useCurrentPath";
+import React, { useEffect, useState } from "react";
 import LeadCard from "../reusableComponents/cards/LeadCard";
 import { useAuthData } from "../../hooks/useAuthData";
-import { useDispatch } from "react-redux";
 import AddLead from "../rightSideBars/eventLead/lead/AddLead";
 import EditLead from "../rightSideBars/eventLead/lead/EditLead";
 import ViewLead from "../rightSideBars/eventLead/lead/ViewLead";
 import { useParams } from "react-router-dom";
 
 const Leads = () => {
-  const path = useCurrentPath();
-  const dispatch = useDispatch();
-  const { data, id, token } = useAuthData();
+  const { data } = useAuthData();
   const eventId = useParams()?.id;
   const leads = data?.lead?.filter((f) => f.event === eventId) || [];
-  // console.log(data);
 
   const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
   const [isEditLeadOpen, setIsEditLeadOpen] = useState(false);
   const [isViewLeadOpen, setIsViewLeadOpen] = useState(false);
   const [selectedLeadForView, setSelectedLeadForView] = useState(null);
   const [selectedLeadForEdit, setSelectedLeadForEdit] = useState(null);
+
+  useEffect(() => {
+    setIsAddLeadOpen(leads.length === 0);
+  }, []);
 
   const handleAddLeadSideBar = () => {
     setIsAddLeadOpen((prev) => !prev);

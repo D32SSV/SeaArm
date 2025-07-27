@@ -27,6 +27,7 @@ function App() {
       <Route path="/" element={<Login />} />
       <Route path="/noAccess" element={<HocNoAccess />} />
       <Route path="/testing" element={<Testing />} />
+      <Route path="/compliance/:token" element={<Testing />} />
       <Route
         path="/merchants"
         element={<ProtectedRoute children={<HocMerchant />} />}

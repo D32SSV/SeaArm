@@ -9,13 +9,16 @@ import { useParams } from "react-router-dom";
 import { updateLead } from "../../../../api/leadApi";
 import { formatDateFromDB } from "../../../../utils/dateConverter";
 import { updateArray } from "../../../../utils/updateArray";
+import { createComplianceOrUpdateName } from "../../../../api/complianceApi";
 
 const EditLead = ({ isOpen, onClose, lead }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
   const user = useSelector((state) => state.auth.user.name);
   const eventId = useParams()?.id;
-
+  const alreadyExistingCompliance = data?.compliance?.find(
+    (c) => c.lead === lead?._id
+  );
   const initialFormData = {
     name: "",
     contact: {
@@ -54,6 +57,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
     conversionPotential: "",
   };
 
+  const [changesInFormData, setChangesInFormData] = useState(initialFormData);
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -108,6 +112,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
 
       setPreviews(previewFile);
       setFormData(updatedFormData);
+      setChangesInFormData(lead);
     }
   }, [lead, isOpen]);
 
@@ -179,7 +184,34 @@ const EditLead = ({ isOpen, onClose, lead }) => {
     try {
       setIsLoading(true);
       console.log("THIS IS FORM DATA>>", formData);
-      // return;
+      if (
+        (formData.status === "onboarding" ||
+          changesInFormData.name !== formData.name) &&
+        formData.name &&
+        formData._id &&
+        id
+      ) {
+        let complianceFormData = {
+          name: formData.name,
+          lead: formData._id,
+          crmUser: id,
+          changeInNameObserved: changesInFormData.name !== formData.name,
+        };
+        console.log(complianceFormData, typeof complianceFormData.changeInNameObserved);
+
+        const complianceCard = await createComplianceOrUpdateName(
+          id,
+          complianceFormData,
+          token
+        );
+        if (complianceCard.success) {
+          let payload = [complianceCard.data, ...(data.compliance || [])];
+          dispatch(updateData({ compliance: payload }));
+        } else {
+          setErr("Something went wrong during update");
+          return;
+        }
+      }
       const response = await updateLead(id, formData, token);
       if (response.success) {
         let payload = updateArray(data.lead, response.data, lead._id);

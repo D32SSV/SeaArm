@@ -1,0 +1,123 @@
+import React, { useState } from "react";
+import { PDFModal } from "../../reusableComponents/PdfModal";
+import { useAuthData } from "../../../hooks/useAuthData";
+const BASE_URL = import.meta.env.VITE_FRONTEND_URL;
+
+const ViewCompliance = ({
+  isOpen,
+  onClose,
+  compliance,
+  handleEdit,
+  viewAll = false,
+}) => {
+  const { id } = useAuthData();
+  const initialFormData = {
+    name: "",
+    link: "",
+    status: "",
+    kyc: [],
+    kyb: [],
+  };
+  const [selectedPDF, setSelectedPDF] = useState(null);
+
+  const handleOutSideClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+  return (
+    <div
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
+      onClick={handleOutSideClick}
+    >
+      <div
+        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <button
+          className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
+          onClick={() => {
+            if (!viewAll) {
+              handleEdit(compliance);
+              onClose();
+            } else {
+              handleRedirectToSource(compliance);
+            }
+          }}
+        >
+          <img
+            src="/icons/edit.png"
+            alt="edit"
+            className="w-7 mb-2 p-1 rounded-lg"
+          />
+        </button>
+        <button
+          title="Copy compliance form link"
+          className="p-1 rounded-md overflow-y-auto border cursor-pointer"
+          onClick={() => navigator.clipboard.writeText(compliance?.link)}
+        >
+          Copy link
+        </button>
+        {Object.entries(compliance || initialFormData)
+          .filter(
+            ([key]) =>
+              !["_id", "crmUser", "lead", "kyc", "kyb", "link"].includes(key)
+          )
+          .map(([key, value], index) => {
+            return (
+              <div
+                key={index}
+                className="flex items-start justify-between gap-2 w-full capitalize resp"
+              >
+                <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                  {key.replace(/([A-Z])/g, " $1")}
+                </p>
+
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {value || "N/A"}
+                </p>
+              </div>
+            );
+          })}
+        <hr className="border-b-0 w-full border-b-white" />
+        <p>Company Kyb Docs:</p>
+        {compliance?.kyb?.map((doc, index) => {
+          return (
+            <div
+              key={index}
+              className="flex items-start justify-between gap-2 w-full capitalize resp"
+            >
+              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                {doc.documentType.replace(/([A-Z])/g, " $1")}
+              </p>
+              {typeof doc?.file === "object" && doc?.file !== null ? (
+                <div
+                  className="flex items-center gap-2 text-pink-600"
+                  onClick={() => setSelectedPDF(file.url)}
+                >
+                  <span className="text-sm truncate">
+                    {doc.file.name.slice(0, 21) + "...pdf"}
+                  </span>
+                </div>
+              ) : (
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {"N/A"}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        <hr className="border-b-0 w-full border-b-white" />
+        <p>Kyc Docs:</p>
+      </div>
+      {selectedPDF && (
+        <PDFModal url={selectedPDF} onClose={() => setSelectedPDF(null)} />
+      )}
+    </div>
+  );
+};
+
+export default ViewCompliance;
