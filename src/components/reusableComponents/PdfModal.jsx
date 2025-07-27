@@ -7,22 +7,22 @@ export const PDFModal = ({ url, onClose }) => {
 
   return ReactDOM.createPortal(
     <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
-      <div className="bg-white rounded p-2 w-full max-w-4xl h-[90vh] relative shadow-lg">
+      <div className="bg-white rounded p-2 w-full h-[90vh] relative shadow-lg">
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded"
+          className="bg-red-500 text-white px-2 py-1 rounded cursor-pointer"
         >
           Close
         </button>
-        <a
+        {/* <a
           href={url}
           download={fileName}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+          className="absolute top-2 right-24 bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
         >
           Download
-        </a>
+        </a> */}
         <iframe
           src={url}
           title="PDF Preview"

@@ -71,7 +71,7 @@ const ComplianceUploadForm = () => {
           }));
           setErr((prev) => ({ ...prev, [documentType]: null }));
         }
-        console.log(`${documentCategory.toUpperCase()} Upload Success:`);
+        // console.log(`${documentCategory.toUpperCase()} Upload Success:`);
       } catch (err) {
         const message = err.response?.data?.message || "Upload failed.";
         setErr((prev) => ({ ...prev, [documentType]: message }));
@@ -102,7 +102,7 @@ const ComplianceUploadForm = () => {
     "PEP Statement",
   ];
 
-  console.log(uploadSuccess);
+  // console.log(uploadSuccess);
 
   return loading ? (
     <div className="h-screen w-screen bg-gray-500 opacity-25 text-7xl flex items-center justify-center">

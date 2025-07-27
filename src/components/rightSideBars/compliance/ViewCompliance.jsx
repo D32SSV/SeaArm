@@ -56,8 +56,11 @@ const ViewCompliance = ({
         </button>
         <button
           title="Copy compliance form link"
-          className="p-1 rounded-md overflow-y-auto border cursor-pointer"
-          onClick={() => navigator.clipboard.writeText(compliance?.link)}
+          className="p-1 rounded-md overflow-y-auto border cursor-pointer hover:bg-red-700"
+          onClick={() => {
+            navigator.clipboard.writeText(compliance?.link);
+            onClose();
+          }}
         >
           Copy link
         </button>
@@ -88,19 +91,32 @@ const ViewCompliance = ({
           return (
             <div
               key={index}
-              className="flex items-start justify-between gap-2 w-full capitalize resp"
+              className="flex items-start justify-start gap-2 w-full capitalize resp"
             >
               <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
                 {doc.documentType.replace(/([A-Z])/g, " $1")}
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
                 <div
-                  className="flex items-center gap-2 text-pink-600"
-                  onClick={() => setSelectedPDF(file.url)}
+                  className="flex items-center gap-2 sm:ml-6 text-pink-600 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedPDF(doc.file.viewUrl);
+                  }}
                 >
                   <span className="text-sm truncate">
                     {doc.file.name.slice(0, 21) + "...pdf"}
-                  </span>
+                  </span>{" "}
+                  <a
+                    href={doc.file.downloadUrl}
+                    download={doc.documentType}
+                    // target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white p-1 text-sm py-0 rounded hover:bg-blue-600"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    Download
+                  </a>
                 </div>
               ) : (
                 <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
@@ -112,6 +128,45 @@ const ViewCompliance = ({
         })}
         <hr className="border-b-0 w-full border-b-white" />
         <p>Kyc Docs:</p>
+        {compliance?.kyc?.map((doc, index) => {
+          return (
+            <div
+              key={index}
+              className="flex items-start justify-start gap-2 w-full capitalize resp"
+            >
+              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                {doc.documentType.replace(/([A-Z])/g, " $1")}
+              </p>
+              {typeof doc?.file === "object" && doc?.file !== null ? (
+                <div
+                  className="flex items-center gap-2 sm:ml-6 text-pink-600 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedPDF(doc.file.viewUrl);
+                  }}
+                >
+                  <span className="text-sm truncate">
+                    {doc.file.name.slice(0, 21) + "...pdf"}{" "}
+                    <a
+                      href={doc.file.downloadUrl}
+                      download={doc.documentType}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white p-1 rounded hover:bg-blue-600"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      Download
+                    </a>
+                  </span>
+                </div>
+              ) : (
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {"N/A"}
+                </p>
+              )}
+            </div>
+          );
+        })}
       </div>
       {selectedPDF && (
         <PDFModal url={selectedPDF} onClose={() => setSelectedPDF(null)} />
