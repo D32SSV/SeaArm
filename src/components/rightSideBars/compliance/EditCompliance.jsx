@@ -1,9 +1,188 @@
-import React from 'react'
+import React, { useState } from "react";
+import { useAuthData } from "../../../hooks/useAuthData";
+import { useDispatch } from "react-redux";
+import { deleteCompianceDoc } from "../../../api/complianceApi";
+import { updateArray } from "../../../utils/updateArray";
+import { updateData } from "../../../redux/slice/authSlice";
+import CB2 from "../../reusableComponents/CB2";
+import Delete from "../../reusableComponents/Delete";
 
-const EditCompliance = () => {
+const EditCompliance = ({ isOpen, onClose, compliance }) => {
+  const dispatch = useDispatch();
+  const { id, token, data } = useAuthData();
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [docToDelete, setDocToDelete] = useState(null);
+  const [err, setErr] = useState("");
+  const handleOutSideClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+  console.log(data);
+
+  const handleDeleteComplianceDoc = async (doc) => {
+    try {
+      if (
+        !doc ||
+        !doc?.file?.firebaseName ||
+        !doc.documentCategory ||
+        !doc.complianceId
+      ) {
+        setErr("Missing information to delete the document.");
+        return;
+      }
+      const formData = {
+        _id: doc.complianceId,
+        firebaseName: doc.file.firebaseName,
+        documentCategory: doc.documentCategory,
+      };
+      console.log("DELETING THIS ", formData);
+      // return;
+      const response = await deleteCompianceDoc(id, formData, token);
+      if (response.success) {
+        let payload = updateArray(
+          data.compliance,
+          response.data,
+          compliance._id
+        );
+        dispatch(updateData({ compliance: payload }));
+        setDeleteModalOpen(false);
+        onClose();
+      }
+    } catch (error) {
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "An unknown error occurred during doc creation";
+      setErr(message);
+    }
+  };
   return (
-    <div>EditCompliance</div>
-  )
-}
+    <div
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+        isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+      }`}
+      onClick={handleOutSideClick}
+    >
+      <div
+        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {Object.entries(compliance || initialFormData)
+          .filter(
+            ([key]) =>
+              !["_id", "crmUser", "lead", "kyc", "kyb", "link"].includes(key)
+          )
+          .map(([key, value], index) => {
+            return (
+              <div
+                key={index}
+                className="flex items-start justify-between gap-2 w-full capitalize resp"
+              >
+                <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                  {key.replace(/([A-Z])/g, " $1")}
+                </p>
 
-export default EditCompliance
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {value || "N/A"}
+                </p>
+              </div>
+            );
+          })}
+        <hr className="border-b-0 w-full border-b-white" />
+        <p>Company Kyb Docs:</p>
+        {compliance?.kyb?.map((doc, index) => {
+          return (
+            <div
+              key={index}
+              className="flex items-start justify-start gap-2 w-full capitalize resp"
+            >
+              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                {doc.documentType.replace(/([A-Z])/g, " $1")}
+              </p>
+              {typeof doc?.file === "object" && doc?.file !== null ? (
+                <div className="flex items-center gap-2 sm:ml-6 text-pink-600">
+                  <span className="text-sm truncate">
+                    {doc.file.name.slice(0, 21) + "...pdf"}
+                  </span>{" "}
+                  <button
+                    className="mx-4"
+                    onClick={() => {
+                      setDocToDelete({
+                        ...doc,
+                        documentCategory: "kyb",
+                        complianceId: compliance._id,
+                      });
+                      setDeleteModalOpen(true);
+                    }}
+                  >
+                    <img
+                      src="/icons/trash.png"
+                      className="w-5 bg-red-800 cursor-pointer rounded hover:bg-red-600"
+                    />
+                  </button>
+                </div>
+              ) : (
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {"N/A"}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        <hr className="border-b-0 w-full border-b-white" />
+        <p>Kyc Docs:</p>
+        {compliance?.kyc?.map((doc, index) => {
+          return (
+            <div
+              key={index}
+              className="flex items-start justify-start gap-2 w-full capitalize resp"
+            >
+              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                {doc.documentType.replace(/([A-Z])/g, " $1")}
+              </p>
+              {typeof doc?.file === "object" && doc?.file !== null ? (
+                <div className="flex items-center gap-2 sm:ml-6 text-pink-600">
+                  <span className="text-sm truncate">
+                    {doc.file.name.slice(0, 21) + "...pdf"}{" "}
+                  </span>
+                  <button
+                    className="mx-4"
+                    onClick={() => {
+                      setDocToDelete({
+                        ...doc,
+                        documentCategory: "kyc",
+                        complianceId: compliance._id,
+                      });
+                      setDeleteModalOpen(true);
+                    }}
+                  >
+                    <img
+                      src="/icons/trash.png"
+                      className="w-5 bg-red-800 cursor-pointer rounded hover:bg-red-600"
+                    />
+                  </button>
+                </div>
+              ) : (
+                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                  {"N/A"}
+                </p>
+              )}
+            </div>
+          );
+        })}
+        {deleteModalOpen && (
+          <Delete
+            onConfirm={() => handleDeleteComplianceDoc(docToDelete)}
+            onCancel={() => setDeleteModalOpen(false)}
+            err={err}
+          />
+        )}
+        {/* <CB2 title={"Cancel"} onClick={() => handleOutSideClick()} /> */}
+      </div>
+    </div>
+  );
+};
+
+export default EditCompliance;

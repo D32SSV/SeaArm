@@ -1,7 +1,6 @@
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useState, useEffect } from "react";
 import CB2 from "../../reusableComponents/CB2";
-import { editTeam } from "../../../api/teamApi";
 import { useAuthData } from "../../../hooks/useAuthData";
 import { updateData } from "../../../redux/slice/authSlice";
 import Loader from "../../reusableComponents/Loader";

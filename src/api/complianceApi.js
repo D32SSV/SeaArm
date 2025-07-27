@@ -26,3 +26,27 @@ export const createComplianceOrUpdateName = async (userId, formData, token) => {
     return message;
   }
 };
+
+export const deleteCompianceDoc = async (userId, formData, token) => {
+  try {
+    const response = await axios.delete(
+      `${BASE_URL}/compliance/delete/${userId}`,
+      {
+        data: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (response.status === 200 || response.success) {
+      return response.data;
+    }
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unknown error occurred during doc deletion";
+    console.error("doc delete error:", message);
+    return message;
+  }
+};

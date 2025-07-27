@@ -1,5 +1,3 @@
-import Loader from "./Loader";
-
 const Delete = ({ onConfirm, onCancel, err }) => {
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
@@ -18,7 +16,7 @@ const Delete = ({ onConfirm, onCancel, err }) => {
             className="w-max pt-2 pb-1 px-12 text-lg text-center rounded-xl border-r-1 border-b-1 text-pink-600 hover:text-pink-100 dark:hover:bg-pink-500 hover:bg-sdl bg-pink-300"
             onClick={onConfirm}
           >
-            {err ? <Loader /> : "Yes"}
+            {"Yes"}
           </button>
           <button
             className="w-max pt-2 pb-1 px-12 text-lg text-center rounded-xl border-r-1 border-b-1 dark:border-crypto_violet border-pink-600 dark:bg-pink-500 bg-sdl"

@@ -25,6 +25,7 @@ const ViewCompliance = ({
       onClose();
     }
   };
+  
   return (
     <div
       className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
@@ -56,7 +57,7 @@ const ViewCompliance = ({
         </button>
         <button
           title="Copy compliance form link"
-          className="p-1 rounded-md overflow-y-auto border cursor-pointer hover:bg-red-700"
+          className="p-1 rounded-md border cursor-pointer hover:bg-red-700"
           onClick={() => {
             navigator.clipboard.writeText(compliance?.link);
             onClose();
@@ -112,7 +113,7 @@ const ViewCompliance = ({
                     download={doc.documentType}
                     // target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white p-1 text-sm py-0 rounded hover:bg-blue-600"
+                    className="text-white p-1 text-sm py-0 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-pink-800 hover:bg-pink-600"
                     onClick={(e) => e.stopPropagation()}
                   >
                     Download
@@ -152,7 +153,7 @@ const ViewCompliance = ({
                       download={doc.documentType}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white p-1 rounded hover:bg-blue-600"
+                      className="text-white p-1 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-pink-800 hover:bg-pink-600"
                       onClick={(e) => e.stopPropagation()}
                     >
                       Download

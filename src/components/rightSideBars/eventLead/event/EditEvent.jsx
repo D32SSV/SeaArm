@@ -430,17 +430,3 @@ const EditEvent = ({ isOpen, onClose, event }) => {
 };
 
 export default EditEvent;
-
-const InputField = ({ label, name, value, onChange }) => (
-  <div>
-    <label className="block font-semibold mb-1">{label}</label>
-    <input
-      type="text"
-      name={name}
-      value={value}
-      onChange={onChange}
-      className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
-      placeholder={`Enter ${name}`}
-    />
-  </div>
-);
