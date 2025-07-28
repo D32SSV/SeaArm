@@ -13,12 +13,12 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [docToDelete, setDocToDelete] = useState(null);
   const [err, setErr] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
       onClose();
     }
   };
-  console.log(data);
 
   const handleDeleteComplianceDoc = async (doc) => {
     try {
@@ -36,7 +36,8 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
         firebaseName: doc.file.firebaseName,
         documentCategory: doc.documentCategory,
       };
-      console.log("DELETING THIS ", formData);
+      setIsLoading(true);
+      // console.log("DELETING THIS ", formData);
       // return;
       const response = await deleteCompianceDoc(id, formData, token);
       if (response.success) {
@@ -55,6 +56,8 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
         error.message ||
         "An unknown error occurred during doc creation";
       setErr(message);
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -177,6 +180,7 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
             onConfirm={() => handleDeleteComplianceDoc(docToDelete)}
             onCancel={() => setDeleteModalOpen(false)}
             err={err}
+            loader={isLoading}
           />
         )}
         {/* <CB2 title={"Cancel"} onClick={() => handleOutSideClick()} /> */}
