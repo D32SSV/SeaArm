@@ -22,14 +22,6 @@ const EditTask = ({ isOpen, onClose, task }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [err, setErr] = useState("");
   const [formData, setFormData] = useState(initialFormData);
-  const arr = [
-    { item: "Task", type: "text", name: "task" },
-    { item: "Assigned To", type: "text", name: "assignedTo" },
-    { item: "ETA", type: "date", name: "eta" },
-    { item: "Notes", type: "text", name: "notes" },
-    { item: "Status", type: "text", name: "status" },
-  ];
-
   useEffect(() => {
     if (task) {
       const updatedFormData = {

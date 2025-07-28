@@ -1,15 +1,15 @@
 import { useNavigate, useNavigation } from "react-router-dom";
 import { useAuthData } from "../../../hooks/useAuthData";
 
-const ProcessorCard = ({ handleClick, event }) => {
+const ProcessorCard = ({ handleClick, processor }) => {
   const navigate = useNavigate();
   const { data, id, token } = useAuthData();
-  //   const eventId = event._id;
+  //   const processorId = processor._id;
   const handleLeads = () => {
     navigate(`sdfsdf`);
   };
   const totalLeads = 0;
-  // console.log(totalLeads);
+  // console.log(processor);
 
   return (
     <div
@@ -20,13 +20,13 @@ const ProcessorCard = ({ handleClick, event }) => {
         <div className="flex flex-col flex-nowrap gap-1">
           <p className="w-[4rem] font-normal text-[0.8rem]/3">Name</p>
           <p className="text-[1rem]/5 font-light">
-            {event?.name?.length > 25
-              ? event?.name?.slice(0, 25) + "..."
-              : event?.name || "N/A"}
+            {processor?.name?.length > 25
+              ? processor?.name?.slice(0, 25) + "..."
+              : processor?.name || "N/A"}
           </p>
         </div>
       </div>
-      <div className="flex flex-nowrap justify-between gap-4">
+      <div className="flex flex-nowrap justify-between gap-4 hidden">
         <div className="flex items-end flex-nowrap gap-1">
           <p className="whitespace-nowrap font-normal text-[0.8rem]/3">
             Total Merchants :

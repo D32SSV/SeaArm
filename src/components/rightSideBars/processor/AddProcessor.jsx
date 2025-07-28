@@ -44,7 +44,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
       return;
     }
     try {
-      // console.log("DATA>>>", formData);
+      //   console.log("DATA>>>", formData);return
       setIsLoading(true);
       const response = await createProcessor(id, formData, token);
       console.log("Processor CREATE RESPONSE>>>", response);
@@ -70,6 +70,8 @@ const AddProcessor = ({ isOpen, onClose }) => {
         error.response?.data || error.message
       );
       setErr("Failed to add processor. Please try again.");
+      setIsLoading(false);
+    } finally {
       setIsLoading(false);
     }
   };
@@ -98,7 +100,10 @@ const AddProcessor = ({ isOpen, onClose }) => {
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <form onSubmit={handleSubmit} className="flex flex-col items-start justify-center">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col items-start justify-center"
+        >
           <div className="flex flex-col items-start justify-center gap-2 my-4">
             <label className="font-normal md:text-[28px]/7 text-text_violet">
               Name
@@ -115,7 +120,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
             />
           </div>
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Website Link
               </label>
@@ -130,7 +135,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               />
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 documentation link
               </label>
@@ -145,7 +150,37 @@ const AddProcessor = ({ isOpen, onClose }) => {
               />
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
+              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
+                Min Order Amount
+              </label>
+              <input
+                autoComplete="off"
+                type="number"
+                name="minOrderAmount"
+                value={formData["minOrderAmount"]}
+                onChange={handleChange}
+                className="inputCls"
+                placeholder="Enter Min Order Amount"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
+              <label className="w-[80px] font-normal text-lg py-[0.4rem]">
+                Max Order Amount
+              </label>
+              <input
+                autoComplete="off"
+                type="text"
+                name="maxOrderAmount"
+                value={formData["maxOrderAmount"]}
+                onChange={handleChange}
+                className="inputCls"
+                placeholder="Enter Max Order Amount"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 dashboard link
               </label>
@@ -159,7 +194,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
                 placeholder="Enter dashboard link"
               />
             </div>
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Integration Status
               </label>
@@ -187,7 +222,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               </select>
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Integration Remarks
               </label>
@@ -195,7 +230,6 @@ const AddProcessor = ({ isOpen, onClose }) => {
                 autoComplete="off"
                 type="text"
                 name="integrationRemarks"
-                required
                 value={formData["integrationRemarks"]}
                 onChange={handleChange}
                 className="textar"
@@ -203,7 +237,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               />
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Testing Status
               </label>
@@ -231,7 +265,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               </select>
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Testing Remarks
               </label>
@@ -239,7 +273,6 @@ const AddProcessor = ({ isOpen, onClose }) => {
                 autoComplete="off"
                 type="text"
                 name="testingRemarks"
-                required
                 value={formData["testingRemarks"]}
                 onChange={handleChange}
                 className="textar"
@@ -247,7 +280,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               />
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Production Status
               </label>
@@ -275,7 +308,7 @@ const AddProcessor = ({ isOpen, onClose }) => {
               </select>
             </div>
 
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Post Prod Remarks
               </label>
@@ -283,14 +316,13 @@ const AddProcessor = ({ isOpen, onClose }) => {
                 autoComplete="off"
                 type="text"
                 name="postProductionRemarks"
-                required
                 value={formData["postProductionRemarks"]}
                 onChange={handleChange}
                 className="textar"
                 placeholder="Enter notes, issues, etc. faced post production"
               />
             </div>
-            <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
+            <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
               <label className="w-[80px] font-normal text-lg py-[0.4rem]">
                 Final Remarks
               </label>
@@ -298,21 +330,12 @@ const AddProcessor = ({ isOpen, onClose }) => {
                 autoComplete="off"
                 type="text"
                 name="finalRemarks"
-                required
                 value={formData["finalRemarks"]}
                 onChange={handleChange}
                 className="textar"
                 placeholder="Enter notes, links, related information"
               />
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-start gap-32 resp whitespace-nowrap">
-                <label className="w-[80px] font-normal text-lg py-[0.4rem]">
-                  Created By
-                </label>
-                <span>{user}</span>
-              </div>
-            </div>
+            </div>           
           </div>
 
           {err && (

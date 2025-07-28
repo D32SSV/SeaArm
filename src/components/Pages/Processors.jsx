@@ -12,7 +12,7 @@ const Processors = () => {
   const path = useCurrentPath();
   const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
-  const processors = data.processor || ["S"];
+  const processors = data.processor || [];
   // console.log(processors,data);
 
   const [isAddProcessorOpen, setIsAddProcessorOpen] = useState(false);
@@ -61,11 +61,13 @@ const Processors = () => {
       </div>
 
       <AddProcessor isOpen={isAddProcessorOpen} onClose={addProcessorSideBar} />
-      <EditProcessor
-        isOpen={isEditProcessorOpen}
-        onClose={handleEditProcessorSideBar}
-        processor={selectedProcessorForEdit}
-      />
+      {selectedProcessorForEdit && (
+        <EditProcessor
+          isOpen={isEditProcessorOpen}
+          onClose={handleEditProcessorSideBar}
+          processor={selectedProcessorForEdit}
+        />
+      )}
       {selectedProcessorForView && (
         <ViewProcessor
           isOpen={isViewProcessorOpen}
