@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PDFModal } from "../../reusableComponents/PdfModal";
 import { useAuthData } from "../../../hooks/useAuthData";
 const BASE_URL = import.meta.env.VITE_FRONTEND_URL;
@@ -15,9 +15,43 @@ const ViewCompliance = ({
     name: "",
     link: "",
     status: "",
-    kyc: [],
-    kyb: [],
+    kyb: [
+      { documentType: "Customer application form" },
+      { documentType: "Certificate of incorporation (registration)" },
+      { documentType: "Memorandum And Article of Association" },
+      { documentType: "Certificate of Incumbency" },
+      { documentType: "Group Company Structure Chart" },
+      { documentType: "Proof of Address (Company)" },
+      { documentType: "License" },
+      { documentType: "AML Policy" },
+    ],
+    kyc: [
+      { documentType: "Proof of Identity (Individual)" },
+      { documentType: "Proof of Address (Individual)" },
+      { documentType: "PEP Statement" },
+    ],
   };
+  const [formData, setFormData] = useState(initialFormData);
+
+  useEffect(() => {
+    if (!compliance) return;
+    const mergeDocs = (existing, received) => {
+      return existing.map((doc) => {
+        const receivedDoc = received.find(
+          (d) => d.documentType === doc.documentType
+        );
+        return receivedDoc ? { ...doc, ...receivedDoc } : doc;
+      });
+    };
+    setFormData((prev) => ({
+      ...prev,
+      name: compliance.name || prev.name,
+      link: compliance.link || prev.link,
+      status: compliance.status || prev.status,
+      kyb: mergeDocs(initialFormData.kyb, compliance.kyb || []),
+      kyc: mergeDocs(initialFormData.kyc, compliance.kyc || []),
+    }));
+  }, [compliance]);
   const [selectedPDF, setSelectedPDF] = useState(null);
 
   const handleOutSideClick = (e) => {
@@ -25,7 +59,8 @@ const ViewCompliance = ({
       onClose();
     }
   };
-  
+  console.log(compliance);
+
   return (
     <div
       className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
@@ -34,12 +69,12 @@ const ViewCompliance = ({
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 px-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <button
-          className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
+          className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-sm md:text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
           onClick={() => {
             if (!viewAll) {
               handleEdit(compliance);
@@ -76,25 +111,26 @@ const ViewCompliance = ({
                 key={index}
                 className="flex items-start justify-between gap-2 w-full capitalize resp"
               >
-                <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+                <p className="font-normal text-sm md:text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
                   {key.replace(/([A-Z])/g, " $1")}
                 </p>
 
-                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                <p className="font-light text-md md:text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
                   {value || "N/A"}
                 </p>
               </div>
             );
           })}
         <hr className="border-b-0 w-full border-b-white" />
-        <p>Company Kyb Docs:</p>
-        {compliance?.kyb?.map((doc, index) => {
+        <p className="text-center w-full -my-4">Kyb Docs:</p>
+        <hr className="border-b-0 w-full border-b-white" />
+        {formData?.kyb?.map((doc, index) => {
           return (
             <div
               key={index}
               className="flex items-start justify-start gap-2 w-full capitalize resp"
             >
-              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+              <p className="font-normal text-sm md:text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
                 {doc.documentType.replace(/([A-Z])/g, " $1")}
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
@@ -120,7 +156,7 @@ const ViewCompliance = ({
                   </a>
                 </div>
               ) : (
-                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                <p className="font-light text-md md:text-[20px]/5 mb-[0.4rem] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
                   {"N/A"}
                 </p>
               )}
@@ -128,14 +164,16 @@ const ViewCompliance = ({
           );
         })}
         <hr className="border-b-0 w-full border-b-white" />
-        <p>Kyc Docs:</p>
-        {compliance?.kyc?.map((doc, index) => {
+        <p className="text-center w-full -my-4">Kyc Docs:</p>
+        <hr className="border-b-0 w-full border-b-white" />
+
+        {formData?.kyc?.map((doc, index) => {
           return (
             <div
               key={index}
               className="flex items-start justify-start gap-2 w-full capitalize resp"
             >
-              <p className="font-normal text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
+              <p className="font-normal text-sm md:text-[18px]/4 pb-[0.4rem] w-[28vw] text-text_violet whitespace-nowrap  capitalize">
                 {doc.documentType.replace(/([A-Z])/g, " $1")}
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
@@ -161,7 +199,7 @@ const ViewCompliance = ({
                   </span>
                 </div>
               ) : (
-                <p className="font-light text-[20px]/5 mb-[0.4rem] w-full max-w-[65vw] lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
+                <p className="font-light text-md md:text-[20px]/5 mb-[0.4rem]  lg:mr-8 max-h-[20vh] rounded-md overflow-y-auto">
                   {"N/A"}
                 </p>
               )}
