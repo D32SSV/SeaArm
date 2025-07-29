@@ -32,6 +32,7 @@ const ViewCompliance = ({
     ],
   };
   const [formData, setFormData] = useState(initialFormData);
+  const [copy, setCopy] = useState("Copy Link");
 
   useEffect(() => {
     if (!compliance) return;
@@ -60,6 +61,11 @@ const ViewCompliance = ({
     }
   };
   console.log(compliance);
+
+  const handleCopyClick = () => {
+    setCopy("Copied !");
+    setTimeout(() => setCopy("Copy Link"), 1000);
+  };
 
   return (
     <div
@@ -95,10 +101,10 @@ const ViewCompliance = ({
           className="p-1 rounded-md border cursor-pointer hover:bg-red-700"
           onClick={() => {
             navigator.clipboard.writeText(compliance?.link);
-            onClose();
+            handleCopyClick();
           }}
         >
-          Copy link
+          {copy}
         </button>
         {Object.entries(compliance || initialFormData)
           .filter(
