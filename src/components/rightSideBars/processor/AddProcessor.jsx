@@ -9,7 +9,6 @@ import { createProcessor } from "../../../api/processorApi";
 const AddProcessor = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
   const { id, token, data } = useAuthData();
-  const user = useSelector((state) => state.auth.user.name);
   const initialFormData = {
     name: "",
     crmUser: id,

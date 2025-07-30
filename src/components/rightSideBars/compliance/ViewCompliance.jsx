@@ -32,7 +32,10 @@ const ViewCompliance = ({
     ],
   };
   const [formData, setFormData] = useState(initialFormData);
-  const [copy, setCopy] = useState("Form Link");
+  const [copy, setCopy] = useState({
+    link: "Form Link",
+    complianceId: "Compliance Id",
+  });
 
   useEffect(() => {
     if (!compliance) return;
@@ -62,9 +65,20 @@ const ViewCompliance = ({
   };
   console.log(compliance);
 
-  const handleCopyClick = () => {
-    setCopy("Copied !");
-    setTimeout(() => setCopy("Form Link"), 1000);
+  const handleCopyClick = (link = false) => {
+    if (link) {
+      setCopy((prev) => ({ ...prev, link: "Copied !" }));
+      setTimeout(
+        () => setCopy((prev) => ({ ...prev, link: "Form Link" })),
+        1000
+      );
+    } else {
+      setCopy((prev) => ({ ...prev, complianceId: "Copied !" }));
+      setTimeout(
+        () => setCopy((prev) => ({ ...prev, complianceId: "Compliance Id" })),
+        1000
+      );
+    }
   };
 
   return (
@@ -96,16 +110,28 @@ const ViewCompliance = ({
             className="w-7 mb-2 p-1 rounded-lg"
           />
         </button>
-        <button
-          title="Copy compliance form link"
-          className="p-1 rounded-md border cursor-pointer hover:bg-red-700"
-          onClick={() => {
-            navigator.clipboard.writeText(compliance?.link);
-            handleCopyClick();
-          }}
-        >
-          {copy}
-        </button>
+        <div className="flex items-start justify-start gap-2">
+          <button
+            title="Copy compliance form link"
+            className="p-1 rounded-md border cursor-pointer hover:bg-red-700"
+            onClick={() => {
+              navigator.clipboard.writeText(compliance?.link);
+              handleCopyClick(true);
+            }}
+          >
+            {copy.link}
+          </button>
+          <button
+            title="Copy compliance id"
+            className="p-1 rounded-md border cursor-pointer hover:bg-red-700"
+            onClick={() => {
+              navigator.clipboard.writeText(compliance?._id);
+              handleCopyClick();
+            }}
+          >
+            {copy.complianceId}
+          </button>
+        </div>
         {Object.entries(compliance || initialFormData)
           .filter(
             ([key]) =>

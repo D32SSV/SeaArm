@@ -9,10 +9,8 @@ import EditProcessor from "../rightSideBars/processor/EditProcessor";
 import ViewProcessor from "../rightSideBars/processor/ViewProcessor";
 
 const Processors = () => {
-  const path = useCurrentPath();
-  const dispatch = useDispatch();
   const { data, id, token } = useAuthData();
-  const processors = data.processor || [];
+  const { processors } = data || [];
   // console.log(processors,data);
 
   const [isAddProcessorOpen, setIsAddProcessorOpen] = useState(false);

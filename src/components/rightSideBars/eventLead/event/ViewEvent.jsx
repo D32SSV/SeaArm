@@ -25,14 +25,9 @@ const ViewEvent = ({ isOpen, onClose, event, handleEdit, viewAll = false }) => {
     crmUser: "",
   };
 
-  const [formData, setFormData] = useState(initialFormData);
-  const [isLoading, setIsLoading] = useState(false);
-
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
       onClose();
-      setFormData(initialFormData);
-      setIsLoading(false);
     }
   };
 
@@ -88,7 +83,7 @@ const ViewEvent = ({ isOpen, onClose, event, handleEdit, viewAll = false }) => {
                           <small className="text-[20px]/5">{subKey}: </small>
                           {isValidDate(subValue)
                             ? dateConverter(subValue)
-                            :subValue || "N/A"}
+                            : subValue || "N/A"}
                         </div>
                       )
                     )}
