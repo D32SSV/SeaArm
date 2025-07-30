@@ -47,7 +47,6 @@ const AddProcessor = ({ isOpen, onClose }) => {
       //   console.log("DATA>>>", formData);return
       setIsLoading(true);
       const response = await createProcessor(id, formData, token);
-      console.log("Processor CREATE RESPONSE>>>", response);
       if (response.success) {
         let payload = [response.data, ...(data.processor || [])];
 

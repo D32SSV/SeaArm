@@ -50,3 +50,27 @@ export const deleteCompianceDoc = async (userId, formData, token) => {
     return message;
   }
 };
+
+export const updateComplianceStatus = async (userId, formData, token) => {
+  try {
+    const response = await axios.put(
+      `${BASE_URL}/compliance/update/${userId}`,
+      formData,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (response.status === 200 || response.success) {
+      return response.data;
+    }
+  } catch (error) {
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unknown error occurred while updating Compliance";
+    console.error("Compliance update error:", message);
+    return message;
+  }
+};

@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuthData } from "../../../hooks/useAuthData";
 import { useDispatch } from "react-redux";
-import { deleteCompianceDoc } from "../../../api/complianceApi";
+import {
+  deleteCompianceDoc,
+  updateComplianceStatus,
+} from "../../../api/complianceApi";
 import { updateArray } from "../../../utils/updateArray";
 import { updateData } from "../../../redux/slice/authSlice";
 import CB2 from "../../reusableComponents/CB2";
@@ -13,7 +16,17 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [docToDelete, setDocToDelete] = useState(null);
   const [err, setErr] = useState("");
+  const [formData, setFormData] = useState({ _id: compliance?._id });
   const [isLoading, setIsLoading] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  useEffect(() => {
+    if (compliance) {
+      let { _id, status } = compliance;
+      setFormData({ _id, status });
+    }
+  }, [compliance]);
+
   const handleOutSideClick = (e) => {
     if (e.target === e.currentTarget) {
       onClose();
@@ -60,6 +73,54 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
       setIsLoading(false);
     }
   };
+  const status = ["reviewing", "passed", "failed"];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!formData) {
+      setErr("Change status before submitting or press Cancel");
+      return;
+    }
+    try {
+      // console.log("DATA>>>", formData);return;
+      setIsUpdating(true);
+      const response = await updateComplianceStatus(id, formData, token);
+      if (response.success) {
+        let payload = updateArray(
+          data.compliance,
+          response.data,
+          compliance._id
+        );
+
+        dispatch(
+          updateData({
+            compliance: payload,
+          })
+        );
+
+        setFormData(null);
+        setErr("");
+        onClose();
+      } else {
+        console.error("API did not return a valid compliance object");
+      }
+    } catch (error) {
+      console.error(
+        "Error creating compliance:",
+        error.response?.data || error.message
+      );
+      setErr("Failed to add compliance. Please try again.");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
   return (
     <div
       className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
@@ -75,7 +136,15 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
         {Object.entries(compliance || initialFormData)
           .filter(
             ([key]) =>
-              !["_id", "crmUser", "lead", "kyc", "kyb", "link"].includes(key)
+              ![
+                "_id",
+                "crmUser",
+                "lead",
+                "kyc",
+                "kyb",
+                "link",
+                "status",
+              ].includes(key)
           )
           .map(([key, value], index) => {
             return (
@@ -93,6 +162,33 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
               </div>
             );
           })}
+        <div className="flex items-center justify-between gap-48 resp whitespace-nowrap">
+          <label className="w-[80px] font-normal text-lg py-[0.4rem]">
+            Status
+          </label>
+          <select
+            name="status"
+            value={formData["status"]}
+            onChange={handleChange}
+            className="statusCls"
+          >
+            <option
+              className="font-light text-crypto_violet dark:text-pink-400"
+              value=""
+            >
+              Select Status
+            </option>
+            {status.map((t, idx) => (
+              <option
+                className="font-light text-crypto_violet dark:text-pink-400"
+                key={idx}
+                value={t}
+              >
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
         <hr className="border-b-0 w-full border-b-white" />
         <p>Company Kyb Docs:</p>
         {compliance?.kyb?.map((doc, index) => {
@@ -175,6 +271,10 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
             </div>
           );
         })}
+        <div className="flex md:flex-row flex-col items-start justify-start gap-4">
+          <CB2 title={"Update"} onClick={handleSubmit} />
+          <CB2 title={"Cancel"} onClick={() => handleOutSideClick()} />
+        </div>
         {deleteModalOpen && (
           <Delete
             onConfirm={() => handleDeleteComplianceDoc(docToDelete)}
@@ -183,7 +283,6 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
             loader={isLoading}
           />
         )}
-        {/* <CB2 title={"Cancel"} onClick={() => handleOutSideClick()} /> */}
       </div>
     </div>
   );

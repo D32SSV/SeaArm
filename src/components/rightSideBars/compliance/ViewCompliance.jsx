@@ -32,7 +32,7 @@ const ViewCompliance = ({
     ],
   };
   const [formData, setFormData] = useState(initialFormData);
-  const [copy, setCopy] = useState("Copy Link");
+  const [copy, setCopy] = useState("Form Link");
 
   useEffect(() => {
     if (!compliance) return;
@@ -64,7 +64,7 @@ const ViewCompliance = ({
 
   const handleCopyClick = () => {
     setCopy("Copied !");
-    setTimeout(() => setCopy("Copy Link"), 1000);
+    setTimeout(() => setCopy("Form Link"), 1000);
   };
 
   return (

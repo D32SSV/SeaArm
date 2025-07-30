@@ -1,9 +1,12 @@
-import React from 'react'
+import React from "react";
+import { useAuthData } from "../../hooks/useAuthData";
 
 const Merchant = () => {
-  return (
-    <div>Merchant</div>
-  )
-}
+  const { data } = useAuthData();
+  const { merchant } = data;
+  console.log(merchant);
 
-export default Merchant
+  return <div>Merchant</div>;
+};
+
+export default Merchant;
