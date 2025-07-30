@@ -366,3 +366,21 @@ const AddProcessor = ({ isOpen, onClose }) => {
 };
 
 export default AddProcessor;
+
+/**
+ * email: "",
+    password: "",
+    fullName: "",
+    role: "",
+    organization: "",
+    provider: "",
+    mdr: "",
+    fixedFee: "",
+    settlementCost: "",
+    settlementTime: "",
+    refundCharge: "",
+    rollingReserve: "",
+    minFees: "",
+    chargeback: "",
+    complianceDocs: "",
+ */

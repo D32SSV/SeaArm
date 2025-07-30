@@ -1,21 +1,22 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ComplianceCard from "../reusableComponents/cards/ComplianceCard";
 import ViewCompliance from "../rightSideBars/compliance/ViewCompliance";
 import EditCompliance from "../rightSideBars/compliance/EditCompliance";
-import useCurrentPath from "../../hooks/useCurrentPath";
-import { useDispatch } from "react-redux";
 import { useAuthData } from "../../hooks/useAuthData";
-import { useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 const Compliance = () => {
   const { data, id, token } = useAuthData();
-  const compliance = data?.compliance || [];
-  // console.log(data);
+  const { compliance } = data || [];
+  const location = useLocation();
+  const { complianceId } = location?.state || {};
 
   const [isEditComplianceOpen, setIsEditComplianceOpen] = useState(false);
   const [isViewComplianceOpen, setIsViewComplianceOpen] = useState(false);
-  const [selectedComplianceForView, setSelectedComplianceForView] = useState(null);
-  const [selectedComplianceForEdit, setSelectedComplianceForEdit] = useState(null);
+  const [selectedComplianceForView, setSelectedComplianceForView] =
+    useState(null);
+  const [selectedComplianceForEdit, setSelectedComplianceForEdit] =
+    useState(null);
 
   const handleViewComplianceSideBar = (compliance = null) => {
     setSelectedComplianceForView(compliance);
@@ -29,6 +30,16 @@ const Compliance = () => {
     setSelectedComplianceForView(null);
     setIsViewComplianceOpen(false);
   };
+
+  useEffect(() => {
+    if (complianceId && compliance.length > 0) {
+      const doc = compliance.find((f) => f._id === complianceId);
+      if (doc) {
+        setSelectedComplianceForView(doc);
+        setIsViewComplianceOpen(true);
+      }
+    }
+  }, [complianceId]);
   return (
     <div className="overflow-auto px-2 h-[calc(100vh-7rem)]">
       <div className="collabDiv">
@@ -56,14 +67,13 @@ const Compliance = () => {
           compliance={selectedComplianceForEdit}
         />
       )}
-      {isViewComplianceOpen && (
-        <ViewCompliance
-          isOpen={isViewComplianceOpen}
-          onClose={handleCloseSideBar}
-          compliance={selectedComplianceForView}
-          handleEdit={handleEditComplianceSideBar}
-        />
-      )}
+
+      <ViewCompliance
+        isOpen={isViewComplianceOpen}
+        onClose={handleCloseSideBar}
+        compliance={selectedComplianceForView}
+        handleEdit={handleEditComplianceSideBar}
+      />
     </div>
   );
 };

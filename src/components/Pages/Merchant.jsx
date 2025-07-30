@@ -7,10 +7,7 @@ import ViewMerchant from "../rightSideBars/merchant/ViewMerchant";
 
 const Merchant = () => {
   const { data } = useAuthData();
-  const { merchant,compliance } = data;
-
-  console.log(compliance);
-
+  const { merchant } = data;
   const [isAddMerchantOpen, setIsAddMerchantOpen] = useState(false);
   const [isEditMerchantOpen, setIsEditMerchantOpen] = useState(false);
   const [isViewMerchantOpen, setIsViewMerchantOpen] = useState(false);
