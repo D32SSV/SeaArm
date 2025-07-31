@@ -64,7 +64,7 @@ const AddMerchant = ({ isOpen, onClose }) => {
       fixedFee: parseFloat(formData.fixedFee),
     };
     try {
-        console.log("DATA>>>", parsedFormData);  
+      console.log("DATA>>>", parsedFormData);
       //     return;
       setIsLoading(true);
       const response = await createMerchant(id, parsedFormData, token);
@@ -243,24 +243,6 @@ const AddMerchant = ({ isOpen, onClose }) => {
                 </select>
               </div>
             )}
-            {/* {formData.role === "organizationUser" && (
-              <div className="flex items-start justify-between gap-12 resp whitespace-nowrap">
-                <label className="w-[16vw] md:w-sm font-normal text-lg py-[0.4rem]">
-                  Organization
-                </label>
-                <input
-                required
-                  autoComplete="off"
-                  type="text"
-                  name="organization"
-                  value={formData["organization"]}
-                  onChange={handleChange}
-                  className="inputCls"
-                  placeholder="Enter Organization"
-                />
-              </div>
-            )} */}
-
             <div className="flex items-start justify-between gap-12 resp whitespace-nowrap">
               <label className="w-[16vw] md:w-sm font-normal text-lg py-[0.4rem]">
                 Provider
