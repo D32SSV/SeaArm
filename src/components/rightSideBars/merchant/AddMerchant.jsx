@@ -428,7 +428,7 @@ const AddMerchant = ({ isOpen, onClose }) => {
         </form>
       </div>
       {modalData && (
-        <MerchantModal data={modalData} onClick={() => setModalData(null)} />
+        <MerchantModal data={modalData} onClose={() => setModalData(null)} />
       )}
     </div>
   );
