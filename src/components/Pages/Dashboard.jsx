@@ -50,11 +50,8 @@ const Dashboard = () => {
     getDashboardData();
   }, []);
 
-  // useEffect(()=>{
-  //   setCardData()
-  // },[cardData])
 
-  console.log("THIS IS META", cardData);
+  // console.log("THIS IS META", cardData);
 
   return (
     <div className="outer flex flex-col gap-4">
@@ -73,7 +70,7 @@ const Dashboard = () => {
               stroke="#4caf50"
               strokeWidth={2}
             />
-            {/* <Line
+            <Line
               type="monotone"
               dataKey="failed"
               stroke="#f44336"
@@ -84,12 +81,12 @@ const Dashboard = () => {
               dataKey="init_pending"
               stroke="#ff9800"
               strokeWidth={1}
-            /> */}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap gap-4 mt-4">
         <DashboardCard
           heading={"Successful"}
           count={cardData?.successCount}

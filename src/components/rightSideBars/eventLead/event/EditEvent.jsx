@@ -151,12 +151,12 @@ const EditEvent = ({ isOpen, onClose, event }) => {
         setFormData(initialFormData);
         setErr("");
         onClose();
-      } else {
-        console.error("API Error: ", response);
+      } else if (typeof response === "string") {
+        setErr(response);
       }
     } catch (error) {
       console.error("Submit Error: ", error);
-      setErr("Failed to add lead. Something went wrong");
+      setErr("Failed to update event. Something went wrong");
     } finally {
       setResetUpload(!false);
       setIsLoading(false);

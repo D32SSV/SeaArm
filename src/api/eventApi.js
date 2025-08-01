@@ -50,6 +50,6 @@ export const updateEvent = async (userId, formData, token) => {
       error.message ||
       "An unknown error occurred during Event updation";
     console.error("Event update error:", message);
-    return error;
+    return message;
   }
 };
