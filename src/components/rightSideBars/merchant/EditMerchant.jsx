@@ -49,7 +49,7 @@ const EditMerchant = ({ isOpen, onClose, merchant }) => {
       fixedFee: parseFloat(formData.fixedFee),
     };
     try {
-      console.log("DATA>>>", parsedFormData);
+      // console.log("DATA>>>", parsedFormData);
       // return;
       setIsLoading(true);
       const response = await updateMerchant(id, parsedFormData, token);
