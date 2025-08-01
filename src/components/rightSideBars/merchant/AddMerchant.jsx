@@ -5,6 +5,7 @@ import CB2 from "../../reusableComponents/CB2";
 import Loader from "../../reusableComponents/Loader";
 import { createMerchant } from "../../../api/merchantApi";
 import { updateData } from "../../../redux/slice/authSlice";
+import { MerchantModal } from "../../reusableComponents/MerchantModal";
 
 const AddMerchant = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
@@ -33,6 +34,7 @@ const AddMerchant = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState(initialFormData);
   const [err, setErr] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [modalData, setModalData] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -76,6 +78,13 @@ const AddMerchant = ({ isOpen, onClose }) => {
             merchant: payload,
           })
         );
+        const merchantData = {
+          email: response.data.email,
+          pwd: parsedFormData.password,
+          apiKey: response.data.apiKey,
+          merchantId: response.data._id,
+        };
+        setModalData(merchantData);
 
         setFormData(initialFormData);
         setErr("");
@@ -418,6 +427,9 @@ const AddMerchant = ({ isOpen, onClose }) => {
           </div>
         </form>
       </div>
+      {modalData && (
+        <MerchantModal data={modalData} onClick={() => setModalData(null)} />
+      )}
     </div>
   );
 };
