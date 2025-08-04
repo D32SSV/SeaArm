@@ -205,23 +205,71 @@ const SideBar = ({ isOpen, handleSideBar }) => {
   //   }, [isAuthenticated, navigate]);
 
   const checkPermission = (heading) =>
-    role === "admin" || permissionsArray.includes(heading.toLowerCase().replace(/\s+/g, "-"));
-  
+    role === "admin" ||
+    permissionsArray.includes(heading.toLowerCase().replace(/\s+/g, "-"));
+
   const menuItems = [
-    { source: "/task.png", heading: "Dashboard", isLocked: !checkPermission("Dashboard") },
-    { source: "/merchant.png", heading: "Merchants", isLocked: !checkPermission("Merchants") },
-    { source: "/cpu.png", heading: "Processors", isLocked: !checkPermission("Processors") },
-    { source: "/report.png", heading: "Txn tracking", isLocked: !checkPermission("Txn tracking") },
-    { source: "/price-tag.png", heading: "Pricing", isLocked: !checkPermission("Pricing") },
-    { source: "/handshake.png", heading: "Settlements", isLocked: !checkPermission("Settlements") },
-    { source: "/compliant.png", heading: "Compliance", isLocked: !checkPermission("Compliance") },
-    { source: "/task.png", heading: "Task", isLocked: !checkPermission("Task") },
-    { source: "/notes.png", heading: "Note", isLocked: !checkPermission("Note") },
-    { source: "/meeting.png", heading: "Team", isLocked: !checkPermission("Team") },
-    { source: "/task.png", heading: "Event Leads", isLocked: !checkPermission("Event Leads") },
-    { source: "/task.png", heading: "Invoice", isLocked: !checkPermission("Invoice") },
+    {
+      source: "/task.png",
+      heading: "Dashboard",
+      isLocked: !checkPermission("Dashboard"),
+    },
+    {
+      source: "/merchant.png",
+      heading: "Merchants",
+      isLocked: !checkPermission("Merchants"),
+    },
+    {
+      source: "/cpu.png",
+      heading: "Processors",
+      isLocked: !checkPermission("Processors"),
+    },
+    {
+      source: "/report.png",
+      heading: "Txn tracking",
+      isLocked: !checkPermission("Txn tracking"),
+    },
+    {
+      source: "/price-tag.png",
+      heading: "Pricing",
+      isLocked: !checkPermission("Pricing"),
+    },
+    {
+      source: "/handshake.png",
+      heading: "Settlements",
+      isLocked: !checkPermission("Settlements"),
+    },
+    {
+      source: "/compliant.png",
+      heading: "Compliance",
+      isLocked: !checkPermission("Compliance"),
+    },
+    {
+      source: "/task.png",
+      heading: "Task",
+      isLocked: !checkPermission("Task"),
+    },
+    {
+      source: "/notes.png",
+      heading: "Note",
+      isLocked: !checkPermission("Note"),
+    },
+    {
+      source: "/meeting.png",
+      heading: "Team",
+      isLocked: !checkPermission("Team"),
+    },
+    {
+      source: "/task.png",
+      heading: "Event Leads",
+      isLocked: !checkPermission("Event Leads"),
+    },
+    {
+      source: "/task.png",
+      heading: "Invoice",
+      isLocked: !checkPermission("Invoice"),
+    },
   ];
-  
 
   return (
     <>
@@ -255,7 +303,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                     onClick={handleSideBar}
                   />
                   {/* <p className="pt-3 pb-2 text-3xl text-sl_violet">
-                    <span className="text-[#f15252]">Crypto</span>Pool
+                    <span className="text-[#f15252]">Tx</span>Pool
                   </p> */}
                 </div>
                 <p className="text-center font-jose py-1 capitalize text-black font-normal text-base">
@@ -263,8 +311,6 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                 </p>
               </div>
               <div className="">
-                
-                
                 <div className="mx-1 flex flex-col items-start  gap-[3px]">
                   {menuItems.slice(0, 5).map((item, id) => {
                     return (
@@ -344,9 +390,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
             <div>
               <div
                 onClick={() =>
-                  user
-                    ? navigate("/")
-                    : (window.location.href = mainWebsiteURL)
+                  user ? navigate("/") : (window.location.href = mainWebsiteURL)
                 }
                 className="flex justify-center items-center whitespace-nowrap cursor-pointer flex-nowrap"
               >
@@ -357,7 +401,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                   onClick={handleSideBar}
                 /> */}
                 <p className="pt-3 pb-2 text-3xl text-sl_violet">
-                  <span className="text-[#f15252]">Crypto</span>Pool
+                  <span className="text-[#f15252]">Tx</span>Pool
                 </p>
               </div>
               <p className="dark:bg-sl_violet bg-pink-300 text-center capitalize font-jose pt-1 pb-1 font-normal text-base">
