@@ -1,3 +1,6 @@
+This is a CRM for taking notes, tracking transaction details, uploading and saving documents, photos & pdfs, onboardig team members as users of the platform. Admin can control the permissions given to the user for managing access to different modules.
+Uses redux for state management.
+Uses Route Protection for permission controls.
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
