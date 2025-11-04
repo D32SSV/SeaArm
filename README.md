@@ -1,15 +1,68 @@
-This is a CRM for taking notes, tracking transaction details, uploading and saving documents, photos & pdfs, onboardig team members as users of the platform. Admin can control the permissions given to the user for managing access to different modules.
-Uses redux for state management.
-Uses Route Protection for permission controls.
-# React + Vite
+# 🌊 SeaArm
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SeaArm is a modern, high-performance web application built with **Vite + React**.  
+It features a responsive UI, robust authentication system, and an efficient global state management setup powered by Redux Toolkit.  
+The backend is developed as a **separate service**, allowing flexible deployment and scalability.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
 
-## Expanding the ESLint configuration
+### **Frontend**
+- ⚡️ [Vite](https://vitejs.dev/) — Lightning-fast frontend tooling  
+- ⚛️ [React 19](https://react.dev/) — Modern declarative UI  
+- 🧰 [Redux Toolkit](https://redux-toolkit.js.org/) — Global state management  
+- 🌀 [Tailwind CSS 4](https://tailwindcss.com/) — Utility-first responsive styling  
+- 🔁 [React Router v7](https://reactrouter.com/) — Client-side routing  
+- 📈 [Recharts](https://recharts.org/) — Data visualization and charts  
+- 📦 [Axios](https://axios-http.com/) — API communication  
+- 🕒 [Moment.js](https://momentjs.com/) — Date and time utilities  
+- 🖼️ [heic2any](https://github.com/alexcorvi/heic2any) — Converts HEIC images to JPG for Apple devices and Safari
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🔐 Features
+
+### 🧭 **Core System**
+- **RBAC (Role-Based Access Control)** — Granular access levels for different user roles  
+- **JWT Authentication** — Secure, token-based authentication and session handling  
+- **Redux-Persist** — Maintains app state across reloads and sessions  
+- **Responsive Design** — Fully optimized for desktop, tablet, and mobile devices  
+- **HEIC → JPG Conversion** — Seamless image conversion for Apple and Safari compatibility  
+- **Dashboard Charts** — Real-time data visualization powered by Recharts  
+- **Single Global State** — Consistent and predictable state management with Redux Toolkit  
+
+---
+
+### 👥 **Team & User Management**
+- **Team Member Onboarding** — Invite, add, and manage team members with defined roles  
+- **Access Management** — Assign, update, or revoke user permissions dynamically  
+- **Role-Based Visibility** — Restrict or enable access to specific features and modules based on user roles  
+
+---
+
+### 📄 **Verification & Compliance**
+- **Document Upload** — Securely upload and store user or company verification documents  
+- **Document Review** — Validate and approve uploaded files through an administrative dashboard  
+
+---
+
+### 🎟️ **Event Management**
+- **Create & Manage Events** — Schedule, edit, and organize internal or customer-facing events  
+- **Event Tracking** — View upcoming, ongoing, and past events in an intuitive interface  
+- **Notifications** — Keep team members updated about event changes or updates  
+
+---
+
+### 📈 **Sales & Customer Operations**
+- **Lead Tracking** — Monitor and manage potential customers through the sales funnel  
+- **Customer Onboarding** — Streamlined process for onboarding new clients  
+- **API / Login Credential Sharing** — Securely share and manage access credentials with customers or team members  
+
+---
+
+### 🌐 **Integration & Performance**
+- **Axios Integration** — Simplified API communication with backend services  
+- **Moment.js Utilities** — Consistent time formatting and localization  
+- **Optimized Build** — Powered by Vite for fast development and blazing-fast production builds  
+
