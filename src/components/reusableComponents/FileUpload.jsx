@@ -50,11 +50,11 @@ const FileUpload = ({
     <div className="w-max flex items-start justify-start md:items-center flex-col md:flex-row md:gap-4 gap-6">
       <label
         htmlFor={inputId}
-        className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-pink-400 rounded-lg cursor-pointer"
+        className="flex flex-col items-center justify-center w-max p-2 h-max border-2 border-dashed border-rose-400 rounded-lg cursor-pointer"
       >
         <div className="flex flex-col items-center justify-center">
-          <p className="text-sm text-pink-600">{title}</p>
-          <p className="text-xs text-pink-500">
+          <p className="text-sm text-rose-600">{title}</p>
+          <p className="text-xs text-rose-500">
             Up to {maxFiles} file{maxFiles > 1 ? "s" : ""} allowed
           </p>
         </div>
@@ -95,7 +95,7 @@ const FileUpload = ({
                     className="w-16 h-16 rounded"
                   />
                 ) : isPDF ? (
-                  <div className="flex items-center gap-2 text-pink-600">
+                  <div className="flex items-center gap-2 text-rose-600">
                     <span className="text-sm truncate">
                       {file.name.slice(0, 21) + "...pdf"}
                     </span>

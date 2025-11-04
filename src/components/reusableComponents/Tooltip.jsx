@@ -17,7 +17,7 @@ export default function CopyJsonButton({ data }) {
     <div className="relative inline-block">
       <button
         onClick={handleCopy}
-        className="p-1 px-2 border rounded text-sm hover:bg-pink-300 dark:hover:bg-violet-400"
+        className="p-1 px-2 border rounded text-sm hover:bg-rose-300 dark:hover:bg-fuchsia-400"
       >
         Copy JSON
       </button>

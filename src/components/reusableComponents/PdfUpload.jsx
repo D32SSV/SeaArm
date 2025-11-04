@@ -120,7 +120,7 @@ const PdfUpload = ({
                   x
                 </button>
                 {isPDF ? (
-                  <div className="flex items-center gap-2 text-pink-600">
+                  <div className="flex items-center gap-2 text-rose-600">
                     <span className="text-sm truncate">
                       {file.name.slice(0, 52) + "...pdf"}
                     </span>

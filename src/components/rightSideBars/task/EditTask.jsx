@@ -116,13 +116,13 @@ const EditTask = ({ isOpen, onClose, task }) => {
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -138,7 +138,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
               required
               value={formData["task"]}
               onChange={handleChange}
-              className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
+              className="font-light dark:bg-fuchsia-900 bg-rose-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-rose-400 "
               placeholder="Enter Task"
             />
           </div>
@@ -152,17 +152,17 @@ const EditTask = ({ isOpen, onClose, task }) => {
                 name="assignedTo"
                 value={formData["assignedTo"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400 capitalize"
+                className="font-light dark:bg-fuchsia-900 bg-rose-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-rose-400 capitalize"
               >
                 <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
+                  className="font-light text-crypto_violet dark:text-rose-400"
                   value=""
                 >
                   Select Member
                 </option>
                 {teams.map((t, idx) => (
                   <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
+                    className="font-light text-crypto_violet dark:text-rose-400"
                     key={idx}
                     value={t?._id}
                   >
@@ -181,7 +181,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
                 name="eta"
                 value={formData["eta"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 "
+                className="font-light dark:bg-fuchsia-900 bg-rose-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-rose-400 "
                 placeholder="Enter ETA"
               />
             </div>
@@ -196,7 +196,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
                 required
                 value={formData["notes"]}
                 onChange={handleChange}
-                className="font-light dark:bg-violet-900 bg-pink-300 focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400 max-w-[65vw] min-h-[20vh]"
+                className="font-light dark:bg-fuchsia-900 bg-rose-300 focus:outline-none text-[28px]/7 rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-rose-400 max-w-[65vw] min-h-[20vh]"
                 placeholder="Enter notes, links, related information"
               />
             </div>
@@ -208,10 +208,10 @@ const EditTask = ({ isOpen, onClose, task }) => {
                 name="status"
                 value={formData["status"]}
                 onChange={handleChange}
-                className="font-light capitalize dark:bg-violet-900 bg-pink-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-pink-400"
+                className="font-light capitalize dark:bg-fuchsia-900 bg-rose-300 max-w-[65vw] w-[14rem] focus:outline-none text-[28px]/7 mb-[0.7rem] rounded-md px-1 pt-[0.8rem] pb-[0.4rem] text-crypto_violet dark:text-rose-400"
               >
                 <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
+                  className="font-light text-crypto_violet dark:text-rose-400"
                   value=""
                 >
                   Select Status
@@ -224,7 +224,7 @@ const EditTask = ({ isOpen, onClose, task }) => {
                   "completed",
                 ].map((status, idx) => (
                   <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
+                    className="font-light text-crypto_violet dark:text-rose-400"
                     key={idx}
                     value={status}
                   >

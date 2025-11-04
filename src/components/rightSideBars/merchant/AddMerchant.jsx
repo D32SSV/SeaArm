@@ -119,13 +119,13 @@ const AddMerchant = ({ isOpen, onClose }) => {
   const role = ["merchant", "organization", "organizationUser"];
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] capitalize dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] capitalize dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-start gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -144,7 +144,7 @@ const AddMerchant = ({ isOpen, onClose }) => {
               name="fullName"
               value={formData["fullName"]}
               onChange={handleChange}
-              className="font-light dark:bg-violet-900 bg-pink-300 w-full max-w-md focus:outline-none md:text-[20px]/8  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-pink-400"
+              className="font-light dark:bg-fuchsia-900 bg-rose-300 w-full max-w-md focus:outline-none md:text-[20px]/8  rounded-md px-1 pt-[0.8rem] pb-[0.4rem]  placeholder-crypto_violet dark:placeholder-rose-400"
               placeholder="Enter Merchant Name"
             />
           </div>
@@ -207,14 +207,14 @@ const AddMerchant = ({ isOpen, onClose }) => {
                 className="statusCls"
               >
                 <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
+                  className="font-light text-crypto_violet dark:text-rose-400"
                   value=""
                 >
                   Select Status
                 </option>
                 {role.map((t, idx) => (
                   <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
+                    className="font-light text-crypto_violet dark:text-rose-400"
                     key={idx}
                     value={t}
                   >
@@ -235,14 +235,14 @@ const AddMerchant = ({ isOpen, onClose }) => {
                   className="statusCls"
                 >
                   <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
+                    className="font-light text-crypto_violet dark:text-rose-400"
                     value=""
                   >
                     Select Organization
                   </option>
                   {Orgs.map((t, idx) => (
                     <option
-                      className="font-light text-crypto_violet dark:text-pink-400"
+                      className="font-light text-crypto_violet dark:text-rose-400"
                       key={idx}
                       value={t._id}
                     >
@@ -263,14 +263,14 @@ const AddMerchant = ({ isOpen, onClose }) => {
                 className="statusCls"
               >
                 <option
-                  className="font-light text-crypto_violet dark:text-pink-400"
+                  className="font-light text-crypto_violet dark:text-rose-400"
                   value=""
                 >
                   Select Status
                 </option>
                 {providers.map((t, idx) => (
                   <option
-                    className="font-light text-crypto_violet dark:text-pink-400"
+                    className="font-light text-crypto_violet dark:text-rose-400"
                     key={idx}
                     value={t}
                   >

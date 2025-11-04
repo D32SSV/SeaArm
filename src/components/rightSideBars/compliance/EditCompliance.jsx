@@ -123,13 +123,13 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -173,14 +173,14 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
             className="statusCls"
           >
             <option
-              className="font-light text-crypto_violet dark:text-pink-400"
+              className="font-light text-crypto_violet dark:text-rose-400"
               value=""
             >
               Select Status
             </option>
             {status.map((t, idx) => (
               <option
-                className="font-light text-crypto_violet dark:text-pink-400"
+                className="font-light text-crypto_violet dark:text-rose-400"
                 key={idx}
                 value={t}
               >
@@ -201,7 +201,7 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
                 {doc.documentType.replace(/([A-Z])/g, " $1")}
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
-                <div className="flex items-center gap-2 sm:ml-6 text-pink-600">
+                <div className="flex items-center gap-2 sm:ml-6 text-rose-600">
                   <span className="text-sm truncate">
                     {doc.file.name.slice(0, 21) + "...pdf"}
                   </span>{" "}
@@ -242,7 +242,7 @@ const EditCompliance = ({ isOpen, onClose, compliance }) => {
                 {doc.documentType.replace(/([A-Z])/g, " $1")}
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
-                <div className="flex items-center gap-2 sm:ml-6 text-pink-600">
+                <div className="flex items-center gap-2 sm:ml-6 text-rose-600">
                   <span className="text-sm truncate">
                     {doc.file.name.slice(0, 21) + "...pdf"}{" "}
                   </span>

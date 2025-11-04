@@ -46,6 +46,7 @@ const SearchById = () => {
     }
   };
   // console.table(flattenJson(txnData));
+  // console.log("THIS IS IT>>>", txnDetailsToShow(txnData));
   return (
     <section className="px-2 py-2">
       <h1 className="text-2xl font-semibold inverseTheme">
@@ -70,7 +71,7 @@ const SearchById = () => {
             name="txnId"
             value={txnId}
             onChange={(e) => setTxnId(e.target.value)}
-            className="w-full px-4 py-2 border rounded-md  focus:outline-none focus:ring-0 focus:border-none bg-pink-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 border-pink-600 placeholder:text-pink-500"
+            className="w-full px-4 py-2 border rounded-md  focus:outline-none focus:ring-0 focus:border-none bg-rose-200 dark:bg-gray-800 dark:text-white dark:border-gray-600 border-rose-600 placeholder:text-rose-500"
             required
             aria-required="true"
             aria-describedby="txnId-desc"
@@ -80,7 +81,7 @@ const SearchById = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="px-5 py-2 w-max inverseBtn rounded hover:bg-pink-300 dark:hover:bg-violet-400  focus:outline-none focus:ring-0 focus:border-none disabled:opacity-50"
+            className="px-5 py-2 w-max inverseBtn rounded hover:bg-rose-300 dark:hover:bg-fuchsia-400  focus:outline-none focus:ring-0 focus:border-none disabled:opacity-50"
           >
             {isLoading ? <Loader /> : "Search"}
           </button>
@@ -103,21 +104,19 @@ const SearchById = () => {
           </div>
 
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 max-[325px]:grid-cols-1 max-[325px]:gap-x-28 ">
-            {Object.entries(txnDetailsToShow(txnData.data)).map(
-              ([label, value]) => (
-                <div key={label}>
-                  <dt className="font-normal text-xl text-gray-700 dark:text-gray-200">
-                    {label}
-                  </dt>
-                  <dd className="text-gray-900 font-normal capitalize dark:text-white text-sm">
-                    {value ?? "N/A"}
-                  </dd>
-                </div>
-              )
-            )}
+            {Object.entries(txnDetailsToShow(txnData)).map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-normal text-xl text-gray-700 dark:text-gray-200">
+                  {label}
+                </dt>
+                <dd className="text-gray-900 font-normal capitalize dark:text-white text-sm">
+                  {value ?? "N/A"}
+                </dd>
+              </div>
+            ))}
           </dl>
 
-          <div className="h-[0.5px] rounded my-2 dark:bg-pink-300 bg-crypto_violet w-full" />
+          <div className="h-[0.5px] rounded my-2 dark:bg-rose-300 bg-crypto_violet w-full" />
 
           <h2 className="text-lg font-bold align-middle">
             Extra Transaction Details

@@ -197,7 +197,10 @@ const EditLead = ({ isOpen, onClose, lead }) => {
           crmUser: id,
           changeInNameObserved: changesInFormData.name !== formData.name,
         };
-        console.log(complianceFormData, typeof complianceFormData.changeInNameObserved);
+        console.log(
+          complianceFormData,
+          typeof complianceFormData.changeInNameObserved
+        );
 
         const complianceCard = await createComplianceOrUpdateName(
           id,
@@ -253,13 +256,13 @@ const EditLead = ({ isOpen, onClose, lead }) => {
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -280,7 +283,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 focus:outline-none"
+              className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 focus:outline-none"
               required
               placeholder="Enter name of lead"
             />
@@ -298,7 +301,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                 name="servicesOfInterest"
                 value={formData.servicesOfInterest}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 placeholder="Use Comma Separation"
               />
             </div>
@@ -310,7 +313,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                 name="phoneNumber"
                 value={formData.contact.phoneNumber}
                 onChange={(e) => handleChange(e, "contact")}
-                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 placeholder="Enter phone"
               />
             </div>
@@ -336,7 +339,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                   name="number"
                   value={formData.contact.whatsapp.number}
                   onChange={(e) => handleNestedChange(e, "contact", "whatsapp")}
-                  className="mt-2 w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="mt-2 w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                   placeholder="WhatsApp number"
                 />
               )}
@@ -363,7 +366,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                   name="number"
                   value={formData.contact.telegram.number}
                   onChange={(e) => handleNestedChange(e, "contact", "telegram")}
-                  className="mt-2 w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="mt-2 w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                   placeholder="Telegram number"
                 />
               )}
@@ -381,7 +384,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                   name={field}
                   value={formData.contact[field]}
                   onChange={(e) => handleChange(e, "contact")}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 "
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 "
                 />
               </div>
             ))}
@@ -413,7 +416,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                   value={formData.company[field]}
                   onChange={(e) => handleChange(e, "company")}
                   placeholder={`Enter ${field}`}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 />
               </div>
             ))}
@@ -431,7 +434,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                   name={field}
                   value={formData[field]}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 />
               </div>
             ))}
@@ -445,7 +448,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                     name={field}
                     value={formData[field]}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 capitalize"
+                    className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 capitalize"
                   >
                     <option value="">Select</option>
                     {selectOptions[field].map((op, id) => (
@@ -464,7 +467,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
               name="description"
               value={formData.description}
               onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 min-h-[100px]"
               placeholder="Add a brief description of this meet. It can not be changed later."
             />
           </div>
@@ -474,7 +477,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
               name="remarks"
               value={formData.remarks}
               onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 min-h-[100px]"
               placeholder="Add any comments or background"
             />
           </div>
@@ -514,7 +517,7 @@ const EditLead = ({ isOpen, onClose, lead }) => {
                             className="w-16 h-16 rounded"
                           />
                         ) : isPDF ? (
-                          <div className="flex items-center gap-2 text-pink-600">
+                          <div className="flex items-center gap-2 text-rose-600">
                             <span className="text-sm truncate">
                               {file.name.slice(0, 21) + "...pdf"}
                             </span>
@@ -565,7 +568,7 @@ const InputField = ({ label, name, value, onChange }) => (
       name={name}
       value={value}
       onChange={onChange}
-      className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+      className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
       placeholder={`Enter ${name}`}
     />
   </div>

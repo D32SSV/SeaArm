@@ -98,12 +98,12 @@ const SearchByFilter = () => {
             }}
             onFocus={() => setShowMerchantDropdown(true)}
             onBlur={() => setTimeout(() => setShowMerchantDropdown(false), 150)}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            className="w-full px-4 py-2 rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600 placeholder:text-rose-500"
             placeholder="Enter merchant"
             autoComplete="off"
           />
           {showMerchantDropdown && merchantList.length > 0 && (
-            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-pink-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
+            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-rose-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
               {merchantList
                 .filter((m) =>
                   m.toLowerCase().includes(filters.merchant.toLowerCase())
@@ -119,7 +119,7 @@ const SearchByFilter = () => {
                       }));
                       setShowMerchantDropdown(false);
                     }}
-                    className="px-4 py-2 cursor-pointer hover:bg-pink-100 dark:hover:bg-gray-600"
+                    className="px-4 py-2 cursor-pointer hover:bg-rose-100 dark:hover:bg-gray-600"
                   >
                     {merchant}
                   </li>
@@ -147,12 +147,12 @@ const SearchByFilter = () => {
             onBlur={() =>
               setTimeout(() => setShowProcessorDropdown(false), 150)
             }
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            className="w-full px-4 py-2 rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600 placeholder:text-rose-500"
             placeholder="Enter merchant"
             autoComplete="off"
           />
           {showProcessorDropdown && processorList.length > 0 && (
-            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-pink-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
+            <ul className="absolute z-10 w-full bg-white dark:bg-gray-700 border border-rose-600 rounded-md mt-1 max-h-64 overflow-y-auto shadow-md">
               {processorList
                 .filter((m) =>
                   m.toLowerCase().includes(filters.processor.toLowerCase())
@@ -164,7 +164,7 @@ const SearchByFilter = () => {
                       setFilters((prev) => ({ ...prev, processor }));
                       setShowProcessorDropdown(false);
                     }}
-                    className="px-4 py-2 cursor-pointer hover:bg-pink-100 dark:hover:bg-gray-600"
+                    className="px-4 py-2 cursor-pointer hover:bg-rose-100 dark:hover:bg-gray-600"
                   >
                     {processor}
                   </li>
@@ -185,7 +185,7 @@ const SearchByFilter = () => {
             name="limit"
             value={filters.limit}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            className="w-full px-4 py-2 rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600 placeholder:text-rose-500"
             placeholder="Enter limit"
           />
         </div>
@@ -200,7 +200,7 @@ const SearchByFilter = () => {
             name="status"
             value={filters.status || ""}
             onChange={handleChange}
-            className="capitalize w-full px-4 py-[0.6rem] rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600 placeholder:text-pink-500"
+            className="capitalize w-full px-4 py-[0.6rem] rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600 placeholder:text-rose-500"
           >
             <option value="">Select status</option>
             {["init_pending", "success", "failed"].map((o, index) => {
@@ -225,7 +225,7 @@ const SearchByFilter = () => {
             name="startDate"
             value={filters.startDate}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600"
+            className="w-full px-4 py-2 rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600"
           />
         </div>
 
@@ -241,7 +241,7 @@ const SearchByFilter = () => {
             name="endDate"
             value={filters.endDate}
             onChange={handleChange}
-            className="w-full px-4 py-2 rounded-md border border-pink-600 bg-pink-200 dark:bg-gray-800 dark:text-pink-500 dark:border-gray-600"
+            className="w-full px-4 py-2 rounded-md border border-rose-600 bg-rose-200 dark:bg-gray-800 dark:text-rose-500 dark:border-gray-600"
           />
         </div>
 
@@ -249,7 +249,7 @@ const SearchByFilter = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="px-5 py-2 w-full inverseBtn rounded hover:bg-pink-300 dark:hover:bg-violet-400 disabled:opacity-50"
+            className="px-5 py-2 w-full inverseBtn rounded hover:bg-rose-300 dark:hover:bg-fuchsia-400 disabled:opacity-50"
           >
             {isLoading ? <Loader /> : "Search"}
           </button>
@@ -262,8 +262,8 @@ const SearchByFilter = () => {
 
       {results.length > 0 && (
         <div className="overflow-x-auto mt-4 rounded-md border shadow-md inverseTheme">
-          <table className="min-w-full text-sm text-left text-gray-900 dark:text-pink-500">
-            <thead className="text-xs uppercase bg-pink-100 dark:bg-gray-700 text-pink-600 dark:text-pink-300">
+          <table className="min-w-full text-sm text-left text-gray-900 dark:text-rose-500">
+            <thead className="text-xs uppercase bg-rose-100 dark:bg-gray-700 text-rose-600 dark:text-rose-300">
               <tr>
                 <th className="px-4 py-2">S.No.</th>
                 <th className="px-4 py-2">CPT Txn ID</th>
@@ -280,7 +280,7 @@ const SearchByFilter = () => {
               {results.map((txn, index) => (
                 <tr
                   key={txn._id}
-                  className="border-t border-gray-200 dark:border-gray-600 hover:bg-pink-50 dark:hover:bg-gray-800"
+                  className="border-t border-gray-200 dark:border-gray-600 hover:bg-rose-50 dark:hover:bg-gray-800"
                 >
                   <td className="px-4 py-2">{index + 1}</td>
                   <td className="px-4 py-2">{txn._id}</td>

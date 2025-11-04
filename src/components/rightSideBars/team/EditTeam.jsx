@@ -120,13 +120,13 @@ const EditTeam = ({ isOpen, onClose, team }) => {
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto capitalize ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[50vw] max-[915px]:w-[80vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-center gap-8 transform transition-transform duration-300 ease-in-out overflow-y-auto capitalize ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -139,7 +139,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
               name="name"
               value={formData["name"] ?? ""}
               onChange={handleChange}
-              className="font-light text-[28px]/7 pt-[0.8rem] pb-[0.4rem]  max-w-[19rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
+              className="font-light text-[28px]/7 pt-[0.8rem] pb-[0.4rem]  max-w-[19rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-rose-400 dark:bg-fuchsia-900 bg-rose-300"
               placeholder="Enter Title"
             />
           </div>
@@ -160,7 +160,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     name={item.name}
                     value={formData[item.name] ?? ""}
                     onChange={handleChange}
-                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 capitalize dark:bg-violet-900 bg-pink-300 text-crypto_violet dark:text-pink-400 "
+                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 capitalize dark:bg-fuchsia-900 bg-rose-300 text-crypto_violet dark:text-rose-400 "
                   >
                     <option value="" disabled>
                       Select {item.item}
@@ -182,7 +182,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     name={item.name}
                     value={formData[item.name] ?? ""}
                     onChange={handleChange}
-                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
+                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-rose-400 dark:bg-fuchsia-900 bg-rose-300"
                     placeholder={`Enter ${item.item}`}
                   />
                 ) : item.type === "phone" ? (
@@ -192,7 +192,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     name={item.name}
                     value={formData[item.name] ?? ""}
                     onChange={handleChange}
-                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300"
+                    className="font-light text-[20px]/5 p-[0.4rem]  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-rose-400 dark:bg-fuchsia-900 bg-rose-300"
                     placeholder={`Enter ${item.item}`}
                   />
                 ) : item.name === "permissions" ? (
@@ -222,7 +222,7 @@ const EditTeam = ({ isOpen, onClose, team }) => {
                     onChange={handleChange}
                     className={`font-light text-[20px]/5 p-[0.4rem] ${
                       item.name === "username" ? "cursor-not-allowed" : ""
-                    }  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-pink-400 dark:bg-violet-900 bg-pink-300`}
+                    }  max-w-[10rem] focus:outline-none rounded-md my-1 placeholder-crypto_violet dark:placeholder-rose-400 dark:bg-fuchsia-900 bg-rose-300`}
                     placeholder={`Enter ${item.item}`}
                     readOnly={item.name === "username"}
                   />

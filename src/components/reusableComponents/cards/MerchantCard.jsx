@@ -4,7 +4,7 @@ const MerchantCard = ({ handleClick, merchant }) => {
   return (
     <div
       onClick={handleClick}
-      className="group relative truncate text-ellipsis font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] border-l-pink-400 dark:border-l-lavendar shadow-lg hover:shadow-xl dark:shadow-crypto_violet shadow-pink-300 flex flex-col flex-nowrap gap-5 cursor-pointer"
+      className="group relative truncate text-ellipsis font-jose px-3 pt-3 pb-2 w-[17rem] h-max rounded-md border-l-[0.4rem] border-l-rose-400 dark:border-l-lavendar shadow-lg hover:shadow-xl dark:shadow-crypto_violet shadow-rose-300 flex flex-col flex-nowrap gap-5 cursor-pointer"
     >
       <div className="flex flex-nowrap justify-between gap-4">
         <div className="flex flex-col flex-nowrap gap-1">

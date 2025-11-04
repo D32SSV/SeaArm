@@ -17,7 +17,7 @@ const TxnTracking = () => {
 
   return (
     <div className="outer">
-      <div className="flex items-center justify-center mm:absolute gap-8 mt-2 mm:z-[1] bg-pink-400 dark:bg-sl_violet rounded px-4 pt-1 shadow shadow-pink-800 dark:shadow-violet-300">
+      <div className="flex items-center justify-center mm:absolute gap-8 mt-2 mm:z-[1] bg-rose-400 dark:bg-sl_violet rounded px-4 pt-1 shadow shadow-rose-800 dark:shadow-violet-300">
         <label className="cursor-pointer space-x-1">
           <input
             type="checkbox"
@@ -50,7 +50,7 @@ const TxnTracking = () => {
         ? "opacity-100 scale-100 pointer-events-auto"
         : "opacity-0 scale-95 pointer-events-none hidden"
     } shadow
-    shadow-pink-500 dark:shadow-crypto_violet rounded relative top-11`}
+    shadow-rose-500 dark:shadow-crypto_violet rounded relative top-11`}
       >
         <SearchByFilter />
       </div>
@@ -61,7 +61,7 @@ const TxnTracking = () => {
         ? "opacity-100 scale-100 pointer-events-auto"
         : "opacity-0 scale-95 pointer-events-none hidden"
     } shadow
-    shadow-pink-500 dark:shadow-crypto_violet rounded relative top-11`}
+    shadow-rose-500 dark:shadow-crypto_violet rounded relative top-11`}
       >
         <SearchById />
       </div>

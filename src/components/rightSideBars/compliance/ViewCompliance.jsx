@@ -83,18 +83,18 @@ const ViewCompliance = ({
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 px-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 px-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <button
-          className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-sm md:text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-pink-300"
+          className="h-[25.44px] rounded-lg whitespace-nowrap font-medium text-sm md:text-[18px]/4 flex items-center justify-center gap-1 px-1 pt-5 pb-3 cursor-pointer hover:bg-red-500 dark:bg-rose-300"
           onClick={() => {
             if (!viewAll) {
               handleEdit(compliance);
@@ -167,7 +167,7 @@ const ViewCompliance = ({
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
                 <div
-                  className="flex items-center gap-2 sm:ml-6 text-pink-600 cursor-pointer"
+                  className="flex items-center gap-2 sm:ml-6 text-rose-600 cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedPDF(doc.file.viewUrl);
@@ -181,7 +181,7 @@ const ViewCompliance = ({
                     download={doc.documentType}
                     // target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white p-1 text-sm py-0 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-pink-800 hover:bg-pink-600"
+                    className="text-white p-1 text-sm py-0 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-rose-800 hover:bg-rose-600"
                     onClick={(e) => e.stopPropagation()}
                   >
                     Download
@@ -210,7 +210,7 @@ const ViewCompliance = ({
               </p>
               {typeof doc?.file === "object" && doc?.file !== null ? (
                 <div
-                  className="flex items-center gap-2 sm:ml-6 text-pink-600 cursor-pointer"
+                  className="flex items-center gap-2 sm:ml-6 text-rose-600 cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedPDF(doc.file.viewUrl);
@@ -223,7 +223,7 @@ const ViewCompliance = ({
                       download={doc.documentType}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white p-1 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-pink-800 hover:bg-pink-600"
+                      className="text-white p-1 rounded dark:hover:bg-crypto_violet dark:bg-sdl bg-rose-800 hover:bg-rose-600"
                       onClick={(e) => e.stopPropagation()}
                     >
                       Download

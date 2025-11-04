@@ -157,13 +157,13 @@ const AddEvent = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-pink-500/30 flex justify-end transition-all duration-300 ease-in-out ${
+      className={`fixed inset-0 dark:bg-crypto_violet/30 bg-rose-500/30 flex justify-end transition-all duration-300 ease-in-out ${
         isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={handleOutSideClick}
     >
       <div
-        className={`bg-pink-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-pink-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
+        className={`bg-rose-200 dark:bg-sdl fixed top-0 right-0 font-jose w-[60vw] max-[915px]:w-[90vw] border-r-4 h-screen border-l-[10px] dark:border-crypto_violet border-rose-400 pl-6 text-left flex flex-col items-start justify-start gap-6 transform transition-transform duration-300 ease-in-out overflow-y-auto py-10 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -184,7 +184,7 @@ const AddEvent = ({ isOpen, onClose }) => {
               name="name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 focus:outline-none"
+              className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 focus:outline-none"
               required
               placeholder="Enter name of the Event"
             />
@@ -198,7 +198,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                 name="venue"
                 value={formData.venue}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 placeholder="Brief description about the event"
               />
             </div>
@@ -209,7 +209,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                 name="location"
                 value={formData.location}
                 onChange={handleChange}
-                className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 placeholder="Add postal Address or location"
               />
             </div>
@@ -226,7 +226,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                   value={formData[field]}
                   onChange={(e) => handleChange(e)}
                   placeholder={`Enter ${field}`}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 />
               </div>
             ))}
@@ -244,7 +244,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                   name={field}
                   value={formData.duration[field]}
                   onChange={(e) => handleNestedChange(e, "duration", field)}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 />
               </div>
             ))}
@@ -258,7 +258,7 @@ const AddEvent = ({ isOpen, onClose }) => {
                   name={field}
                   value={formData[field]}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900"
+                  className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900"
                 >
                   <option value="">Select</option>
                   {selectOptions[field].map((op, id) => (
@@ -276,7 +276,7 @@ const AddEvent = ({ isOpen, onClose }) => {
               name="description"
               value={formData.description}
               onChange={handleChange}
-              className="w-full px-3 py-2 rounded-md bg-pink-300 dark:bg-violet-900 min-h-[100px]"
+              className="w-full px-3 py-2 rounded-md bg-rose-300 dark:bg-fuchsia-900 min-h-[100px]"
               placeholder="Add a brief description of this meet."
             />
           </div>

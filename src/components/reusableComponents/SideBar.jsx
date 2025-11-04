@@ -39,12 +39,12 @@ const MenuItem = ({ item, selected, onSelect }) => {
   };
 
   return (
-    <div className="w-full dark:text-pink-300 text-crypto_violet">
+    <div className="w-full dark:text-rose-300 text-crypto_violet">
       <div
         onClick={handleClick}
         className={`w-full rounded-md transition-all ${
           selected === item.heading.toLowerCase().replace(/\s+/g, "-")
-            ? "dark:bg-sl_violet bg-pink-300"
+            ? "dark:bg-sl_violet bg-rose-300"
             : ""
         }`}
       >
@@ -52,7 +52,7 @@ const MenuItem = ({ item, selected, onSelect }) => {
           className={`flex items-center justify-start gap-4 flex-nowrap pb-2 pt-1 pl-7 pr-4 ${
             item.isLocked
               ? ""
-              : "hover:cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300"
+              : "hover:cursor-pointer dark:hover:bg-sl_violet hover:bg-rose-300"
           } rounded-md w-full relative left-0`}
         >
           {item.source && (
@@ -282,7 +282,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
         >
           <nav
             ref={sidebarRef}
-            className={`noScrollbar absolute z-10 whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-pink-100 dark:bg-crypto_violet dark:text-sdl border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px] transform ${
+            className={`noScrollbar absolute z-10 whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-rose-100 dark:bg-crypto_violet dark:text-sdl border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px] transform ${
               isOpen ? "translate-x-0" : "-translate-x-full"
             } transition-transform duration-300`}
           >
@@ -303,7 +303,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                     onClick={handleSideBar}
                   />
                   {/* <p className="pt-3 pb-2 text-3xl text-sl_violet">
-                    <span className="text-[#f15252]">Tx</span>Pool
+                    <span className="text-[#f15252]">Sea</span>Arm
                   </p> */}
                 </div>
                 <p className="text-center font-jose py-1 capitalize text-black font-normal text-base">
@@ -384,7 +384,7 @@ const SideBar = ({ isOpen, handleSideBar }) => {
       ) : (
         <nav
           ref={sidebarRef}
-          className={`noScrollbar whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-pink-100 dark:bg-crypto_violet border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px]`}
+          className={`noScrollbar whitespace-nowrap h-screen overflow-x-hidden overflow-y-auto bg-rose-100 dark:bg-crypto_violet border-r-[1.65px] border-r-sl_violet font-jose flex-grow-0 min-w-[240px]`}
         >
           <aside className={`flex flex-col h-[100vh]`}>
             <div>
@@ -401,10 +401,10 @@ const SideBar = ({ isOpen, handleSideBar }) => {
                   onClick={handleSideBar}
                 /> */}
                 <p className="pt-3 pb-2 text-3xl text-sl_violet">
-                  <span className="text-[#f15252]">Tx</span>Pool
+                  <span className="text-[#f15252]">Sea</span>Arm
                 </p>
               </div>
-              <p className="dark:bg-sl_violet bg-pink-300 text-center capitalize font-jose pt-1 pb-1 font-normal text-base">
+              <p className="dark:bg-sl_violet bg-rose-300 text-center capitalize font-jose pt-1 pb-1 font-normal text-base">
                 {role} Account
               </p>
             </div>

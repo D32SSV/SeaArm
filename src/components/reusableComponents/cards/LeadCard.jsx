@@ -14,7 +14,7 @@ const LeadCard = ({ handleClick, lead }) => {
           ? "shadow-yellow-500 border-l-yellow-500"
           : lead?.status === "dropped"
           ? "shadow-red-500 border-l-red-500"
-          : "dark:shadow-crypto_violet shadow-pink-300 border-l-pink-400 dark:border-l-lavendar"
+          : "dark:shadow-crypto_violet shadow-rose-300 border-l-rose-400 dark:border-l-lavendar"
       } flex flex-col flex-nowrap gap-5 cursor-pointer capitalize`}
     >
       <div className="flex flex-nowrap justify-between gap-4">

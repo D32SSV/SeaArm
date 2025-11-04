@@ -127,7 +127,7 @@ const Header = ({ handleSideBar }) => {
   const username = useSelector((state) => state.auth?.user?.name) || "Guest";
 
   return (
-    <header className="font-jose flex-auto pb-1 px-1 w-full bg-pink-300 dark:bg-lavendar dark:text-sdl">
+    <header className="font-jose flex-auto pb-1 px-1 w-full bg-rose-300 dark:bg-lavendar dark:text-sdl">
       <div className="">
         <Breadcrumb />
 
@@ -208,7 +208,7 @@ const Header = ({ handleSideBar }) => {
 
               <div
                 className={`
-          absolute right-0 mt-3 w-40 dark:bg-crypto_violet dark:text-pink-300 bg-pink-200 text-crypto_violet rounded-xl shadow-md p-1 z-10
+          absolute right-0 mt-3 w-40 dark:bg-crypto_violet dark:text-rose-300 bg-rose-200 text-crypto_violet rounded-xl shadow-md p-1 z-10
           transition-all duration-300 ease-in-out origin-top
           ${
             isAccountMenuOpen
@@ -220,7 +220,7 @@ const Header = ({ handleSideBar }) => {
               >
                 <div
                   onClick={() => navigate("/account")}
-                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md"
+                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-rose-300 p-2 rounded-md"
                 >
                   <img
                     src="/icons/account.png"
@@ -229,12 +229,12 @@ const Header = ({ handleSideBar }) => {
                   />
                   <span>Account</span>
                 </div>
-                <div className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md">
+                <div className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-rose-300 p-2 rounded-md">
                   <ThemeToggler />
                 </div>
                 <div
                   onClick={handleLogout}
-                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-pink-300 p-2 rounded-md"
+                  className="flex items-center gap-3 cursor-pointer dark:hover:bg-sl_violet hover:bg-rose-300 p-2 rounded-md"
                 >
                   <img
                     src="/icons/logout.svg"
