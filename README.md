@@ -6,6 +6,11 @@ The backend is developed as a **separate service**, allowing flexible deployment
 
 ---
 
+🔐 Demo Credentials:  
+> **Username:** `bhanupratap`  
+> **Password:** `1234`  
+> **Role:** `Indra`
+
 ## 🚀 Tech Stack
 
 ### **Frontend**
